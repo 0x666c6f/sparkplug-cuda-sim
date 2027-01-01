@@ -1,0 +1,9 @@
+{
+ "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79), nvcc -O3 -std=c++17 -arch=sm_121a -DGENERIC=\\\"generic.cu\\\" run.cu, gpuq gate 3307, the rows twice (equal) and the misaligned case twice (716 misaligned address)",
+ "sources": {
+  "generic.cu": "889f424dc04e44f2767c47b25b664182b0d6bee52606e2eadff5989bf44bc8cd",
+  "run.cu": "48cb3eec8f31335bfd84c9f9f611ac71754572c719409a98e19bc50ba405e890"
+ },
+ "rows": "871af3cf2cb8100df8f6685f752486396519258c6b59e4eb1c6bf342a33d8f36",
+ "misaligned": "716 misaligned address"
+}

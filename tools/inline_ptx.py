@@ -966,6 +966,11 @@ def generic_ldst_forms():
 
 
 GENERIC_LDST = generic_ldst_forms()
+# A cache operator on a generic address (ld.{ca,cg,cs,lu,cv}, st.{wb,cg,cs,wt}) changes where a GB10 keeps the line,
+# not the bytes, and the address may be in global, shared or local memory: a GB10 reads and writes all three
+# (tests/ptx_generic_cache_operators). Each lowers as its plain generic twin of GENERIC_LDST.
+GENERIC_COP = {op: re.sub(r'^(ld|st)\.(?:ca|cg|cs|lu|cv|wb|wt)\.', r'\1.', op) for op in CACHE
+               if re.match(r'(?:ld\.(?:ca|cg|cs|lu|cv)|st\.(?:wb|cg|cs|wt))\.', op)}
 
 
 def const_ld_forms():
@@ -2022,6 +2027,14 @@ class Program:
         else:
             values = ', '.join(self.read(x, kind) for x in items)
             self.code.append(f'{{ const {ty} v[{n}] = {{{values}}}; ::emu::ptx::cache_store<{width}>({ptr}, v); }}')
+
+    def generic_cop(self, args):
+        """A generic cache-operator access, lowered as its plain generic twin; a refusal names the spelling as written."""
+        op, self.op = self.op, GENERIC_COP[self.op]
+        try:
+            self.generic_ldst(args)
+        finally:
+            self.op = op
 
     def const_ld(self, args):
         require(len(args) == 2, 'expected destination and constant address')
@@ -3415,6 +3428,8 @@ class Program:
             self.displaced_generic(args)
         elif op in GENERIC_LDST:  # after displaced forms, before GENERIC: generic addresses of every space that a GB10 reads
             self.generic_ldst(args)
+        elif op in GENERIC_COP:  # before CACHE, which would take the address as global
+            self.generic_cop(args)
         elif op in ATOM_F64:
             self.atom_f64(args)
         elif op in ATOM_GENERIC and op not in GENERIC:  # forms of GENERIC keep their lowering
