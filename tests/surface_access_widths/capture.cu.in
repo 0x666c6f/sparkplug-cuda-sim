@@ -1,0 +1,91 @@
+// GB10 capture of every suld.b and sust.b form of forms.inc: 1650 spellings, plain and with each cache operator.
+// Each form runs at the places of places.h on a fresh array of 64-byte rows, 3 rows high and 2 deep or 2 layers,
+// of texels of E bytes. A load prints the bytes it read, a store the FNV-1a 64 of the whole array after it.
+//   capture E        every form of places.h in_batch, at every place but those outside in .trap mode
+//   capture E FORM   one form wider than E, at the same places; a fault prints its error and ends the run
+//   capture trap FORM  form FORM (a .trap one) on 16-byte texels at place 1, which ends the context
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cuda_runtime.h>
+
+#include "places.h"
+
+static void check(cudaError_t e, const char* what) {
+  if (e != cudaSuccess) { printf("error %s %d\n", what, int(e)); exit(3); }
+}
+
+__global__ void run(int form, cudaSurfaceObject_t s, int x, int y, int z, unsigned char* io) {
+  switch (form) {
+@CASES@
+  }
+}
+
+struct Form { int op; const char* cache; int geometry, n, bits, mode; const char* name; };
+static const Form kForms[] = {
+#define X(op, cache, g, n, bits, mode, name) {op, cache, g, n, bits, mode, name},
+#include "forms.inc"
+#undef X
+};
+
+int main(int argc, char** argv) {
+  const bool trap = argc == 3 && !strcmp(argv[1], "trap");
+  const int element = trap ? 16 : argc >= 2 ? atoi(argv[1]) : 0;
+  const int only = argc == 3 ? atoi(argv[2]) : -1;
+  if (!element_ok(element) || argc > 3) return 2;
+  unsigned char* io;
+  check(cudaMalloc(&io, 64), "malloc");
+  cudaArray_t arrays[5];
+  cudaSurfaceObject_t objects[5];
+  const int width = kRow / element;
+  for (int g = 0; g < 5; g++) {
+    const Geometry& G = kGeometries[g];
+    const int c = element == 16 ? 32 : element == 8 ? 32 : element * 8;
+    cudaChannelFormatDesc d = cudaCreateChannelDesc(c, element >= 8 ? 32 : 0, element == 16 ? 32 : 0, element == 16 ? 32 : 0, cudaChannelFormatKindUnsigned);
+    check(cudaMalloc3DArray(&arrays[g], &d, make_cudaExtent(width, G.height == 1 ? 0 : G.height, G.depth == 1 ? 0 : G.depth), G.layered ? cudaArraySurfaceLoadStore | cudaArrayLayered : cudaArraySurfaceLoadStore), "array");
+    cudaResourceDesc r{};
+    r.resType = cudaResourceTypeArray;
+    r.res.array.array = arrays[g];
+    check(cudaCreateSurfaceObject(&objects[g], &r), "surface");
+  }
+  unsigned char host[kBytes];
+  for (int f = 0; f < int(sizeof kForms / sizeof kForms[0]); f++) {
+    const Form& F = kForms[f];
+    const Geometry& G = kGeometries[F.geometry];
+    const int size = F.n * F.bits / 8;
+    if (only >= 0 ? f != only : !in_batch(element, size, F.cache[0])) continue;
+    for (int p = 0; p < kPlaces; p++) {
+      Place at;
+      if (!place(G, p, size, at)) continue;
+      if (trap ? p != 1 : F.mode == 0 && p != 0) continue;  // outside in .trap only on request
+      fill(host, G);
+      cudaMemcpy3DParms c{};
+      c.srcPtr = make_cudaPitchedPtr(host, kRow, width, G.height);
+      c.dstArray = arrays[F.geometry];
+      c.extent = make_cudaExtent(width, G.height, G.depth);
+      c.kind = cudaMemcpyHostToDevice;
+      check(cudaMemcpy3D(&c), "upload");
+      unsigned char value[16];
+      for (int i = 0; i < 16; i++) value[i] = (unsigned char)(0x81 + 0x1b * i);
+      check(cudaMemcpy(io, value, 16, cudaMemcpyHostToDevice), "value");
+      run<<<1, 1>>>(f, objects[F.geometry], at.x, at.y, at.z, io);
+      cudaError_t e = cudaDeviceSynchronize();
+      if (trap || e != cudaSuccess) { printf("e=%d %s place=%d error=%d\n", element, F.name, p, int(e)); return 0; }
+      if (F.op == 0) {
+        check(cudaMemcpy(value, io, 16, cudaMemcpyDeviceToHost), "read");
+        printf("e=%d %s place=%d read=", element, F.name, p);
+        for (int i = 0; i < size; i++) printf("%02x", value[i]);
+      } else {
+        cudaMemcpy3DParms b{};
+        b.srcArray = arrays[F.geometry];
+        b.dstPtr = make_cudaPitchedPtr(host, kRow, width, G.height);
+        b.extent = make_cudaExtent(width, G.height, G.depth);
+        b.kind = cudaMemcpyDeviceToHost;
+        check(cudaMemcpy3D(&b), "download");
+        printf("e=%d %s place=%d array=%016llx", element, F.name, p, fnv(host, G));
+      }
+      printf("\n");
+    }
+  }
+  return 0;
+}

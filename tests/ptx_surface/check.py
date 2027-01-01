@@ -77,29 +77,53 @@ def faults(work):
         print(f'{what}: shows in {", ".join(wrong)}')
 
 
-STOPS = {'suld.b.2d.b32.trap {%0}, [%1, {%2, %2}]': 'surface geometry mismatch', 'suld.b.1d.b64.trap {%0}, [%1, {%2}]': 'surface access size differs', 'suld.b.1d.b32.trap {%0}, [%1, {%2}]': ''}
+# A call by its text, the byte x, the bytes of a texel, and the words of its stop ('' for none)
+STOPS = [('suld.b.2d.b32.trap {%0}, [%1, {%2, %2}]', 0, 4, 'surface geometry mismatch'),
+         ('suld.b.1d.b64.trap {%0}, [%1, {%2}]', 4, 4, 'misaligned surface byte offset'),  # 8 bytes at byte 4: not measured on a GB10
+         ('suld.b.1d.v4.b32.trap {%0, %1, %2, %3}, [%4, {%5}]', 0, 1, 'surface access of 16 bytes on 1-byte texels'),  # the GB10 faults (gpuq 2855)
+         ('suld.b.1d.b32.trap {%0}, [%1, {%2}]', 16, 4, 'surface boundary trap'),  # past the row: the GB10 faults with 700 (gpuq 2855)
+         ('suld.b.1d.b32.trap {%0}, [%1, {%2}]', 0, 4, '')]
+# Reads of another size than a texel: the bytes at byte x of the row, as a GB10 reads them (gpuq 2855); the texels hold byte i = 7 i + 3
+READS = [('suld.b.1d.b64.trap {%0}, [%1, {%2}]', 0, 8), ('suld.b.1d.b64.trap {%0}, [%1, {%2}]', 8, 8), ('suld.b.1d.b8.trap {%0}, [%1, {%2}]', 5, 1),
+         ('suld.b.1d.b16.trap {%0}, [%1, {%2}]', 6, 2), ('suld.b.1d.b64.clamp {%0}, [%1, {%2}]', 16, 8)]
 
 
 def stops(work):
-    kernels = ''.join(f'void stop{i}(cudaSurfaceObject_t s) {{ unsigned {"long long " * (".b64" in text)}v; asm volatile("{text};" : "={"l" if ".b64" in text else "r"}"(v) : "l"(s), "r"(0)); }}\n' for i, text in enumerate(STOPS))
-    names = ', '.join(f'stop{i}' for i in range(len(STOPS)))
+    """Calls that stop, and reads of 1 to 8 bytes on 4-byte texels, whose bytes must be those at byte x of the row"""
+    calls = [(t, x, e) for t, x, e, _ in STOPS] + [(t, x, 4) for t, x, _ in READS]
+    more = lambda text: ', "=r"(w[0]), "=r"(w[1]), "=r"(w[2])' if '.v4' in text else ''  # %1 to %3 of a .v4
+    kind = lambda text: ('unsigned long long', 'l') if '.b64' in text else ('unsigned short', 'h') if '.b16' in text else ('unsigned', 'r')
+    kernels = ''.join(f'void stop{i}(cudaSurfaceObject_t s, unsigned long long* out) {{ {kind(text)[0]} v = 0; unsigned w[3]; (void)w; '
+                      f'asm volatile("{text};" : "={kind(text)[1]}"(v){more(text)} : "l"(s), "r"({x})); if (!threadIdx.x) *out = v; }}\n'
+                      for i, (text, x, _) in enumerate(calls))
+    names = ', '.join(f'stop{i}' for i in range(len(calls)))
+    elements = ', '.join(str(e) for _, _, e in calls)
     program = build(work, more='\n' + kernels + '''int main(int argc, char** argv) {
   emu::require_build();
   alignas(128) static thread_local unsigned char guard[4096];
   emu::shared_region(guard, sizeof guard);
-  unsigned data[4] = {};
-  emu::Surface surface(cudaSurfaceType1D, data, sizeof data, 4, 4);
-  void (*const kernels[])(cudaSurfaceObject_t) = {''' + names + '''};
+  unsigned char data[16];
+  for (int i = 0; i < 16; ++i) data[i] = (unsigned char)(i * 7 + 3);
+  const int n = atoi(argv[1]), element[] = {''' + elements + '''};
+  emu::Surface surface(cudaSurfaceType1D, data, sizeof data, element[n], 16 / element[n]);
+  void (*const kernels[])(cudaSurfaceObject_t, unsigned long long*) = {''' + names + '''};
   const cudaSurfaceObject_t s = surface.object() + (argc > 2);
-  emu::run_grid(1, 32, 0, [&] { kernels[atoi(argv[1])](s); });
+  unsigned long long out = 0;
+  emu::run_grid(1, 32, 0, [&] { kernels[n](s, &out); });
+  printf("%016llx\\n", out);
 }
 ''')
-    for i, words in enumerate(STOPS.values()):
+    for i, (_, _, _, words) in enumerate(STOPS):
         done = run(program, i, capture_output=True, text=True)
         assert bool(done.returncode) == bool(words) and words in done.stderr, (i, done)
     done = run(program, len(STOPS) - 1, 'gone', capture_output=True, text=True)
     assert done.returncode and 'invalid or expired surface object' in done.stderr, done
-    print(f'{len(STOPS)} calls stop, and one does not')
+    row = bytes((7 * i + 3) % 256 for i in range(16))
+    for i, (text, x, size) in enumerate(READS, len(STOPS)):
+        done = run(program, i, capture_output=True, text=True, check=True)
+        at = min(x, len(row) - size) if '.clamp' in text else x
+        assert int(done.stdout, 16) == int.from_bytes(row[at:at + size], 'little'), (text, x, done.stdout)
+    print(f'{len(STOPS) - 1} calls stop, one does not, and {len(READS)} reads of another size than a texel give the bytes of the GB10')
 
 
 def statements(_):

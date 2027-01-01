@@ -23,7 +23,7 @@ REJECT = {
     'null': b'null surface read destination',
     'geometry': b'surface geometry mismatch',
     'misaligned': b'misaligned surface byte offset',
-    'width': b'surface access size differs',
+    'width': b'surface access of 16 bytes on 1-byte texels',
     'extent': b'surface storage too small',
     'cube': b'invalid surface shape',
     'default': b'surface boundary trap',

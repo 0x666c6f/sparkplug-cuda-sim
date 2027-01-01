@@ -161,13 +161,17 @@ static void reject(const char *test) {
   }
   emu::Surface second(cudaSurfaceType1D, data, sizeof data, 4, 2);
   auto s = second.object();
+  emu::Surface texels(cudaSurfaceType1D, data, sizeof data, 1, 8);  // 16 bytes at once fault on a GB10 there
   emu::run_grid(1, 32, 0, [&] {
     if (threadIdx.x != 0) return;
     if (!strcmp(test, "expired")) surf1Dwrite(1u, old, 0);
     if (!strcmp(test, "null")) surf1Dread<unsigned>(nullptr, s, 0);
     if (!strcmp(test, "geometry")) surf2Dwrite(1u, s, 0, 0);
     if (!strcmp(test, "misaligned")) surf1Dwrite(1u, s, 1);
-    if (!strcmp(test, "width")) surf1Dread<short>(s, 0);
+    if (!strcmp(test, "width")) {
+      unsigned char wide[16];
+      emu::surface::transfer(texels.object(), cudaSurfaceType1D, 0, 0, 0, cudaBoundaryModeTrap, wide, sizeof wide, false);
+    }
     if (!strcmp(test, "default")) surf1Dread<unsigned>(s, 8);
     if (!strcmp(test, "mode")) surf1Dwrite(1u, s, 0, static_cast<cudaSurfaceBoundaryMode>(3));
   });
