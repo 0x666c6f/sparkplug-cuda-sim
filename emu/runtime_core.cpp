@@ -10949,10 +10949,28 @@ CUresult CUDAAPI cuGraphInstantiateWithParams(CUgraphExec* phGraphExec, CUgraph 
   return rt_to_cu(r);
 }
 
-CUresult CUDAAPI cuGraphInstantiate(CUgraphExec* phGraphExec, CUgraph hGraph, unsigned long long flags) {
+static CUresult CUDAAPI driver_graph_instantiate_v11000(CUgraphExec* exec, CUgraph graph,
+                                                        CUgraphNode* error_node, char* log, size_t log_size) {
+  const CUresult ic = cu_check_init_only();
+  if (ic != CUDA_SUCCESS) return ic;
+  if (error_node) *error_node = nullptr;
+  if (log && log_size != 0) log[0] = '\0';
+  return rt_to_cu(cudaGraphInstantiate(exec, graph, 0));
+}
+
+static CUresult CUDAAPI driver_graph_instantiate_v10000(CUgraphExec* exec, CUgraph graph,
+                                                        CUgraphNode* error_node, char* log, size_t log_size) {
+  return driver_graph_instantiate_v11000(exec, graph, error_node, log, log_size);
+}
+
+CUresult CUDAAPI cuGraphInstantiateWithFlags(CUgraphExec* phGraphExec, CUgraph hGraph, unsigned long long flags) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
   return rt_to_cu(cudaGraphInstantiate(phGraphExec, hGraph, flags));
+}
+
+CUresult CUDAAPI cuGraphInstantiate(CUgraphExec* phGraphExec, CUgraph hGraph, unsigned long long flags) {
+  return cuGraphInstantiateWithFlags(phGraphExec, hGraph, flags);
 }
 
 CUresult CUDAAPI cuGraphExecMemcpyNodeSetParams(CUgraphExec hGraphExec, CUgraphNode hNode, const CUDA_MEMCPY3D* copyParams,
@@ -16684,7 +16702,8 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
     {"cuGraphAddNode_v2", 12030, reinterpret_cast<void*>(&cuGraphAddNode_v2)},
     {"cuGraphNodeGetParams", 12020, reinterpret_cast<void*>(&cuGraphNodeGetParams)},
     {"cuGraphNodeSetParams", 12020, reinterpret_cast<void*>(&cuGraphNodeSetParams)},
-    {"cuGraphInstantiate", 10000, reinterpret_cast<void*>(&cuGraphInstantiate)},
+    {"cuGraphInstantiate", 10000, reinterpret_cast<void*>(&driver_graph_instantiate_v10000)},
+    {"cuGraphInstantiateWithFlags", 11040, reinterpret_cast<void*>(&cuGraphInstantiateWithFlags)},
     {"cuGraphInstantiateWithParams", 12000, reinterpret_cast<void*>(&cuGraphInstantiateWithParams)},
     {"cuGraphExecMemcpyNodeSetParams", 10010, reinterpret_cast<void*>(&cuGraphExecMemcpyNodeSetParams)},
     {"cuGraphExecMemsetNodeSetParams", 10010, reinterpret_cast<void*>(&cuGraphExecMemsetNodeSetParams)},
@@ -16899,6 +16918,14 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
     {"cuParamSetv", 2000, reinterpret_cast<void*>(&cuParamSetv)},
     {"cuParamSetTexRef", 2000, reinterpret_cast<void*>(&cuParamSetTexRef)},
   };
+
+  // The unversioned lookup name keeps its five-argument ABI. The flags
+  // form has a separate lookup name even for versions after CUDA 11.4.
+  if (cudaVersion >= 11000 && strcmp(symbol, "cuGraphInstantiate") == 0) {
+    *pfn = reinterpret_cast<void*>(&driver_graph_instantiate_v11000);
+    if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
+    return CUDA_SUCCESS;
+  }
 
   const bool want_ptsz = (flags & CU_GET_PROC_ADDRESS_PER_THREAD_DEFAULT_STREAM) != 0 &&
                          (flags & CU_GET_PROC_ADDRESS_LEGACY_STREAM) == 0;

@@ -1,0 +1,24 @@
+lookup cuGraphInstantiate 9999 0 2 0
+lookup cuGraphInstantiate 10000 0 0 1
+lookup cuGraphInstantiate 11000 0 0 1
+lookup cuGraphInstantiate 11039 0 0 1
+lookup cuGraphInstantiate 11040 0 0 1
+lookup cuGraphInstantiate 13000 0 0 1
+lookup cuGraphInstantiateWithFlags 11039 0 2 0
+lookup cuGraphInstantiateWithFlags 11040 0 0 1
+lookup cuGraphInstantiate_v2 11000 0 1 0
+identity 1 1 0 1 0
+legacy old-empty 0 1 1 0 0 98
+legacy new-empty 0 1 1 0 0 98
+legacy current-empty 0 1 1 0 0 98
+legacy old-zero-log 0 1 1 0 97 98
+legacy new-zero-log 0 1 1 0 97 98
+legacy old-null-graph 1 0 1 0 0 98
+legacy new-null-graph 1 0 1 0 0 98
+legacy old-null-exec 1 0 1 0 0 98
+legacy new-null-exec 1 0 1 0 0 98
+legacy omitted-diagnostics 0 1 0 1 97 98
+legacy sized-null-log 0 1 0 1 97 98
+flags 0 0 1
+flags 9223372036854775808 1 0
+direct-flags 0 1
