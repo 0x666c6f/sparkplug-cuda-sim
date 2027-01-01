@@ -3088,6 +3088,21 @@ class Program:
                          f'::emu::ptx::surface::k{kind}, {where}, ::cudaBoundaryMode{mode.capitalize()}, {value});')
         return True
 
+    def surface_query(self, args):
+        """suq.width, suq.height and suq.depth of a surface object (gpuq 2502). suq.array_size, .channel_order, .channel_data_type and
+        .memory_layout stay refused: ptxas takes them, and a GB10 does not load a kernel with one of them (801). False for another instruction."""
+        q = re.fullmatch(r'suq\.(width|height|depth)\.b32', self.op)
+        if not q:
+            return False
+        require(len(args) == 2, 'wrong operand count')
+        found = re.fullmatch(r'\[\s*(%?\w+)\s*\]', args[1])
+        require(found, 'expected [surface object]')
+        reg = self.regs.get(args[0])
+        require(reg and reg.kind == 'r', f'expected a register of 32 bits, got {args[0]}')
+        what = ('width', 'height', 'depth').index(q[1])
+        self.write(args[0], 'r', f'::emu::ptx::surface::query({self.read(found[1], "l")}, {what})')
+        return True
+
     def surface(self, args):
         """suld.b and sust.b with a surface object: bytes as they are, and sured.b. False for another instruction."""
         if self.op.startswith('sured.b.'):
@@ -3440,7 +3455,7 @@ class Program:
             self.private_barrier(args)
         elif op in MB_ARRIVE and MB_ARRIVE[op][1]:
             self.counted_state(args)
-        elif self.tensor(args) or self.wmma(args) or self.bulk(args) or self.texture(args) or self.surface(args):
+        elif self.tensor(args) or self.wmma(args) or self.bulk(args) or self.texture(args) or self.surface(args) or self.surface_query(args):
             pass
         elif op in MMA:
             self.mma(args)

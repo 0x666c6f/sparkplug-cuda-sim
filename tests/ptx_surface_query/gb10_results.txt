@@ -1,0 +1,11 @@
+shape=1d width=5 height=0 depth=0
+shape=1d16 width=5 height=0 depth=0
+shape=2d width=5 height=3 depth=0
+shape=2d16 width=5 height=3 depth=0
+shape=3d width=5 height=3 depth=4
+shape=a1d width=5 height=3 depth=0
+shape=a2d width=5 height=3 depth=4
+shape=cube width=4 height=4 depth=6
+shape=acube width=4 height=4 depth=12
+cache loads=c6000001,7e000002,5c000000,5c000007 array=5c000000,5c000001,5c000002,5c000003,5c000004,c6000001,5c000006,5c000007,5c000008,5c000009,7e000002,5c00000b
+GB10: gpuq gate job 2502, NVIDIA GB10 (12.1), driver 580.196.07, nvcc 13.5 V13.5.79 -std=c++17 -arch=sm_121a probe.cu; rc=0.

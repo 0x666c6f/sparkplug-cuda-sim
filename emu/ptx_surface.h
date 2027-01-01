@@ -33,6 +33,12 @@ inline void reduce(uint64_t object, int kind, uint32_t x, uint32_t y, uint32_t z
            : OP == kAnd ? T(old & value) : T(old | value);
   ::emu::surface::transfer(object, kind, int(x), int(y), int(z), mode, &result, sizeof result, true);
 }
+/* suq.width, suq.height and suq.depth: 0 width, 1 height, 2 depth (emu::surface::extent, tests/ptx_surface_query). */
+inline uint32_t query(uint64_t object, int what) {
+  unsigned extent[3];
+  ::emu::surface::extent(object, extent[0], extent[1], extent[2]);
+  return extent[what];
+}
 }  // namespace emu::ptx::surface
 
 #endif

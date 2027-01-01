@@ -186,6 +186,8 @@ These stop: `.a2d` on a cubemap, which `emu::Surface` has as a type of its own, 
 outside, `.zero` changes nothing and `.clamp` takes the element at the edge of each axis; an x that is no multiple of the size of the value stops, where a GB10 ends with error 716.
 The element must be as wide as the value. A GB10 also takes a 32-bit part of a wider element, and does nothing on elements of 1 or 2 bytes; both stop here.
 
+`suq.width`, `suq.height` and `suq.depth` answer as on a GB10 ([tests/ptx_surface_query](../tests/ptx_surface_query/README.md)). The other four `suq` stay refused: ptxas takes them, and a GB10 does not load a kernel with one of them (801).
+
 Taken without a switch are `cp.async.bulk`, `cp.async.bulk.tensor`, both as reductions, `tensormap`, `st.async`, `red.async` and `mbarrier` with transactions: see [bulk copies and tiles of tensors](PTX_BULK.md).
 
 Global pointers must refer to valid objects. The pass checks alignment and null addresses for loads,
