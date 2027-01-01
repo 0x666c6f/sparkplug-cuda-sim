@@ -1207,10 +1207,10 @@ struct RuntimeState {
     rec.ptr = nullptr;
   }
 
-  void free_device_resources_locked() {
+  void free_device_resources_locked(bool free_pinned) {
     const CUcontext pctx = primary_ctx_handle();
     for (auto it = allocs.begin(); it != allocs.end();) {
-      if (it->second.kind != AllocKind::HostPinned &&
+      if ((free_pinned || it->second.kind != AllocKind::HostPinned) &&
           !it->second.is_library_managed &&
           (it->second.ctx == pctx || it->second.ctx == nullptr)) {
         if (!it->second.is_imported_pool_alias && !it->second.is_ext_mem_view && allocated_bytes >= it->second.size) {
@@ -1915,9 +1915,9 @@ static bool pci_id_matches(const char* s) {
 static CUresult rt_to_cu(cudaError_t e) { return static_cast<CUresult>(static_cast<int>(e)); }
 
 /* The primary context goes, and stays current where it was. References stay as well. */
-static void destroy_primary_locked(RuntimeState& s) {
+static void destroy_primary_locked(RuntimeState& s, bool free_pinned) {
   unload_context_modules_locked(s, s.primary_ctx_handle());
-  s.free_device_resources_locked();
+  s.free_device_resources_locked(free_pinned);
 }
 
 /* An event belongs to the context that it was made in. */
@@ -2154,7 +2154,7 @@ cudaError_t CUDARTAPI cudaDeviceReset(void) {
   if (!s.primary_is_current() || !s.primary_active) return cudaSuccess;  // as on a GB10, also beside another context
   if (s.runtime_holds_primary && s.primary_refcount > 0) --s.primary_refcount;
   s.runtime_holds_primary = false;
-  destroy_primary_locked(s);
+  destroy_primary_locked(s, /*free_pinned=*/true);
   return cudaSuccess;
 }
 
@@ -2802,7 +2802,11 @@ cudaError_t CUDARTAPI cudaHostUnregister(void* ptr) {
 
 cudaError_t CUDARTAPI cudaHostGetDevicePointer(void** pDevice, void* pHost, unsigned int flags) {
   if (g_tls.in_callback) return rt_ret(cudaErrorNotPermitted);
-  if (!pDevice || !pHost || flags != 0) return rt_ret(cudaErrorInvalidValue);
+  if (!pDevice || !pHost) return rt_ret(cudaErrorInvalidValue);
+  if (flags != 0) {
+    *pDevice = nullptr;
+    return rt_ret(cudaErrorInvalidValue);
+  }
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   (void)s.ensure_rt_ctx_locked();
@@ -3425,7 +3429,7 @@ CUresult CUDAAPI cuDevicePrimaryCtxRelease_v2(CUdevice dev) {
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   if (dev < 0 || dev >= kDeviceCount) return CUDA_ERROR_INVALID_DEVICE;
   if (s.primary_refcount == 0) return CUDA_ERROR_INVALID_CONTEXT;
-  if (--s.primary_refcount == 0) destroy_primary_locked(s);
+  if (--s.primary_refcount == 0) destroy_primary_locked(s, /*free_pinned=*/false);
   return CUDA_SUCCESS;
 }
 
@@ -3458,7 +3462,7 @@ CUresult CUDAAPI cuDevicePrimaryCtxReset_v2(CUdevice dev) {
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   if (dev < 0 || dev >= kDeviceCount) return CUDA_ERROR_INVALID_DEVICE;
-  destroy_primary_locked(s);
+  destroy_primary_locked(s, /*free_pinned=*/true);
   return CUDA_SUCCESS;
 }
 

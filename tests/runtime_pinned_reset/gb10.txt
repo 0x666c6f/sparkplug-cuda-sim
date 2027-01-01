@@ -1,0 +1,20 @@
+map 0 1: 0 0 0
+map 0 0: 1 0 1
+map 1 1: 1 1 0
+map 1 0: 1 0 1
+map 4294967295 1: 1 1 0
+map 4294967295 0: 1 0 1
+runtime reset: 0
+attributes: 0 0 -1
+attributes: 0 0 -1
+attributes: 0 0 -1
+map 0 1: 0 0 0
+map 0 0: 1 0 1
+map 1 1: 1 1 0
+map 1 0: 1 0 1
+map 4294967295 1: 1 1 0
+map 4294967295 0: 1 0 1
+driver reset: 0
+attributes: 0 0 -1
+attributes: 0 0 -1
+attributes: 0 0 -1
