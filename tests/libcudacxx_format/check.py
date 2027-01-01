@@ -17,34 +17,61 @@ def run_orders(program, orders):
         print(f"{order}: {p.stdout.strip()}")
 
 
-def refused(cxx, root):
+def probe_jobs():
     head = '#include "cuda_builtins.h"\n#include <cuda/std/__format_>\n'
-    jobs = [
-        ("public <cuda/std/format> absent in CUDA 13.5", '#include "cuda_builtins.h"\n#include <cuda/std/format>\n', False),
-        ("public <cuda/format> absent in CUDA 13.5", '#include "cuda_builtins.h"\n#include <cuda/format>\n', False),
-        ("public <cuda/std/print> absent in CUDA 13.5", '#include "cuda_builtins.h"\n#include <cuda/std/print>\n', False),
-        ("cuda::std::format absent (no cuda::std::string)", head + 'auto f() { return cuda::std::format("{}", 1); }\n', False),
-        ("cuda::std::vformat absent", head + 'auto f(int x) { return cuda::std::vformat("{}", cuda::std::make_format_args(x)); }\n', False),
-        ("cuda::std::runtime_format absent (named dynamic_format in CUDA 13.5)", head + 'void f(char* b, const char* s) { cuda::std::format_to(b, cuda::std::runtime_format(s), 1); }\n', False),
-        ("unformattable user struct rejected", head + 'struct U { int x; }; void f(char* b, U u) { cuda::std::format_to(b, "{}", u); }\n', False),
-        ("valid baseline compiles", head + 'void f(char* b) { cuda::std::format_to(b, "{}", 42); (void)cuda::std::formatted_size("{}", 42); }\n', True),
+    # (label, source, expect_ok, reason the compiler must give when it refuses)
+    return [
+        ("public <cuda/std/format> absent in CUDA 13.5", '#include "cuda_builtins.h"\n#include <cuda/std/format>\n', False, "cuda/std/format: No such file"),
+        ("public <cuda/format> absent in CUDA 13.5", '#include "cuda_builtins.h"\n#include <cuda/format>\n', False, "cuda/format: No such file"),
+        ("public <cuda/std/print> absent in CUDA 13.5", '#include "cuda_builtins.h"\n#include <cuda/std/print>\n', False, "cuda/std/print: No such file"),
+        ("cuda::std::format absent (no cuda::std::string)", head + 'auto f() { return cuda::std::format("{}", 1); }\n', False, "'format' is not a member of 'cuda::std'"),
+        ("cuda::std::vformat absent", head + 'auto f(int x) { return cuda::std::vformat("{}", cuda::std::make_format_args(x)); }\n', False, "'vformat' is not a member of 'cuda::std'"),
+        ("cuda::std::runtime_format absent (named dynamic_format in CUDA 13.5)", head + 'void f(char* b, const char* s) { cuda::std::format_to(b, cuda::std::runtime_format(s), 1); }\n', False, "'runtime_format' is not a member of 'cuda::std'"),
+        ("unformattable user struct rejected", head + 'struct U { int x; }; void f(char* b, U u) { cuda::std::format_to(b, "{}", u); }\n', False, "use of deleted function 'cuda::std::__4::formatter<U, char>::formatter()'"),
+        ("valid baseline compiles", head + 'void f(char* b) { cuda::std::format_to(b, "{}", 42); (void)cuda::std::formatted_size("{}", 42); }\n', True, None),
     ]
 
+
+def run_probes(cxx, root, includes, jobs):
+    """Each refusal must fail for its own reason, so a broken include path cannot pass as a refusal."""
+    inc = [a for d in includes for a in ("-I", str(d))]
+
     def one(job):
-        label, src, expect_ok = job
+        label, src, expect_ok, reason = job
         p = subprocess.run(
-            [cxx, *FLAGS, "-w", "-fsyntax-only", "-I", CORE, "-I", CORE / "include", "-isystem", root, "-x", "c++", "-"],
+            [cxx, *FLAGS, "-w", "-fsyntax-only", *inc, "-isystem", str(root), "-x", "c++", "-"],
             input=src, env=dict(os.environ, LC_ALL="C"), capture_output=True, text=True,
         )
         if (p.returncode == 0) != expect_ok:
             return f"{label}: expected ok={expect_ok}, got rc={p.returncode}\n{p.stderr[:1000]}"
+        if not expect_ok and reason not in p.stderr:
+            return f"{label}: refused for another reason (expected {reason!r})\n{p.stderr[:1000]}"
         return None
 
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        bad = [b for b in pool.map(one, jobs) if b]
+        return [b for b in pool.map(one, jobs) if b]
+
+
+def refused(cxx, root):
+    jobs = probe_jobs()
+    bad = run_probes(cxx, root, [CORE, CORE / "include"], jobs)
     if bad:
         sys.exit("\n".join(bad))
-    print(f"{len(jobs)} compile probes passed (7 unsupported/absent forms rejected, 1 valid baseline compiled)")
+    print(f"{len(jobs)} compile probes passed (7 unsupported/absent forms rejected for their own reason, 1 valid baseline compiled)")
+
+
+def source_headers(cxx, root, includes, repo_root, tmp):
+    """Compiles the valid baseline with -MD and returns every header it read from the source tree's emu/."""
+    dep = pathlib.Path(tmp) / "baseline.d"
+    src = probe_jobs()[-1][1]
+    inc = [a for d in includes for a in ("-I", str(d))]
+    subprocess.run(
+        [cxx, *FLAGS, "-w", "-fsyntax-only", "-MD", "-MF", str(dep), *inc, "-isystem", str(root), "-x", "c++", "-"],
+        input=src, env=dict(os.environ, LC_ALL="C"), check=True, capture_output=True, text=True,
+    )
+    emu = repo_root / "emu"
+    words = dep.read_text().replace("\\\n", " ").split()
+    return sorted({w for w in words if w.startswith(str(emu) + "/")})
 
 
 def fault(cxx, root):
@@ -116,23 +143,33 @@ def installed(build_dir, root):
         if p.returncode == 0 or "mismatch in int_default" not in p.stderr:
             sys.exit(f"installed faulty-format control not caught: rc={p.returncode}\n{p.stderr}")
 
-        # Verify public format/print headers remain unavailable against the installed prefix
+        # Replay every compile probe against the installed prefix: the valid baseline must compile
+        # and each absent or unsupported form must fail for its own reason.
         inc = prefix / "include/cuda-emulator"
-        for hdr in ("cuda/std/format", "cuda/format", "cuda/std/print"):
-            q = subprocess.run(
-                [cxx, *FLAGS, "-w", "-fsyntax-only", "-I", str(inc), "-I", str(inc / "include"), "-isystem", str(root), "-x", "c++", "-"],
-                input=f'#include "cuda_builtins.h"\n#include <{hdr}>\n',
-                env=dict(os.environ, LC_ALL="C"), capture_output=True, text=True,
-            )
-            if q.returncode == 0:
-                sys.exit(f"installed {build_type} consumer unexpectedly compiled <{hdr}>")
+        bad = run_probes(cxx, root, [inc, inc / "include"], probe_jobs())
+        if bad:
+            sys.exit(f"installed {build_type} prefix:\n" + "\n".join(bad))
+        # Control: a prefix without the emulator headers must not pass as eight refusals.
+        broken = run_probes(cxx, root, [tmp / "missing", tmp / "missing/include"], probe_jobs())
+        if len(broken) != len(probe_jobs()):
+            sys.exit(f"broken-prefix control not caught: {len(broken)} of {len(probe_jobs())} probes flagged")
+
+        # The installed baseline must read no header from the source tree's emu/.
+        leaked = source_headers(cxx, root, [inc, inc / "include"], repo_root, tmp)
+        if leaked:
+            sys.exit(f"installed {build_type} prefix read {len(leaked)} source-tree headers, first {leaked[0]}")
+        # Control: the same detector must see the source-tree headers when it is pointed at them.
+        seen = source_headers(cxx, root, [CORE, CORE / "include"], repo_root, tmp)
+        if not seen:
+            sys.exit("source-header control not caught: the source-tree build read no emu/ header")
 
         # Verify unsupported floating-point formatter traps with CCCL_ENABLE_ASSERTIONS
         p_fp = subprocess.run([str(bld / "format_fp_stub")], capture_output=True, text=True)
         if p_fp.returncode == 0 or "not implemented" not in p_fp.stderr:
             sys.exit(f"installed fp formatter stub did not trap as expected: rc={p_fp.returncode}\n{p_fp.stderr}")
 
-        print(f"installed {build_type} consumer: exact outputs passed, public format/print headers unavailable, fp formatter stub trapped, faulty-format caught, no source-tree links")
+        print(f"installed {build_type} consumer: exact outputs passed, {len(probe_jobs())} compile probes replayed on the prefix (broken-prefix control caught), "
+              f"fp formatter stub trapped, faulty-format caught, no source-tree links or headers (control read {len(seen)} source headers)")
 
 
 def main():
