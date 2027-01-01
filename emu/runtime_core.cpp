@@ -8736,6 +8736,11 @@ cudaError_t CUDARTAPI cudaGraphGetRootNodes(cudaGraph_t graph, cudaGraphNode_t* 
   return cudaSuccess;
 }
 
+static bool graph_edge_has_metadata(const CUgraphEdgeData& edge) {
+  const CUgraphEdgeData default_edge{};
+  return memcmp(&edge, &default_edge, sizeof(edge)) != 0;
+}
+
 cudaError_t CUDARTAPI cudaGraphGetEdges(cudaGraph_t graph, cudaGraphNode_t* from, cudaGraphNode_t* to,
                                         cudaGraphEdgeData* edgeData, size_t* numEdges) {
   if (g_tls.in_callback) return rt_ret(cudaErrorNotPermitted);
@@ -8751,13 +8756,22 @@ cudaError_t CUDARTAPI cudaGraphGetEdges(cudaGraph_t graph, cudaGraphNode_t* from
     *numEdges = total;
     return cudaSuccess;
   }
-  size_t cap = *numEdges, written = 0;
+  const size_t cap = *numEdges;
+  if (cap == 0) return rt_ret(cudaErrorInvalidValue);
+  std::fill_n(from, cap, nullptr);
+  std::fill_n(to, cap, nullptr);
+  size_t written = 0;
   for (CUgraphNode n : git->second.nodes) {
     const GraphNodeRecord& nr = s.graph_nodes.at(n);
     for (size_t i = 0; i < nr.deps.size() && written < cap; ++i) {
+      const auto& edge = nr.dep_edge_data[i];
+      if (!edgeData && graph_edge_has_metadata(edge)) {
+        to[written] = n;
+        return rt_ret(cudaErrorLossyQuery);
+      }
       from[written] = nr.deps[i];
       to[written] = n;
-      if (edgeData) memcpy(&edgeData[written], &nr.dep_edge_data[i], sizeof(cudaGraphEdgeData));
+      if (edgeData) memcpy(&edgeData[written], &edge, sizeof(cudaGraphEdgeData));
       ++written;
     }
   }
@@ -8827,11 +8841,16 @@ cudaError_t CUDARTAPI cudaGraphNodeGetDependencies(cudaGraphNode_t node, cudaGra
     *pNumDependencies = dv.size();
     return cudaSuccess;
   }
-  const size_t n = std::min(*pNumDependencies, dv.size());
+  const size_t cap = *pNumDependencies;
+  if (cap == 0) return rt_ret(cudaErrorInvalidValue);
+  const size_t n = std::min(cap, dv.size());
   for (size_t i = 0; i < n; ++i) {
     pDependencies[i] = dv[i];
-    if (edgeData) memcpy(&edgeData[i], &nit->second.dep_edge_data[i], sizeof(cudaGraphEdgeData));
+    const auto& edge = nit->second.dep_edge_data[i];
+    if (!edgeData && graph_edge_has_metadata(edge)) return rt_ret(cudaErrorLossyQuery);
+    if (edgeData) memcpy(&edgeData[i], &edge, sizeof(cudaGraphEdgeData));
   }
+  std::fill(pDependencies + n, pDependencies + cap, nullptr);
   *pNumDependencies = n;
   return cudaSuccess;
 }
@@ -8850,11 +8869,16 @@ cudaError_t CUDARTAPI cudaGraphNodeGetDependentNodes(cudaGraphNode_t node, cudaG
     *pNumDependentNodes = dv.size();
     return cudaSuccess;
   }
-  const size_t n = std::min(*pNumDependentNodes, dv.size());
+  const size_t cap = *pNumDependentNodes;
+  if (cap == 0) return rt_ret(cudaErrorInvalidValue);
+  const size_t n = std::min(cap, dv.size());
   for (size_t i = 0; i < n; ++i) {
     pDependentNodes[i] = dv[i];
-    if (edgeData) memcpy(&edgeData[i], &nit->second.dependent_edge_data[i], sizeof(cudaGraphEdgeData));
+    const auto& edge = nit->second.dependent_edge_data[i];
+    if (!edgeData && graph_edge_has_metadata(edge)) return rt_ret(cudaErrorLossyQuery);
+    if (edgeData) memcpy(&edgeData[i], &edge, sizeof(cudaGraphEdgeData));
   }
+  std::fill(pDependentNodes + n, pDependentNodes + cap, nullptr);
   *pNumDependentNodes = n;
   return cudaSuccess;
 }
@@ -10507,6 +10531,32 @@ CUresult CUDAAPI cuGraphRemoveDependencies_v2(CUgraph hGraph, const CUgraphNode*
   if (ic != CUDA_SUCCESS) return ic;
   return rt_to_cu(cudaGraphRemoveDependencies(
       hGraph, from, to, reinterpret_cast<const cudaGraphEdgeData*>(edgeData), numDependencies));
+}
+
+// CUDA 10 graph dependency entry points have no edge-data argument.
+static CUresult CUDAAPI graph_get_edges_10000(CUgraph graph, CUgraphNode* from,
+                                            CUgraphNode* to, size_t* count) {
+  return cuGraphGetEdges_v2(graph, from, to, nullptr, count);
+}
+
+static CUresult CUDAAPI graph_node_get_dependencies_10000(CUgraphNode node,
+                                                        CUgraphNode* dependencies, size_t* count) {
+  return cuGraphNodeGetDependencies_v2(node, dependencies, nullptr, count);
+}
+
+static CUresult CUDAAPI graph_node_get_dependent_nodes_10000(CUgraphNode node,
+                                                           CUgraphNode* dependents, size_t* count) {
+  return cuGraphNodeGetDependentNodes_v2(node, dependents, nullptr, count);
+}
+
+static CUresult CUDAAPI graph_add_dependencies_10000(CUgraph graph, const CUgraphNode* from,
+                                                    const CUgraphNode* to, size_t count) {
+  return cuGraphAddDependencies_v2(graph, from, to, nullptr, count);
+}
+
+static CUresult CUDAAPI graph_remove_dependencies_10000(CUgraph graph, const CUgraphNode* from,
+                                                       const CUgraphNode* to, size_t count) {
+  return cuGraphRemoveDependencies_v2(graph, from, to, nullptr, count);
 }
 
 CUresult CUDAAPI cuGraphDestroyNode(CUgraphNode hNode) {
@@ -16640,19 +16690,19 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
     {"cuGraphExecGetFlags", 12000, reinterpret_cast<void*>(&cuGraphExecGetFlags)},
     {"cuGraphGetNodes", 10000, reinterpret_cast<void*>(&cuGraphGetNodes)},
     {"cuGraphGetRootNodes", 10000, reinterpret_cast<void*>(&cuGraphGetRootNodes)},
-    {"cuGraphGetEdges", 10000, reinterpret_cast<void*>(&cuGraphGetEdges_v2)},
+    {"cuGraphGetEdges", 12030, reinterpret_cast<void*>(&cuGraphGetEdges_v2)},
     {"cuGraphGetEdges_v2", 12030, reinterpret_cast<void*>(&cuGraphGetEdges_v2)},
     {"cuGraphNodeGetType", 10000, reinterpret_cast<void*>(&cuGraphNodeGetType)},
     {"cuGraphNodeGetContainingGraph", 12060, reinterpret_cast<void*>(&cuGraphNodeGetContainingGraph)},
     {"cuGraphNodeGetLocalId", 12060, reinterpret_cast<void*>(&cuGraphNodeGetLocalId)},
     {"cuGraphNodeGetToolsId", 12060, reinterpret_cast<void*>(&cuGraphNodeGetToolsId)},
-    {"cuGraphNodeGetDependencies", 10000, reinterpret_cast<void*>(&cuGraphNodeGetDependencies_v2)},
+    {"cuGraphNodeGetDependencies", 12030, reinterpret_cast<void*>(&cuGraphNodeGetDependencies_v2)},
     {"cuGraphNodeGetDependencies_v2", 12030, reinterpret_cast<void*>(&cuGraphNodeGetDependencies_v2)},
-    {"cuGraphNodeGetDependentNodes", 10000, reinterpret_cast<void*>(&cuGraphNodeGetDependentNodes_v2)},
+    {"cuGraphNodeGetDependentNodes", 12030, reinterpret_cast<void*>(&cuGraphNodeGetDependentNodes_v2)},
     {"cuGraphNodeGetDependentNodes_v2", 12030, reinterpret_cast<void*>(&cuGraphNodeGetDependentNodes_v2)},
-    {"cuGraphAddDependencies", 10000, reinterpret_cast<void*>(&cuGraphAddDependencies_v2)},
+    {"cuGraphAddDependencies", 12030, reinterpret_cast<void*>(&cuGraphAddDependencies_v2)},
     {"cuGraphAddDependencies_v2", 12030, reinterpret_cast<void*>(&cuGraphAddDependencies_v2)},
-    {"cuGraphRemoveDependencies", 10000, reinterpret_cast<void*>(&cuGraphRemoveDependencies_v2)},
+    {"cuGraphRemoveDependencies", 12030, reinterpret_cast<void*>(&cuGraphRemoveDependencies_v2)},
     {"cuGraphRemoveDependencies_v2", 12030, reinterpret_cast<void*>(&cuGraphRemoveDependencies_v2)},
     {"cuGraphDestroyNode", 10000, reinterpret_cast<void*>(&cuGraphDestroyNode)},
     {"cuGraphAddEmptyNode", 10000, reinterpret_cast<void*>(&cuGraphAddEmptyNode)},
@@ -16930,6 +16980,25 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
         return CUDA_SUCCESS;
       }
       *pfn = reinterpret_cast<void*>(&cuLaunchHostFunc_v2_ptsz);
+      if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
+      return CUDA_SUCCESS;
+    }
+  }
+
+  if (cudaVersion >= 10000 && cudaVersion < 12030) {
+    static const struct {
+      const char* name;
+      void* fn;
+    } legacy_graph_dependencies[] = {
+      {"cuGraphGetEdges", reinterpret_cast<void*>(&graph_get_edges_10000)},
+      {"cuGraphNodeGetDependencies", reinterpret_cast<void*>(&graph_node_get_dependencies_10000)},
+      {"cuGraphNodeGetDependentNodes", reinterpret_cast<void*>(&graph_node_get_dependent_nodes_10000)},
+      {"cuGraphAddDependencies", reinterpret_cast<void*>(&graph_add_dependencies_10000)},
+      {"cuGraphRemoveDependencies", reinterpret_cast<void*>(&graph_remove_dependencies_10000)},
+    };
+    for (const auto& entry : legacy_graph_dependencies) {
+      if (strcmp(entry.name, symbol) != 0) continue;
+      *pfn = entry.fn;
       if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
       return CUDA_SUCCESS;
     }

@@ -1,0 +1,39 @@
+cuGraphGetEdges: 0 2 0 0 0 0 0 1 1
+cuGraphNodeGetDependencies: 0 2 0 0 0 0 0 1 1
+cuGraphNodeGetDependentNodes: 0 2 0 0 0 0 0 1 1
+cuGraphAddDependencies: 0 2 0 0 0 0 0 1 1
+cuGraphRemoveDependencies: 0 2 0 0 0 0 0 1 1
+default add old: 0
+old edge count: 0 1
+old edge read: 0 1 1 1
+new edge read: 0 1 1 1 0 0 0
+deps old count: 0 1
+deps old: 0 1 1
+deps new: 0 1 1 0 0
+dependents old count: 0 1
+dependents old: 0 1 1
+dependents new: 0 1 1 0 0
+default zero capacity: 1 1 1 0
+default remove new: 0
+default add new, remove old: 0 0
+programmatic add: 0
+old edge count: 0 1
+old edge read: 402 1 0 1
+new edge read: 0 1 1 1 1 1 0
+deps old count: 0 1
+deps old: 402 1 1
+deps new: 0 1 1 1 1
+dependents old count: 0 1
+dependents old: 402 1 1
+dependents new: 0 1 1 1 1
+lossy capacity 0 edges: 402 2 0 1 0 0
+lossy capacity 0 deps: 402 2 1 1
+lossy capacity 0 dependents: 402 2 1 1
+lossy capacity 1 edges: 402 2 0 1 0 0
+lossy capacity 1 deps: 402 2 1 1
+lossy capacity 1 dependents: 402 2 1 1
+lossy zero capacity: 1 0 1 1
+programmatic remove old: 0 0 0
+mixed edges: 402 4 1 0 3
+mixed deps: 402 3 1 0 1
+mixed dependents: 402 3 1 0 1
