@@ -1,0 +1,145 @@
+// Shared by capture.cu and consumer/consumer.cpp: every sured.b form that ptxas 13.5 takes for sm_121a, and the
+// probes each one runs. Generated; one line per form.
+struct Form { const char* name; int op, bits, is_signed, geometry, mode; };
+enum { kAdd = 0, kMin = 1, kMax = 2, kAnd = 3, kOr = 4 };
+static const Form kForms[] = {
+    {"sured.b.add.1d.u32.trap", 0, 32, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.add.1d.u32.clamp", 0, 32, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.add.1d.u32.zero", 0, 32, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.add.2d.u32.trap", 0, 32, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.add.2d.u32.clamp", 0, 32, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.add.2d.u32.zero", 0, 32, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.add.3d.u32.trap", 0, 32, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.add.3d.u32.clamp", 0, 32, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.add.3d.u32.zero", 0, 32, 0, 3, cudaBoundaryModeZero},
+    {"sured.b.add.1d.s32.trap", 0, 32, 1, 1, cudaBoundaryModeTrap},
+    {"sured.b.add.1d.s32.clamp", 0, 32, 1, 1, cudaBoundaryModeClamp},
+    {"sured.b.add.1d.s32.zero", 0, 32, 1, 1, cudaBoundaryModeZero},
+    {"sured.b.add.2d.s32.trap", 0, 32, 1, 2, cudaBoundaryModeTrap},
+    {"sured.b.add.2d.s32.clamp", 0, 32, 1, 2, cudaBoundaryModeClamp},
+    {"sured.b.add.2d.s32.zero", 0, 32, 1, 2, cudaBoundaryModeZero},
+    {"sured.b.add.3d.s32.trap", 0, 32, 1, 3, cudaBoundaryModeTrap},
+    {"sured.b.add.3d.s32.clamp", 0, 32, 1, 3, cudaBoundaryModeClamp},
+    {"sured.b.add.3d.s32.zero", 0, 32, 1, 3, cudaBoundaryModeZero},
+    {"sured.b.add.1d.u64.trap", 0, 64, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.add.1d.u64.clamp", 0, 64, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.add.1d.u64.zero", 0, 64, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.add.2d.u64.trap", 0, 64, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.add.2d.u64.clamp", 0, 64, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.add.2d.u64.zero", 0, 64, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.add.3d.u64.trap", 0, 64, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.add.3d.u64.clamp", 0, 64, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.add.3d.u64.zero", 0, 64, 0, 3, cudaBoundaryModeZero},
+    {"sured.b.min.1d.u32.trap", 1, 32, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.min.1d.u32.clamp", 1, 32, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.min.1d.u32.zero", 1, 32, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.min.2d.u32.trap", 1, 32, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.min.2d.u32.clamp", 1, 32, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.min.2d.u32.zero", 1, 32, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.min.3d.u32.trap", 1, 32, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.min.3d.u32.clamp", 1, 32, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.min.3d.u32.zero", 1, 32, 0, 3, cudaBoundaryModeZero},
+    {"sured.b.min.1d.s32.trap", 1, 32, 1, 1, cudaBoundaryModeTrap},
+    {"sured.b.min.1d.s32.clamp", 1, 32, 1, 1, cudaBoundaryModeClamp},
+    {"sured.b.min.1d.s32.zero", 1, 32, 1, 1, cudaBoundaryModeZero},
+    {"sured.b.min.2d.s32.trap", 1, 32, 1, 2, cudaBoundaryModeTrap},
+    {"sured.b.min.2d.s32.clamp", 1, 32, 1, 2, cudaBoundaryModeClamp},
+    {"sured.b.min.2d.s32.zero", 1, 32, 1, 2, cudaBoundaryModeZero},
+    {"sured.b.min.3d.s32.trap", 1, 32, 1, 3, cudaBoundaryModeTrap},
+    {"sured.b.min.3d.s32.clamp", 1, 32, 1, 3, cudaBoundaryModeClamp},
+    {"sured.b.min.3d.s32.zero", 1, 32, 1, 3, cudaBoundaryModeZero},
+    {"sured.b.min.1d.u64.trap", 1, 64, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.min.1d.u64.clamp", 1, 64, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.min.1d.u64.zero", 1, 64, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.min.2d.u64.trap", 1, 64, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.min.2d.u64.clamp", 1, 64, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.min.2d.u64.zero", 1, 64, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.min.3d.u64.trap", 1, 64, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.min.3d.u64.clamp", 1, 64, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.min.3d.u64.zero", 1, 64, 0, 3, cudaBoundaryModeZero},
+    {"sured.b.min.1d.s64.trap", 1, 64, 1, 1, cudaBoundaryModeTrap},
+    {"sured.b.min.1d.s64.clamp", 1, 64, 1, 1, cudaBoundaryModeClamp},
+    {"sured.b.min.1d.s64.zero", 1, 64, 1, 1, cudaBoundaryModeZero},
+    {"sured.b.min.2d.s64.trap", 1, 64, 1, 2, cudaBoundaryModeTrap},
+    {"sured.b.min.2d.s64.clamp", 1, 64, 1, 2, cudaBoundaryModeClamp},
+    {"sured.b.min.2d.s64.zero", 1, 64, 1, 2, cudaBoundaryModeZero},
+    {"sured.b.min.3d.s64.trap", 1, 64, 1, 3, cudaBoundaryModeTrap},
+    {"sured.b.min.3d.s64.clamp", 1, 64, 1, 3, cudaBoundaryModeClamp},
+    {"sured.b.min.3d.s64.zero", 1, 64, 1, 3, cudaBoundaryModeZero},
+    {"sured.b.max.1d.u32.trap", 2, 32, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.max.1d.u32.clamp", 2, 32, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.max.1d.u32.zero", 2, 32, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.max.2d.u32.trap", 2, 32, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.max.2d.u32.clamp", 2, 32, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.max.2d.u32.zero", 2, 32, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.max.3d.u32.trap", 2, 32, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.max.3d.u32.clamp", 2, 32, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.max.3d.u32.zero", 2, 32, 0, 3, cudaBoundaryModeZero},
+    {"sured.b.max.1d.s32.trap", 2, 32, 1, 1, cudaBoundaryModeTrap},
+    {"sured.b.max.1d.s32.clamp", 2, 32, 1, 1, cudaBoundaryModeClamp},
+    {"sured.b.max.1d.s32.zero", 2, 32, 1, 1, cudaBoundaryModeZero},
+    {"sured.b.max.2d.s32.trap", 2, 32, 1, 2, cudaBoundaryModeTrap},
+    {"sured.b.max.2d.s32.clamp", 2, 32, 1, 2, cudaBoundaryModeClamp},
+    {"sured.b.max.2d.s32.zero", 2, 32, 1, 2, cudaBoundaryModeZero},
+    {"sured.b.max.3d.s32.trap", 2, 32, 1, 3, cudaBoundaryModeTrap},
+    {"sured.b.max.3d.s32.clamp", 2, 32, 1, 3, cudaBoundaryModeClamp},
+    {"sured.b.max.3d.s32.zero", 2, 32, 1, 3, cudaBoundaryModeZero},
+    {"sured.b.max.1d.u64.trap", 2, 64, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.max.1d.u64.clamp", 2, 64, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.max.1d.u64.zero", 2, 64, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.max.2d.u64.trap", 2, 64, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.max.2d.u64.clamp", 2, 64, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.max.2d.u64.zero", 2, 64, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.max.3d.u64.trap", 2, 64, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.max.3d.u64.clamp", 2, 64, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.max.3d.u64.zero", 2, 64, 0, 3, cudaBoundaryModeZero},
+    {"sured.b.max.1d.s64.trap", 2, 64, 1, 1, cudaBoundaryModeTrap},
+    {"sured.b.max.1d.s64.clamp", 2, 64, 1, 1, cudaBoundaryModeClamp},
+    {"sured.b.max.1d.s64.zero", 2, 64, 1, 1, cudaBoundaryModeZero},
+    {"sured.b.max.2d.s64.trap", 2, 64, 1, 2, cudaBoundaryModeTrap},
+    {"sured.b.max.2d.s64.clamp", 2, 64, 1, 2, cudaBoundaryModeClamp},
+    {"sured.b.max.2d.s64.zero", 2, 64, 1, 2, cudaBoundaryModeZero},
+    {"sured.b.max.3d.s64.trap", 2, 64, 1, 3, cudaBoundaryModeTrap},
+    {"sured.b.max.3d.s64.clamp", 2, 64, 1, 3, cudaBoundaryModeClamp},
+    {"sured.b.max.3d.s64.zero", 2, 64, 1, 3, cudaBoundaryModeZero},
+    {"sured.b.and.1d.b32.trap", 3, 32, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.and.1d.b32.clamp", 3, 32, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.and.1d.b32.zero", 3, 32, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.and.2d.b32.trap", 3, 32, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.and.2d.b32.clamp", 3, 32, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.and.2d.b32.zero", 3, 32, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.and.3d.b32.trap", 3, 32, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.and.3d.b32.clamp", 3, 32, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.and.3d.b32.zero", 3, 32, 0, 3, cudaBoundaryModeZero},
+    {"sured.b.or.1d.b32.trap", 4, 32, 0, 1, cudaBoundaryModeTrap},
+    {"sured.b.or.1d.b32.clamp", 4, 32, 0, 1, cudaBoundaryModeClamp},
+    {"sured.b.or.1d.b32.zero", 4, 32, 0, 1, cudaBoundaryModeZero},
+    {"sured.b.or.2d.b32.trap", 4, 32, 0, 2, cudaBoundaryModeTrap},
+    {"sured.b.or.2d.b32.clamp", 4, 32, 0, 2, cudaBoundaryModeClamp},
+    {"sured.b.or.2d.b32.zero", 4, 32, 0, 2, cudaBoundaryModeZero},
+    {"sured.b.or.3d.b32.trap", 4, 32, 0, 3, cudaBoundaryModeTrap},
+    {"sured.b.or.3d.b32.clamp", 4, 32, 0, 3, cudaBoundaryModeClamp},
+    {"sured.b.or.3d.b32.zero", 4, 32, 0, 3, cudaBoundaryModeZero},
+};
+static const int kWidth = 4, kHeight = 2, kDepth = 2;
+// Cells as they start, for 32- and 64-bit elements: the values next to the wrap and to the sign.
+static unsigned long long seed(int bits, int cell) {
+  static const unsigned long long s32[] = {0xFFFFFFF0ull, 0x00000003ull, 0x7FFFFFFFull, 0x80000000ull};
+  static const unsigned long long s64[] = {0xFFFFFFFFFFFFFFF0ull, 3ull, 0x7FFFFFFFFFFFFFFFull, 0x8000000000000000ull};
+  return (bits == 32 ? s32 : s64)[cell % 4] ^ (unsigned long long)(cell / 4) << 8;
+}
+struct Probe { const char* name; int x, y, z; unsigned long long operand; };
+// x, y and z in elements; geometry g has the probes until the first with axis > g. The operands of the two inside
+// tell signed from unsigned and show a wrap.
+static int probes(int geometry, Probe* out) {
+  const int ym = geometry >= 2, zm = geometry >= 3;
+  int n = 0;
+  out[n++] = {"in0", 0, ym, zm, 0x20ull};
+  out[n++] = {"in1", 3, ym, zm, 0x7FFFFFFFFFFFFFFFull};
+  out[n++] = {"x_high", kWidth, ym, zm, 5ull};
+  out[n++] = {"x_low", -1, ym, zm, 5ull};
+  if (geometry >= 2) out[n++] = {"y_high", 1, kHeight, zm, 5ull};
+  if (geometry >= 3) out[n++] = {"z_high", 1, ym, kDepth, 5ull};
+  return n;
+}
+static int cells(int geometry) { return kWidth * (geometry >= 2 ? kHeight : 1) * (geometry >= 3 ? kDepth : 1); }

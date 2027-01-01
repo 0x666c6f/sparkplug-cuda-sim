@@ -1,0 +1,586 @@
+form=sured.b.add.1d.u32.trap probe=in0 cuda_err=0 array=00000010,00000003,7fffffff,80000000
+form=sured.b.add.1d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,7fffffff
+form=sured.b.add.1d.u32.clamp probe=in0 cuda_err=0 array=00000010,00000003,7fffffff,80000000
+form=sured.b.add.1d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,7fffffff
+form=sured.b.add.1d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000005
+form=sured.b.add.1d.u32.clamp probe=x_low cuda_err=0 array=fffffff5,00000003,7fffffff,80000000
+form=sured.b.add.1d.u32.zero probe=in0 cuda_err=0 array=00000010,00000003,7fffffff,80000000
+form=sured.b.add.1d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,7fffffff
+form=sured.b.add.1d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.add.1d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.add.2d.u32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,ffffff10,00000103,7ffffeff,80000100
+form=sured.b.add.2d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,800000ff
+form=sured.b.add.2d.u32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,ffffff10,00000103,7ffffeff,80000100
+form=sured.b.add.2d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,800000ff
+form=sured.b.add.2d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000105
+form=sured.b.add.2d.u32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef5,00000103,7ffffeff,80000100
+form=sured.b.add.2d.u32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000108,7ffffeff,80000100
+form=sured.b.add.2d.u32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,ffffff10,00000103,7ffffeff,80000100
+form=sured.b.add.2d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,800000ff
+form=sured.b.add.2d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.add.2d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.add.2d.u32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.add.3d.u32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffd10,00000303,7ffffcff,80000300
+form=sured.b.add.3d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,800002ff
+form=sured.b.add.3d.u32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffd10,00000303,7ffffcff,80000300
+form=sured.b.add.3d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,800002ff
+form=sured.b.add.3d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000305
+form=sured.b.add.3d.u32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf5,00000303,7ffffcff,80000300
+form=sured.b.add.3d.u32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000308,7ffffcff,80000300
+form=sured.b.add.3d.u32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000308,7ffffcff,80000300
+form=sured.b.add.3d.u32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffd10,00000303,7ffffcff,80000300
+form=sured.b.add.3d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,800002ff
+form=sured.b.add.3d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.3d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.3d.u32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.3d.u32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.1d.s32.trap probe=in0 cuda_err=0 array=00000010,00000003,7fffffff,80000000
+form=sured.b.add.1d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,7fffffff
+form=sured.b.add.1d.s32.clamp probe=in0 cuda_err=0 array=00000010,00000003,7fffffff,80000000
+form=sured.b.add.1d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,7fffffff
+form=sured.b.add.1d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000005
+form=sured.b.add.1d.s32.clamp probe=x_low cuda_err=0 array=fffffff5,00000003,7fffffff,80000000
+form=sured.b.add.1d.s32.zero probe=in0 cuda_err=0 array=00000010,00000003,7fffffff,80000000
+form=sured.b.add.1d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,7fffffff
+form=sured.b.add.1d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.add.1d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.add.2d.s32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,ffffff10,00000103,7ffffeff,80000100
+form=sured.b.add.2d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,800000ff
+form=sured.b.add.2d.s32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,ffffff10,00000103,7ffffeff,80000100
+form=sured.b.add.2d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,800000ff
+form=sured.b.add.2d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000105
+form=sured.b.add.2d.s32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef5,00000103,7ffffeff,80000100
+form=sured.b.add.2d.s32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000108,7ffffeff,80000100
+form=sured.b.add.2d.s32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,ffffff10,00000103,7ffffeff,80000100
+form=sured.b.add.2d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,800000ff
+form=sured.b.add.2d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.add.2d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.add.2d.s32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.add.3d.s32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffd10,00000303,7ffffcff,80000300
+form=sured.b.add.3d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,800002ff
+form=sured.b.add.3d.s32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffd10,00000303,7ffffcff,80000300
+form=sured.b.add.3d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,800002ff
+form=sured.b.add.3d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000305
+form=sured.b.add.3d.s32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf5,00000303,7ffffcff,80000300
+form=sured.b.add.3d.s32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000308,7ffffcff,80000300
+form=sured.b.add.3d.s32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000308,7ffffcff,80000300
+form=sured.b.add.3d.s32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffd10,00000303,7ffffcff,80000300
+form=sured.b.add.3d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,800002ff
+form=sured.b.add.3d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.3d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.3d.s32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.3d.s32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.1d.u64.trap probe=in0 cuda_err=0 array=0000000000000010,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.add.1d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,ffffffffffffffff
+form=sured.b.add.1d.u64.clamp probe=in0 cuda_err=0 array=0000000000000010,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.add.1d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,ffffffffffffffff
+form=sured.b.add.1d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000005
+form=sured.b.add.1d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff5,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.add.1d.u64.zero probe=in0 cuda_err=0 array=0000000000000010,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.add.1d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,ffffffffffffffff
+form=sured.b.add.1d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.add.1d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.add.2d.u64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,ffffffffffffff10,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.add.2d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,00000000000000ff
+form=sured.b.add.2d.u64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,ffffffffffffff10,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.add.2d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,00000000000000ff
+form=sured.b.add.2d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000105
+form=sured.b.add.2d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef5,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.add.2d.u64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000108,7ffffffffffffeff,8000000000000100
+form=sured.b.add.2d.u64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,ffffffffffffff10,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.add.2d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,00000000000000ff
+form=sured.b.add.2d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.add.2d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.add.2d.u64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.add.3d.u64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffd10,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,00000000000002ff
+form=sured.b.add.3d.u64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffd10,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,00000000000002ff
+form=sured.b.add.3d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000305
+form=sured.b.add.3d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf5,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000308,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.clamp probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000308,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffd10,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,00000000000002ff
+form=sured.b.add.3d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.add.3d.u64.zero probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.1d.u32.trap probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.clamp probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,00000005
+form=sured.b.min.1d.u32.clamp probe=x_low cuda_err=0 array=00000005,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.zero probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.2d.u32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,00000005
+form=sured.b.min.2d.u32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000005,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000005,7ffffeff,80000100
+form=sured.b.min.2d.u32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.u32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.3d.u32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,00000005
+form=sured.b.min.3d.u32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000005,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000005,7ffffcff,80000300
+form=sured.b.min.3d.u32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000005,7ffffcff,80000300
+form=sured.b.min.3d.u32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.u32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.1d.s32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.1d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.min.2d.s32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000005,7ffffeff,80000100
+form=sured.b.min.2d.s32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.2d.s32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.min.3d.s32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000005,7ffffcff,80000300
+form=sured.b.min.3d.s32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000005,7ffffcff,80000300
+form=sured.b.min.3d.s32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.3d.s32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.min.1d.u64.trap probe=in0 cuda_err=0 array=0000000000000020,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,7fffffffffffffff
+form=sured.b.min.1d.u64.clamp probe=in0 cuda_err=0 array=0000000000000020,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,7fffffffffffffff
+form=sured.b.min.1d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,0000000000000005
+form=sured.b.min.1d.u64.clamp probe=x_low cuda_err=0 array=0000000000000005,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.u64.zero probe=in0 cuda_err=0 array=0000000000000020,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,7fffffffffffffff
+form=sured.b.min.1d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.2d.u64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000020,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,7fffffffffffffff
+form=sured.b.min.2d.u64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000020,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,7fffffffffffffff
+form=sured.b.min.2d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,0000000000000005
+form=sured.b.min.2d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000005,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.u64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000005,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.u64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000020,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,7fffffffffffffff
+form=sured.b.min.2d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.u64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.3d.u64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000020,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,7fffffffffffffff
+form=sured.b.min.3d.u64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000020,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,7fffffffffffffff
+form=sured.b.min.3d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,0000000000000005
+form=sured.b.min.3d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000005,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000005,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.clamp probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000005,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000020,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,7fffffffffffffff
+form=sured.b.min.3d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.u64.zero probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.1d.s64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.1d.s64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.min.2d.s64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000005,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.2d.s64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.min.3d.s64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000005,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.clamp probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000005,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.min.3d.s64.zero probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.1d.u32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.1d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.max.1d.u32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.1d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.max.1d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.1d.u32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.1d.u32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.1d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.max.1d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.1d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.2d.u32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.max.2d.u32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.max.2d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.max.2d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.u32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.3d.u32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.max.3d.u32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.max.3d.u32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.max.3d.u32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.u32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.1d.s32.trap probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.max.1d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.max.1d.s32.clamp probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.max.1d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.max.1d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,00000005
+form=sured.b.max.1d.s32.clamp probe=x_low cuda_err=0 array=00000005,00000003,7fffffff,80000000
+form=sured.b.max.1d.s32.zero probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.max.1d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.max.1d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.1d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.max.2d.s32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.max.2d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.max.2d.s32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.max.2d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.max.2d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,00000005
+form=sured.b.max.2d.s32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000005,00000103,7ffffeff,80000100
+form=sured.b.max.2d.s32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.s32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.max.2d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.max.2d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.2d.s32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.max.3d.s32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.max.3d.s32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.max.3d.s32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,00000005
+form=sured.b.max.3d.s32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000005,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.max.3d.s32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.3d.s32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.max.1d.u64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.2d.u64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.u64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.3d.u64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.clamp probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.u64.zero probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.1d.s64.trap probe=in0 cuda_err=0 array=0000000000000020,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.s64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,7fffffffffffffff
+form=sured.b.max.1d.s64.clamp probe=in0 cuda_err=0 array=0000000000000020,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.s64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,7fffffffffffffff
+form=sured.b.max.1d.s64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,0000000000000005
+form=sured.b.max.1d.s64.clamp probe=x_low cuda_err=0 array=0000000000000005,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.s64.zero probe=in0 cuda_err=0 array=0000000000000020,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.s64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,7fffffffffffffff
+form=sured.b.max.1d.s64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.1d.s64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000
+form=sured.b.max.2d.s64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000020,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.s64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,7fffffffffffffff
+form=sured.b.max.2d.s64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000020,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.s64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,7fffffffffffffff
+form=sured.b.max.2d.s64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,0000000000000005
+form=sured.b.max.2d.s64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000005,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.s64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.s64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,0000000000000020,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.s64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,7fffffffffffffff
+form=sured.b.max.2d.s64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.s64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.2d.s64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100
+form=sured.b.max.3d.s64.trap probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000020,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.trap probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,7fffffffffffffff
+form=sured.b.max.3d.s64.clamp probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000020,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.clamp probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,7fffffffffffffff
+form=sured.b.max.3d.s64.clamp probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,0000000000000005
+form=sured.b.max.3d.s64.clamp probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000005,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.clamp probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.clamp probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.zero probe=in0 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,0000000000000020,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.zero probe=in1 cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,7fffffffffffffff
+form=sured.b.max.3d.s64.zero probe=x_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.zero probe=x_low cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.zero probe=y_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.max.3d.s64.zero probe=z_high cuda_err=0 array=fffffffffffffff0,0000000000000003,7fffffffffffffff,8000000000000000,fffffffffffffef0,0000000000000103,7ffffffffffffeff,8000000000000100,fffffffffffffdf0,0000000000000203,7ffffffffffffdff,8000000000000200,fffffffffffffcf0,0000000000000303,7ffffffffffffcff,8000000000000300
+form=sured.b.and.1d.b32.trap probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.clamp probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,00000000
+form=sured.b.and.1d.b32.clamp probe=x_low cuda_err=0 array=00000000,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.zero probe=in0 cuda_err=0 array=00000020,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.and.1d.b32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.and.2d.b32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,00000000
+form=sured.b.and.2d.b32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000000,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000001,7ffffeff,80000100
+form=sured.b.and.2d.b32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,00000020,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.and.2d.b32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.and.3d.b32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,00000000
+form=sured.b.and.3d.b32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000000,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000001,7ffffcff,80000300
+form=sured.b.and.3d.b32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000001,7ffffcff,80000300
+form=sured.b.and.3d.b32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,00000020,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.and.3d.b32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.or.1d.b32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.or.1d.b32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.or.1d.b32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.or.1d.b32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.or.1d.b32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000005
+form=sured.b.or.1d.b32.clamp probe=x_low cuda_err=0 array=fffffff5,00000003,7fffffff,80000000
+form=sured.b.or.1d.b32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.or.1d.b32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,ffffffff
+form=sured.b.or.1d.b32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.or.1d.b32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000
+form=sured.b.or.2d.b32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.or.2d.b32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.or.2d.b32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.or.2d.b32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.or.2d.b32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000105
+form=sured.b.or.2d.b32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef5,00000103,7ffffeff,80000100
+form=sured.b.or.2d.b32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000107,7ffffeff,80000100
+form=sured.b.or.2d.b32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.or.2d.b32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,ffffffff
+form=sured.b.or.2d.b32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.or.2d.b32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.or.2d.b32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100
+form=sured.b.or.3d.b32.trap probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.or.3d.b32.trap probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.or.3d.b32.clamp probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.or.3d.b32.clamp probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.or.3d.b32.clamp probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000305
+form=sured.b.or.3d.b32.clamp probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf5,00000303,7ffffcff,80000300
+form=sured.b.or.3d.b32.clamp probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000307,7ffffcff,80000300
+form=sured.b.or.3d.b32.clamp probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000307,7ffffcff,80000300
+form=sured.b.or.3d.b32.zero probe=in0 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.or.3d.b32.zero probe=in1 cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,ffffffff
+form=sured.b.or.3d.b32.zero probe=x_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.or.3d.b32.zero probe=x_low cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.or.3d.b32.zero probe=y_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.or.3d.b32.zero probe=z_high cuda_err=0 array=fffffff0,00000003,7fffffff,80000000,fffffef0,00000103,7ffffeff,80000100,fffffdf0,00000203,7ffffdff,80000200,fffffcf0,00000303,7ffffcff,80000300
+form=sured.b.add.1d.u32.trap probe=x_high cuda_err=700
+form=sured.b.add.1d.u32.trap probe=x_low cuda_err=700
+form=sured.b.add.2d.u32.trap probe=x_high cuda_err=700
+form=sured.b.add.2d.u32.trap probe=x_low cuda_err=700
+form=sured.b.add.2d.u32.trap probe=y_high cuda_err=700
+form=sured.b.add.3d.u32.trap probe=x_high cuda_err=700
+form=sured.b.add.3d.u32.trap probe=x_low cuda_err=700
+form=sured.b.add.3d.u32.trap probe=y_high cuda_err=700
+form=sured.b.add.3d.u32.trap probe=z_high cuda_err=700
+form=sured.b.add.1d.s32.trap probe=x_high cuda_err=700
+form=sured.b.add.1d.s32.trap probe=x_low cuda_err=700
+form=sured.b.add.2d.s32.trap probe=x_high cuda_err=700
+form=sured.b.add.2d.s32.trap probe=x_low cuda_err=700
+form=sured.b.add.2d.s32.trap probe=y_high cuda_err=700
+form=sured.b.add.3d.s32.trap probe=x_high cuda_err=700
+form=sured.b.add.3d.s32.trap probe=x_low cuda_err=700
+form=sured.b.add.3d.s32.trap probe=y_high cuda_err=700
+form=sured.b.add.3d.s32.trap probe=z_high cuda_err=700
+form=sured.b.add.1d.u64.trap probe=x_high cuda_err=700
+form=sured.b.add.1d.u64.trap probe=x_low cuda_err=700
+form=sured.b.add.2d.u64.trap probe=x_high cuda_err=700
+form=sured.b.add.2d.u64.trap probe=x_low cuda_err=700
+form=sured.b.add.2d.u64.trap probe=y_high cuda_err=700
+form=sured.b.add.3d.u64.trap probe=x_high cuda_err=700
+form=sured.b.add.3d.u64.trap probe=x_low cuda_err=700
+form=sured.b.add.3d.u64.trap probe=y_high cuda_err=700
+form=sured.b.add.3d.u64.trap probe=z_high cuda_err=700
+form=sured.b.min.1d.u32.trap probe=x_high cuda_err=700
+form=sured.b.min.1d.u32.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.u32.trap probe=x_high cuda_err=700
+form=sured.b.min.2d.u32.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.u32.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.u32.trap probe=x_high cuda_err=700
+form=sured.b.min.3d.u32.trap probe=x_low cuda_err=700
+form=sured.b.min.3d.u32.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.u32.trap probe=z_high cuda_err=700
+form=sured.b.min.1d.s32.trap probe=x_high cuda_err=700
+form=sured.b.min.1d.s32.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.s32.trap probe=x_high cuda_err=700
+form=sured.b.min.2d.s32.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.s32.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.s32.trap probe=x_high cuda_err=700
+form=sured.b.min.3d.s32.trap probe=x_low cuda_err=700
+form=sured.b.min.3d.s32.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.s32.trap probe=z_high cuda_err=700
+form=sured.b.min.1d.u64.trap probe=x_high cuda_err=700
+form=sured.b.min.1d.u64.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.u64.trap probe=x_high cuda_err=700
+form=sured.b.min.2d.u64.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.u64.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.u64.trap probe=x_high cuda_err=700
+form=sured.b.min.3d.u64.trap probe=x_low cuda_err=700
+form=sured.b.min.3d.u64.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.u64.trap probe=z_high cuda_err=700
+form=sured.b.min.1d.s64.trap probe=x_high cuda_err=700
+form=sured.b.min.1d.s64.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.s64.trap probe=x_high cuda_err=700
+form=sured.b.min.2d.s64.trap probe=x_low cuda_err=700
+form=sured.b.min.2d.s64.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.s64.trap probe=x_high cuda_err=700
+form=sured.b.min.3d.s64.trap probe=x_low cuda_err=700
+form=sured.b.min.3d.s64.trap probe=y_high cuda_err=700
+form=sured.b.min.3d.s64.trap probe=z_high cuda_err=700
+form=sured.b.max.1d.u32.trap probe=x_high cuda_err=700
+form=sured.b.max.1d.u32.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.u32.trap probe=x_high cuda_err=700
+form=sured.b.max.2d.u32.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.u32.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.u32.trap probe=x_high cuda_err=700
+form=sured.b.max.3d.u32.trap probe=x_low cuda_err=700
+form=sured.b.max.3d.u32.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.u32.trap probe=z_high cuda_err=700
+form=sured.b.max.1d.s32.trap probe=x_high cuda_err=700
+form=sured.b.max.1d.s32.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.s32.trap probe=x_high cuda_err=700
+form=sured.b.max.2d.s32.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.s32.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.s32.trap probe=x_high cuda_err=700
+form=sured.b.max.3d.s32.trap probe=x_low cuda_err=700
+form=sured.b.max.3d.s32.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.s32.trap probe=z_high cuda_err=700
+form=sured.b.max.1d.u64.trap probe=x_high cuda_err=700
+form=sured.b.max.1d.u64.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.u64.trap probe=x_high cuda_err=700
+form=sured.b.max.2d.u64.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.u64.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.u64.trap probe=x_high cuda_err=700
+form=sured.b.max.3d.u64.trap probe=x_low cuda_err=700
+form=sured.b.max.3d.u64.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.u64.trap probe=z_high cuda_err=700
+form=sured.b.max.1d.s64.trap probe=x_high cuda_err=700
+form=sured.b.max.1d.s64.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.s64.trap probe=x_high cuda_err=700
+form=sured.b.max.2d.s64.trap probe=x_low cuda_err=700
+form=sured.b.max.2d.s64.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.s64.trap probe=x_high cuda_err=700
+form=sured.b.max.3d.s64.trap probe=x_low cuda_err=700
+form=sured.b.max.3d.s64.trap probe=y_high cuda_err=700
+form=sured.b.max.3d.s64.trap probe=z_high cuda_err=700
+form=sured.b.and.1d.b32.trap probe=x_high cuda_err=700
+form=sured.b.and.1d.b32.trap probe=x_low cuda_err=700
+form=sured.b.and.2d.b32.trap probe=x_high cuda_err=700
+form=sured.b.and.2d.b32.trap probe=x_low cuda_err=700
+form=sured.b.and.2d.b32.trap probe=y_high cuda_err=700
+form=sured.b.and.3d.b32.trap probe=x_high cuda_err=700
+form=sured.b.and.3d.b32.trap probe=x_low cuda_err=700
+form=sured.b.and.3d.b32.trap probe=y_high cuda_err=700
+form=sured.b.and.3d.b32.trap probe=z_high cuda_err=700
+form=sured.b.or.1d.b32.trap probe=x_high cuda_err=700
+form=sured.b.or.1d.b32.trap probe=x_low cuda_err=700
+form=sured.b.or.2d.b32.trap probe=x_high cuda_err=700
+form=sured.b.or.2d.b32.trap probe=x_low cuda_err=700
+form=sured.b.or.2d.b32.trap probe=y_high cuda_err=700
+form=sured.b.or.3d.b32.trap probe=x_high cuda_err=700
+form=sured.b.or.3d.b32.trap probe=x_low cuda_err=700
+form=sured.b.or.3d.b32.trap probe=y_high cuda_err=700
+form=sured.b.or.3d.b32.trap probe=z_high cuda_err=700
+GB10: gpuq gate job 2548, NVIDIA GB10 (12.1), driver 580.196.07, nvcc 13.5 V13.5.79 -std=c++17 -arch=sm_121a capture.cu; 468 probes plain, 117 trap probes run alone, each cuda_err=700.

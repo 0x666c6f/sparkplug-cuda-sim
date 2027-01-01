@@ -37,7 +37,67 @@ bool shape_ok(int kind, int w, int h, int d) {
     default: return false;
   }
 }
+
+template <class T>
+T reduced(T old, T operand, surface::Reduction op) {
+  switch (op) {
+    case surface::kReduceAdd: return T(old + operand);  // the unsigned type wraps; T is signed only for min and max
+    case surface::kReduceMin: return operand < old ? operand : old;
+    case surface::kReduceMax: return operand > old ? operand : old;
+    case surface::kReduceAnd: return T(old & operand);
+    case surface::kReduceOr: return T(old | operand);
+  }
+  stop("unknown surface reduction");
+}
+
+template <class U, class S>
+void reduce_at(unsigned char* address, surface::Reduction op, bool is_signed, unsigned long long operand) {
+  U old;
+  memcpy(&old, address, sizeof old);
+  U result;
+  if (is_signed && (op == surface::kReduceMin || op == surface::kReduceMax)) {
+    S s_old, s_operand;
+    const U u_operand = U(operand);
+    memcpy(&s_old, &old, sizeof old);
+    memcpy(&s_operand, &u_operand, sizeof u_operand);
+    const S s = reduced<S>(s_old, s_operand, op);
+    memcpy(&result, &s, sizeof result);
+  } else {
+    result = reduced<U>(old, U(operand), op);
+  }
+  memcpy(address, &result, sizeof result);
+}
 }  // namespace
+
+void surface::reduce(cudaSurfaceObject_t object, int kind, int x, int y, int z, cudaSurfaceBoundaryMode mode, Reduction op,
+                     bool is_signed, unsigned long long operand, size_t bytes) {
+  running_lane();
+  if (op < kReduceAdd || op > kReduceOr) stop("unknown surface reduction");
+  if (mode != cudaBoundaryModeZero && mode != cudaBoundaryModeClamp && mode != cudaBoundaryModeTrap)
+    stop("unknown surface boundary mode");
+  if (bytes != 4 && bytes != 8) stop("surface reductions are 32 or 64 bits wide");
+  if (bytes == 8 && (op == kReduceAnd || op == kReduceOr)) stop("64-bit surface and/or is not an sm_121a form");
+  if (bytes == 4 && is_signed && op == kReduceAdd) is_signed = false;  // .s32 add is the same bits as .u32 add
+  auto& table = bindings();
+  std::lock_guard<std::mutex> lock(table.mutex);  // one reduction at a time: atomic against every surface access
+  auto it = table.views.find(object);
+  if (it == table.views.end()) stop("invalid or expired surface object");
+  const View& v = it->second;
+  if (kind != v.kind) stop("surface geometry mismatch");
+  if (bytes != size_t(v.element)) stop("surface access size differs from element size");
+  if (x % v.element) stop("misaligned surface byte offset");
+  x /= v.element;
+  if (x < 0 || x >= v.width || y < 0 || y >= v.height || z < 0 || z >= v.depth) {
+    if (mode == cudaBoundaryModeTrap) stop("surface boundary trap");
+    if (mode == cudaBoundaryModeZero) return;
+    x = std::clamp(x, 0, v.width - 1);
+    y = std::clamp(y, 0, v.height - 1);
+    z = std::clamp(z, 0, v.depth - 1);
+  }
+  unsigned char* address = v.data + ((size_t(z) * v.height + y) * v.width + x) * bytes;
+  if (bytes == 4) reduce_at<uint32_t, int32_t>(address, op, is_signed, operand);
+  else reduce_at<uint64_t, int64_t>(address, op, is_signed, operand);
+}
 
 Surface::Surface(int kind, void* data, size_t capacity, int element, int w, int h, int d) {
   if (!data || !shape_ok(kind, w, h, d)) stop("invalid surface shape or storage");
