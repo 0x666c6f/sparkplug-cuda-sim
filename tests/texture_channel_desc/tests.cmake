@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_channel_desc texture_channel_desc_installed)
+add_executable(texture_channel_desc_replay tests/texture_channel_desc/replay.cpp)
+target_link_libraries(texture_channel_desc_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_channel_desc COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_channel_desc/check.py" "$<TARGET_FILE:texture_channel_desc_replay>")
+add_test(NAME texture_channel_desc_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_channel_desc/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_channel_desc PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_channel_desc_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

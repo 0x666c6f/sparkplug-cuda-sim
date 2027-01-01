@@ -8,6 +8,7 @@
 #include <memory>
 #include <mutex>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "approx_unit.h"
@@ -126,6 +127,17 @@ struct Texture {
 };
 std::mutex lock;
 std::unordered_map<cudaTextureObject_t, std::shared_ptr<const Texture>> objects;
+// the arrays and mipmapped arrays not freed: a GB10 answers cudaErrorContextIsDestroyed (709) about a freed one
+std::unordered_set<const cudaArray*> live_arrays;
+std::unordered_set<const cudaMipmappedArray*> live_mipmaps;
+bool live(const cudaArray* a) {
+  const std::lock_guard<std::mutex> hold(lock);
+  return live_arrays.count(a) != 0;
+}
+bool live(const cudaMipmappedArray* m) {
+  const std::lock_guard<std::mutex> hold(lock);
+  return live_mipmaps.count(m) != 0;
+}
 cudaTextureObject_t next_object = 1;
 
 std::shared_ptr<const Texture> find(cudaTextureObject_t object) {
@@ -1113,15 +1125,36 @@ cudaError_t cudaMalloc3DArray(cudaArray_t* array, const cudaChannelFormatDesc* d
   if (!array) return fail(cudaErrorInvalidValue);
   std::unique_ptr<cudaArray> a;
   const cudaError_t e = make_array(&a, desc, extent, flags, false);
-  if (!e) *array = a.release();
+  if (!e) {
+    const std::lock_guard<std::mutex> hold(lock);
+    live_arrays.insert(a.get());
+    *array = a.release();
+  }
   return fail(e);
 }
 cudaError_t cudaMallocArray(cudaArray_t* array, const cudaChannelFormatDesc* desc, size_t width, size_t height, unsigned int flags) {
   return cudaMalloc3DArray(array, desc, {width, height, 0}, flags);
 }
 cudaError_t cudaFreeArray(cudaArray_t array) {
-  if (array && array->of_mipmap) return fail(cudaErrorInvalidValue);
+  if (!array) return cudaSuccess;
+  if (!live(array)) return fail(cudaErrorInvalidValue); // freed already, or never made here
+  if (array->of_mipmap) return fail(cudaErrorInvalidValue);
+  {
+    const std::lock_guard<std::mutex> hold(lock);
+    live_arrays.erase(array);
+  }
   delete array;
+  return cudaSuccess;
+}
+/* The format an array was made with, also of a level of a mipmapped array. A null desc is cudaErrorInvalidValue before a null array, which is
+ * cudaErrorInvalidResourceHandle and leaves desc alone (tests/texture_channel_desc). */
+cudaError_t cudaGetChannelDesc(cudaChannelFormatDesc* desc, cudaArray_const_t array) {
+  if (!desc) return fail(cudaErrorInvalidValue);
+  if (!array) return fail(cudaErrorInvalidResourceHandle);
+  // A GB10 reads what is behind any other handle: it crashes the process for a freed array, memory of the device or a texture object, and
+  // answers 20 for a mipmapped array and 201 for memory of the host (tests/texture_channel_desc/handles.txt). Here that stops.
+  if (!live(array)) emu::stop("cudaGetChannelDesc of a handle that is no live CUDA array");
+  *desc = array->desc;
   return cudaSuccess;
 }
 cudaError_t cudaMallocMipmappedArray(cudaMipmappedArray_t* out, const cudaChannelFormatDesc* desc, cudaExtent e, unsigned int levels,
@@ -1138,6 +1171,9 @@ cudaError_t cudaMallocMipmappedArray(cudaMipmappedArray_t* out, const cudaChanne
     a->of_mipmap = true;
     m->levels.push_back(std::move(a));
   }
+  const std::lock_guard<std::mutex> hold(lock);
+  for (const auto& level : m->levels) live_arrays.insert(level.get());
+  live_mipmaps.insert(m.get());
   *out = m.release();
   return cudaSuccess;
 }
@@ -1147,6 +1183,13 @@ cudaError_t cudaGetMipmappedArrayLevel(cudaArray_t* out, cudaMipmappedArray_cons
   return cudaSuccess;
 }
 cudaError_t cudaFreeMipmappedArray(cudaMipmappedArray_t m) {
+  if (!m) return cudaSuccess;
+  if (!live(m)) return fail(cudaErrorInvalidValue); // freed already, or never made here
+  {
+    const std::lock_guard<std::mutex> hold(lock);
+    for (const auto& level : m->levels) live_arrays.erase(level.get());
+    live_mipmaps.erase(m);
+  }
   delete m;
   return cudaSuccess;
 }

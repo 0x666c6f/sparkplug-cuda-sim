@@ -1,0 +1,15 @@
+live_array 0 32,32,32,32,2 last 0
+case1 signal 11
+case2 signal 11
+case3 signal 11
+mipmapped_handle 20 1515870810,1515870810,1515870810,1515870810,1515870810 last 20
+mipmap_level1 0 16,16,0,0,2 last 0
+case6 signal 11
+case7 signal 11
+pinned_host_memory 201 1515870810,1515870810,1515870810,1515870810,1515870810 last 201
+host_memory 201 1515870810,1515870810,1515870810,1515870810,1515870810 last 201
+case10 signal 11
+driver_array 0 16,16,0,0,1 last 0
+case12 signal 11
+case13 signal 11
+done
