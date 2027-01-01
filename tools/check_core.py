@@ -78,6 +78,7 @@ CORE.add('emu/include/cuda_tile.h')  # CUDA Tile C++
 CORE.add('emu/ptx_texture.h')  # tex and tld4 from inline PTX
 CORE.add('emu/ptx_surface.h')  # suld.b and sust.b from inline PTX
 CORE.add('emu/include/cuda/ptx')  # the functions of <cuda/ptx>, from CUDA's own header
+CORE |= {'emu/mma_sum.h', 'emu/include/cuda_tf32.h', 'emu/tile_math.cpp', 'emu/tile_math.h'}  # CUDA Tile C++
 SYSTEM |= {'concepts', 'limits', 'tuple'}  # of cuda_tile.h
 CORE |= {'emu/ptx_wmma.h', 'emu/wmma_tile.h'}  # wmma.load, wmma.store and wmma.mma from inline PTX
 SYSTEM.add('time.h')  # clock_t, for clock()

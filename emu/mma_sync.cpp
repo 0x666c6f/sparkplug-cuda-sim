@@ -16,6 +16,7 @@
 
 #include <algorithm>
 
+#include "mma_sum.h"
 #include "rounding.h"
 
 namespace emu::mma {
@@ -71,75 +72,6 @@ void each_d(const Form& f, Calls lanes, Element&& of) {
 
 /* ---- numbers with a point ---------------------------------------------------------------------------------- */
 
-constexpr int kNothing = -100000;  // the exponent of a zero, which is never the largest
-
-// m * 2^(e - M), M the bits of its type's mantissa.
-struct Factor {
-  int32_t m, e;
-  enum Kind : uint8_t { finite, infinite, nan } kind;
-};
-struct Format {
-  int e, m, offset;  // bits of exponent and mantissa, and of what lies below them in the element
-};
-constexpr Format format(Type t, bool nibbles = false) {
-  switch (t) {
-    case Type::f32: return {8, 23, 0};
-    case Type::f16: return {5, 10, 0};
-    case Type::bf16: return {8, 7, 0};
-    case Type::tf32: return {8, 10, 13};  // the low 13 bits of the register count for nothing
-    case Type::e4m3: case Type::ue4m3: return {4, 3, 0};
-    case Type::e5m2: return {5, 2, 0};
-    case Type::e3m2: return {3, 2, 0};  // in the low 6 bits of a byte
-    case Type::e2m3: return {2, 3, 0};
-    default: return nibbles ? Format{2, 1, 0} : Format{2, 3, 0};  // e2m1 in the middle of a byte: the chip reads the two bits below it as more mantissa
-  }
-}
-inline Factor factor(Type t, Format f, uint32_t element) {
-  const uint32_t code = element >> f.offset, low = code & ((1u << f.m) - 1u), top = (1u << f.e) - 1u, field = code >> f.m & top;
-  const int32_t m = int32_t(low | (field ? 1u << f.m : 0u));
-  Factor x = {code >> (f.e + f.m) & 1u ? -m : m, int32_t(field ? field : 1u) - int32_t(top >> 1), Factor::finite};
-  if (!m) x.e = kNothing;
-  if (field == top) {
-    if (t == Type::e4m3) x.kind = low == 7u ? Factor::nan : Factor::finite;
-    else if (t <= Type::e5m2) x.kind = low ? Factor::nan : Factor::infinite;  // the types of 6 and 4 bits have numbers alone
-  }
-  return x;
-}
-
-struct Sum {
-  int64_t value;
-  int32_t unit;  // value * 2^unit
-};
-// The magnitude of value * 2^up, without what is below 2^by.
-inline int64_t cut(int64_t value, int up, int32_t by) {
-  const int64_t kept = int64_t(uint64_t(value < 0 ? -value : value) << up >> std::min(by, 63));
-  return value < 0 ? -kept : kept;
-}
-inline int highest(uint64_t m) { return 63 - __builtin_clzll(m); }
-inline uint32_t to_fp32(Sum s) {  // toward zero, but past FP32 it is infinite
-  if (!s.value) return 0;
-  const uint32_t sign = s.value < 0 ? 0x80000000u : 0u;
-  const uint64_t m = uint64_t(s.value < 0 ? -s.value : s.value);
-  const int last = std::max(s.unit + highest(m) - 23, -149), by = last - s.unit;
-  if (last + 150 >= 255) return sign | 0x7F800000u;
-  const uint32_t kept = by >= 64 ? 0u : by >= 0 ? uint32_t(m >> by) : uint32_t(m << -by);
-  return kept ? sign | ((uint32_t(last + 149) << 23) + kept) : 0u;  // the leading bit of a normal number carries into the exponent
-}
-inline uint32_t to_fp16(Sum s) {  // to nearest even
-  if (!s.value) return 0;
-  const uint32_t sign = s.value < 0 ? 0x8000u : 0u;
-  const uint64_t m = uint64_t(s.value < 0 ? -s.value : s.value);
-  const int last = std::max(s.unit + highest(m) - 10, -24), by = last - s.unit;
-  if (last + 24 >= 31) return sign | 0x7C00u;
-  uint32_t kept = by >= 64 ? 0u : by >= 0 ? uint32_t(m >> by) : uint32_t(m << -by);
-  if (by > 0 && by < 64) {
-    const uint64_t rest = m & ((uint64_t(1) << by) - 1), half = uint64_t(1) << (by - 1);
-    kept += rest > half || (rest == half && (kept & 1u));
-  }
-  const uint32_t code = (uint32_t(last + 24) << 10) + kept;
-  return code ? sign | std::min(code, 0x7C00u) : 0u;
-}
-
 // Which column of A the element j of a packed row stands for. A chunk of 4 columns has 2 elements, one of 8 (types of 4 bits) has 2 pairs, and one of 2 (tf32) has 1.
 // The metadata has 4 bits a chunk: of rows g and g + 8 in the halves of a word where an element has 16 bits or more, else in the words of two lanes.
 struct Columns {
@@ -190,25 +122,6 @@ void read_scales(const Form& f, Calls lanes, Scales& out) {
       if (uint32_t(l % 4) == call.pick_b.thread) out.b[l / 4][i] = scale(lanes[l]->scale_b, call.pick_b.byte + i);
     }
 }
-
-// What a NaN or an infinity among the operands leads to.
-struct Special {
-  bool nan = false, inf[2] = {false, false};
-  void addend(const Factor& c) {
-    nan |= c.kind == Factor::nan;
-    if (c.kind == Factor::infinite) inf[c.m < 0] = true;
-  }
-  void product(const Factor& a, const Factor& b) {
-    if (a.kind == Factor::finite && b.kind == Factor::finite) return;
-    if (a.kind == Factor::nan || b.kind == Factor::nan || !a.m || !b.m) nan = true;
-    else inf[(a.m < 0) != (b.m < 0)] = true;
-  }
-  bool any() const { return nan || inf[0] || inf[1]; }
-  uint32_t word(bool fp16) const {
-    if (nan || (inf[0] && inf[1])) return fp16 ? 0x7FFFu : kNan;
-    return fp16 ? (inf[1] ? 0xFC00u : 0x7C00u) : inf[1] ? 0xFF800000u : 0x7F800000u;
-  }
-};
 
 void floating(const Form& f, Calls lanes) {
   constexpr int kMost = 64;  // products of an element: 64 of 4 bits, 32 of the others
@@ -410,6 +323,23 @@ void meet(Lane* const l[32]) {
 }
 
 }  // namespace
+
+void fragment(const Form& f, uint32_t (*sum)[8], const uint8_t* a, const uint8_t* b, const uint8_t* scale_a, const uint8_t* scale_b) {
+  struct Registers { uint32_t a[8], b[4], c[4], d[4]; } r[32] = {};
+  Call calls[32];
+  const Call* lanes[32];
+  const int bits = f.bits(f.a), per = 32 / bits;
+  for (int l = 0; l < 32; l++) {
+    for (int w = 0; w < f.a_words(); w++) for (int i = 0; i < per; i++) r[l].a[w] |= (a[(l / 4 + 8 * (w % 2)) * f.k + per * (4 * (w / 2) + l % 4) + i] & ((1u << bits) - 1u)) << (bits * i);
+    for (int w = 0; w < f.b_words(); w++) for (int i = 0; i < per; i++) r[l].b[w] |= (b[l / 4 * f.k + per * (4 * w + l % 4) + i] & ((1u << bits) - 1u)) << (bits * i);
+    for (int i = 0; i < 4; i++) r[l].c[i] = sum[l / 4 + 8 * (i / 2)][2 * (l % 4) + i % 2];
+    calls[l] = {&f, r[l].d, r[l].a, r[l].b, r[l].c};
+    memcpy(&calls[l].scale_a, scale_a + 4 * (l / 4 + 8 * (l % 2)), 4), memcpy(&calls[l].scale_b, scale_b + 4 * (l / 4), 4);
+    lanes[l] = &calls[l];
+  }
+  floating(f, lanes);
+  for (int l = 0; l < 32; l++) for (int i = 0; i < 4; i++) sum[l / 4 + 8 * (i / 2)][2 * (l % 4) + i % 2] = r[l].d[i];
+}
 
 void sync(const Call& call) {
   running_lane();

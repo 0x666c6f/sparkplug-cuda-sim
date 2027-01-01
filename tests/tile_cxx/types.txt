@@ -12,6 +12,10 @@ bool, long long: long long[] - long long long long[] long long[] 1111
 bool, unsigned long long: unsigned long long[] - unsigned long long unsigned long long[] unsigned long long[] 1111
 bool, __half: __half[] - __half __half[] __half[] 1000
 bool, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+bool, __nv_fp8_e4m3: - - - - - 1000
+bool, __nv_fp8_e8m0: - - - - - 1000
+bool, __nv_fp4_e2m1: - - - - - 1000
+bool, __nv_tf32: - - - - - 1000
 bool, float: float[] - float float[] float[] 1000
 bool, double: double[] - double double[] double[] 1000
 char, bool: char[] char[] char char[] char[] 1000
@@ -28,6 +32,10 @@ char, long long: long long[] - long long long long[] long long[] 1111
 char, unsigned long long: unsigned long long[] - unsigned long long unsigned long long[] unsigned long long[] 1111
 char, __half: __half[] - __half __half[] __half[] 1000
 char, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+char, __nv_fp8_e4m3: - - - - - 1000
+char, __nv_fp8_e8m0: - - - - - 1000
+char, __nv_fp4_e2m1: - - - - - 1000
+char, __nv_tf32: - - - - - 1000
 char, float: float[] - float float[] float[] 1000
 char, double: double[] - double double[] double[] 1000
 signed char, bool: signed char[] signed char[] signed char signed char[] signed char[] 1000
@@ -44,6 +52,10 @@ signed char, long long: long long[] - long long long long[] long long[] 1111
 signed char, unsigned long long: - - - - - 1000
 signed char, __half: __half[] - __half __half[] __half[] 1000
 signed char, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+signed char, __nv_fp8_e4m3: - - - - - 1000
+signed char, __nv_fp8_e8m0: - - - - - 1000
+signed char, __nv_fp4_e2m1: - - - - - 1000
+signed char, __nv_tf32: - - - - - 1000
 signed char, float: float[] - float float[] float[] 1000
 signed char, double: double[] - double double[] double[] 1000
 unsigned char, bool: unsigned char[] unsigned char[] unsigned char unsigned char[] unsigned char[] 1000
@@ -60,6 +72,10 @@ unsigned char, long long: long long[] - long long long long[] long long[] 1111
 unsigned char, unsigned long long: unsigned long long[] - unsigned long long unsigned long long[] unsigned long long[] 1111
 unsigned char, __half: __half[] - __half __half[] __half[] 1000
 unsigned char, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+unsigned char, __nv_fp8_e4m3: - - - - - 1000
+unsigned char, __nv_fp8_e8m0: - - - - - 1000
+unsigned char, __nv_fp4_e2m1: - - - - - 1000
+unsigned char, __nv_tf32: - - - - - 1000
 unsigned char, float: float[] - float float[] float[] 1000
 unsigned char, double: double[] - double double[] double[] 1000
 short, bool: short[] short[] short short[] short[] 1000
@@ -76,6 +92,10 @@ short, long long: long long[] - long long long long[] long long[] 1111
 short, unsigned long long: - - - - - 1000
 short, __half: __half[] - __half __half[] __half[] 1000
 short, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+short, __nv_fp8_e4m3: - - - - - 1000
+short, __nv_fp8_e8m0: - - - - - 1000
+short, __nv_fp4_e2m1: - - - - - 1000
+short, __nv_tf32: - - - - - 1000
 short, float: float[] - float float[] float[] 1000
 short, double: double[] - double double[] double[] 1000
 unsigned short, bool: unsigned short[] unsigned short[] unsigned short unsigned short[] unsigned short[] 1000
@@ -92,6 +112,10 @@ unsigned short, long long: long long[] - long long long long[] long long[] 1111
 unsigned short, unsigned long long: unsigned long long[] - unsigned long long unsigned long long[] unsigned long long[] 1111
 unsigned short, __half: __half[] - __half __half[] __half[] 1000
 unsigned short, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+unsigned short, __nv_fp8_e4m3: - - - - - 1000
+unsigned short, __nv_fp8_e8m0: - - - - - 1000
+unsigned short, __nv_fp4_e2m1: - - - - - 1000
+unsigned short, __nv_tf32: - - - - - 1000
 unsigned short, float: float[] - float float[] float[] 1000
 unsigned short, double: double[] - double double[] double[] 1000
 int, bool: int[] int[] int int[] int[] 1000
@@ -108,6 +132,10 @@ int, long long: long long[] - long long long long[] long long[] 1111
 int, unsigned long long: - - - - - 1000
 int, __half: __half[] - __half __half[] __half[] 1000
 int, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+int, __nv_fp8_e4m3: - - - - - 1000
+int, __nv_fp8_e8m0: - - - - - 1000
+int, __nv_fp4_e2m1: - - - - - 1000
+int, __nv_tf32: - - - - - 1000
 int, float: float[] - float float[] float[] 1000
 int, double: double[] - double double[] double[] 1000
 unsigned int, bool: unsigned int[] unsigned int[] unsigned int unsigned int[] unsigned int[] 1000
@@ -124,6 +152,10 @@ unsigned int, long long: long long[] - long long long long[] long long[] 1111
 unsigned int, unsigned long long: unsigned long long[] - unsigned long long unsigned long long[] unsigned long long[] 1111
 unsigned int, __half: __half[] - __half __half[] __half[] 1000
 unsigned int, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+unsigned int, __nv_fp8_e4m3: - - - - - 1000
+unsigned int, __nv_fp8_e8m0: - - - - - 1000
+unsigned int, __nv_fp4_e2m1: - - - - - 1000
+unsigned int, __nv_tf32: - - - - - 1000
 unsigned int, float: float[] - float float[] float[] 1000
 unsigned int, double: double[] - double double[] double[] 1000
 long, bool: long[] long[] long long[] long[] 1000
@@ -140,6 +172,10 @@ long, long long: long long[] long[] long long long long[] long long[] 1111
 long, unsigned long long: - - - - - 1000
 long, __half: __half[] - __half __half[] __half[] 1000
 long, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+long, __nv_fp8_e4m3: - - - - - 1000
+long, __nv_fp8_e8m0: - - - - - 1000
+long, __nv_fp4_e2m1: - - - - - 1000
+long, __nv_tf32: - - - - - 1000
 long, float: float[] - float float[] float[] 1000
 long, double: double[] - double double[] double[] 1000
 unsigned long, bool: unsigned long[] unsigned long[] unsigned long unsigned long[] unsigned long[] 1000
@@ -156,6 +192,10 @@ unsigned long, long long: - - - - - 1000
 unsigned long, unsigned long long: unsigned long long[] unsigned long[] unsigned long long unsigned long long[] unsigned long long[] 1111
 unsigned long, __half: __half[] - __half __half[] __half[] 1000
 unsigned long, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+unsigned long, __nv_fp8_e4m3: - - - - - 1000
+unsigned long, __nv_fp8_e8m0: - - - - - 1000
+unsigned long, __nv_fp4_e2m1: - - - - - 1000
+unsigned long, __nv_tf32: - - - - - 1000
 unsigned long, float: float[] - float float[] float[] 1000
 unsigned long, double: double[] - double double[] double[] 1000
 long long, bool: long long[] long long[] long long long long[] long long[] 1000
@@ -172,6 +212,10 @@ long long, long long: long long[] long long[] long long long long[] long long[] 
 long long, unsigned long long: - - - - - 1000
 long long, __half: __half[] - __half __half[] __half[] 1000
 long long, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+long long, __nv_fp8_e4m3: - - - - - 1000
+long long, __nv_fp8_e8m0: - - - - - 1000
+long long, __nv_fp4_e2m1: - - - - - 1000
+long long, __nv_tf32: - - - - - 1000
 long long, float: float[] - float float[] float[] 1000
 long long, double: double[] - double double[] double[] 1000
 unsigned long long, bool: unsigned long long[] unsigned long long[] unsigned long long unsigned long long[] unsigned long long[] 1000
@@ -188,6 +232,10 @@ unsigned long long, long long: - - - - - 1000
 unsigned long long, unsigned long long: unsigned long long[] unsigned long long[] unsigned long long unsigned long long[] unsigned long long[] 1111
 unsigned long long, __half: __half[] - __half __half[] __half[] 1000
 unsigned long long, __nv_bfloat16: __nv_bfloat16[] - __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
+unsigned long long, __nv_fp8_e4m3: - - - - - 1000
+unsigned long long, __nv_fp8_e8m0: - - - - - 1000
+unsigned long long, __nv_fp4_e2m1: - - - - - 1000
+unsigned long long, __nv_tf32: - - - - - 1000
 unsigned long long, float: float[] - float float[] float[] 1000
 unsigned long long, double: double[] - double double[] double[] 1000
 __half, bool: __half[] __half[] __half __half[] __half[] 1000
@@ -204,6 +252,10 @@ __half, long long: __half[] __half[] __half __half[] __half[] 1000
 __half, unsigned long long: __half[] __half[] __half __half[] __half[] 1000
 __half, __half: __half[] __half[] __half __half[] __half[] 1111
 __half, __nv_bfloat16: - - - - - 1000
+__half, __nv_fp8_e4m3: - - - - - 1000
+__half, __nv_fp8_e8m0: - - - - - 1000
+__half, __nv_fp4_e2m1: - - - - - 1000
+__half, __nv_tf32: - - - - - 1111
 __half, float: float[] - float float[] float[] 1111
 __half, double: double[] - double double[] double[] 1111
 __nv_bfloat16, bool: __nv_bfloat16[] __nv_bfloat16[] __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
@@ -220,8 +272,92 @@ __nv_bfloat16, long long: __nv_bfloat16[] __nv_bfloat16[] __nv_bfloat16 __nv_bfl
 __nv_bfloat16, unsigned long long: __nv_bfloat16[] __nv_bfloat16[] __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1000
 __nv_bfloat16, __half: - - - - - 1000
 __nv_bfloat16, __nv_bfloat16: __nv_bfloat16[] __nv_bfloat16[] __nv_bfloat16 __nv_bfloat16[] __nv_bfloat16[] 1111
+__nv_bfloat16, __nv_fp8_e4m3: - - - - - 1000
+__nv_bfloat16, __nv_fp8_e8m0: - - - - - 1000
+__nv_bfloat16, __nv_fp4_e2m1: - - - - - 1000
+__nv_bfloat16, __nv_tf32: - - - - - 1111
 __nv_bfloat16, float: float[] - float float[] float[] 1111
 __nv_bfloat16, double: double[] - double double[] double[] 1111
+__nv_fp8_e4m3, bool: - - - - - 1000
+__nv_fp8_e4m3, char: - - - - - 1000
+__nv_fp8_e4m3, signed char: - - - - - 1000
+__nv_fp8_e4m3, unsigned char: - - - - - 1000
+__nv_fp8_e4m3, short: - - - - - 1000
+__nv_fp8_e4m3, unsigned short: - - - - - 1000
+__nv_fp8_e4m3, int: - - - - - 1000
+__nv_fp8_e4m3, unsigned int: - - - - - 1000
+__nv_fp8_e4m3, long: - - - - - 1000
+__nv_fp8_e4m3, unsigned long: - - - - - 1000
+__nv_fp8_e4m3, long long: - - - - - 1000
+__nv_fp8_e4m3, unsigned long long: - - - - - 1000
+__nv_fp8_e4m3, __half: - - - - - 1111
+__nv_fp8_e4m3, __nv_bfloat16: - - - - - 1111
+__nv_fp8_e4m3, __nv_fp8_e4m3: - - - - - 1111
+__nv_fp8_e4m3, __nv_fp8_e8m0: - - - - - 1000
+__nv_fp8_e4m3, __nv_fp4_e2m1: - - - - - 1000
+__nv_fp8_e4m3, __nv_tf32: - - - - - 1111
+__nv_fp8_e4m3, float: - - - - - 1111
+__nv_fp8_e4m3, double: - - - - - 1111
+__nv_fp8_e8m0, bool: - - - - - 1000
+__nv_fp8_e8m0, char: - - - - - 1000
+__nv_fp8_e8m0, signed char: - - - - - 1000
+__nv_fp8_e8m0, unsigned char: - - - - - 1000
+__nv_fp8_e8m0, short: - - - - - 1000
+__nv_fp8_e8m0, unsigned short: - - - - - 1000
+__nv_fp8_e8m0, int: - - - - - 1000
+__nv_fp8_e8m0, unsigned int: - - - - - 1000
+__nv_fp8_e8m0, long: - - - - - 1000
+__nv_fp8_e8m0, unsigned long: - - - - - 1000
+__nv_fp8_e8m0, long long: - - - - - 1000
+__nv_fp8_e8m0, unsigned long long: - - - - - 1000
+__nv_fp8_e8m0, __half: - - - - - 1000
+__nv_fp8_e8m0, __nv_bfloat16: - - - - - 1111
+__nv_fp8_e8m0, __nv_fp8_e4m3: - - - - - 1000
+__nv_fp8_e8m0, __nv_fp8_e8m0: - - - - - 1111
+__nv_fp8_e8m0, __nv_fp4_e2m1: - - - - - 1000
+__nv_fp8_e8m0, __nv_tf32: - - - - - 1111
+__nv_fp8_e8m0, float: - - - - - 1111
+__nv_fp8_e8m0, double: - - - - - 1111
+__nv_fp4_e2m1, bool: - - - - - 1000
+__nv_fp4_e2m1, char: - - - - - 1000
+__nv_fp4_e2m1, signed char: - - - - - 1000
+__nv_fp4_e2m1, unsigned char: - - - - - 1000
+__nv_fp4_e2m1, short: - - - - - 1000
+__nv_fp4_e2m1, unsigned short: - - - - - 1000
+__nv_fp4_e2m1, int: - - - - - 1000
+__nv_fp4_e2m1, unsigned int: - - - - - 1000
+__nv_fp4_e2m1, long: - - - - - 1000
+__nv_fp4_e2m1, unsigned long: - - - - - 1000
+__nv_fp4_e2m1, long long: - - - - - 1000
+__nv_fp4_e2m1, unsigned long long: - - - - - 1000
+__nv_fp4_e2m1, __half: - - - - - 1111
+__nv_fp4_e2m1, __nv_bfloat16: - - - - - 1111
+__nv_fp4_e2m1, __nv_fp8_e4m3: - - - - - 1111
+__nv_fp4_e2m1, __nv_fp8_e8m0: - - - - - 1000
+__nv_fp4_e2m1, __nv_fp4_e2m1: - - - - - 1111
+__nv_fp4_e2m1, __nv_tf32: - - - - - 1111
+__nv_fp4_e2m1, float: - - - - - 1111
+__nv_fp4_e2m1, double: - - - - - 1111
+__nv_tf32, bool: - - - - - 1000
+__nv_tf32, char: - - - - - 1000
+__nv_tf32, signed char: - - - - - 1000
+__nv_tf32, unsigned char: - - - - - 1000
+__nv_tf32, short: - - - - - 1000
+__nv_tf32, unsigned short: - - - - - 1000
+__nv_tf32, int: - - - - - 1000
+__nv_tf32, unsigned int: - - - - - 1000
+__nv_tf32, long: - - - - - 1000
+__nv_tf32, unsigned long: - - - - - 1000
+__nv_tf32, long long: - - - - - 1000
+__nv_tf32, unsigned long long: - - - - - 1000
+__nv_tf32, __half: - - - - - 1000
+__nv_tf32, __nv_bfloat16: - - - - - 1000
+__nv_tf32, __nv_fp8_e4m3: - - - - - 1000
+__nv_tf32, __nv_fp8_e8m0: - - - - - 1000
+__nv_tf32, __nv_fp4_e2m1: - - - - - 1000
+__nv_tf32, __nv_tf32: - - - - - 1111
+__nv_tf32, float: - - - - - 1111
+__nv_tf32, double: - - - - - 1111
 float, bool: float[] float[] float float[] float[] 1000
 float, char: float[] float[] float float[] float[] 1000
 float, signed char: float[] float[] float float[] float[] 1000
@@ -236,6 +372,10 @@ float, long long: float[] float[] float float[] float[] 1000
 float, unsigned long long: float[] float[] float float[] float[] 1000
 float, __half: float[] float[] float float[] float[] 1000
 float, __nv_bfloat16: float[] float[] float float[] float[] 1000
+float, __nv_fp8_e4m3: - - - - - 1000
+float, __nv_fp8_e8m0: - - - - - 1000
+float, __nv_fp4_e2m1: - - - - - 1000
+float, __nv_tf32: - - - - - 1000
 float, float: float[] float[] float float[] float[] 1111
 float, double: double[] - double double[] double[] 1111
 double, bool: double[] double[] double double[] double[] 1000
@@ -252,8 +392,32 @@ double, long long: double[] double[] double double[] double[] 1000
 double, unsigned long long: double[] double[] double double[] double[] 1000
 double, __half: double[] double[] double double[] double[] 1000
 double, __nv_bfloat16: double[] double[] double double[] double[] 1000
+double, __nv_fp8_e4m3: - - - - - 1000
+double, __nv_fp8_e8m0: - - - - - 1000
+double, __nv_fp4_e2m1: - - - - - 1000
+double, __nv_tf32: - - - - - 1000
 double, float: double[] double[] double double[] double[] 1000
 double, double: double[] double[] double double[] double[] 1111
+bool: 1<4,8>00000000 1<4,1>00000000 1<4,1>00000000 1<4,1>00000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 1<4,1>00000000 1<4,1>00000000 0<4,2>00000000 000000000 000000000 000000000 | 0000
+char: 1<4,64>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,4>00000000 0<4,4>00000000 1<4,8>00000000 1<4,8>00000000 0<4,16>00000000 000000000 0<4,2>00000000 0<4,1>00000000 | 0000
+signed char: 1<4,64>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,4>00000000 0<4,4>00000000 1<4,8>00000000 1<4,8>00000000 0<4,16>00000000 000000000 0<4,2>00000000 0<4,1>00000000 | 0000
+unsigned char: 1<4,64>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,4>00000000 0<4,4>00000000 1<4,8>00000000 1<4,8>00000000 0<4,16>00000000 000000000 0<4,2>00000000 0<4,1>00000000 | 0000
+short: 0<4,128>00000000 0<4,16>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,2>00000000 0<4,2>00000000 1<4,8>00000000 1<4,8>00000000 0<4,16>00000000 0<4,16>00000000 0<4,32>00000000 000000000 0<4,4>00000000 0<4,2>00000000 | 0000
+unsigned short: 0<4,128>00000000 0<4,16>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,2>00000000 0<4,2>00000000 1<4,8>00000000 1<4,8>00000000 0<4,16>00000000 0<4,16>00000000 0<4,32>00000000 000000000 0<4,4>00000000 0<4,2>00000000 | 0000
+int: 0<4,256>00000000 0<4,32>00000000 0<4,32>00000000 0<4,32>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,4>00000000 0<4,4>00000000 0<4,16>00000000 0<4,16>00000000 0<4,32>00000000 0<4,32>00000000 0<4,64>00000000 000000000 1<4,8>00000000 0<4,4>00000000 | 0000
+unsigned int: 0<4,256>00000000 0<4,32>00000000 0<4,32>00000000 0<4,32>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,4>00000000 0<4,4>00000000 0<4,16>00000000 0<4,16>00000000 0<4,32>00000000 0<4,32>00000000 0<4,64>00000000 000000000 1<4,8>00000000 0<4,4>00000000 | 0000
+long: 0<4,512>00000000 0<4,64>00000000 0<4,64>00000000 0<4,64>00000000 0<4,32>00000000 0<4,32>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,32>00000000 0<4,32>00000000 0<4,64>00000000 0<4,64>00000000 0<4,128>00000000 000000000 0<4,16>00000000 1<4,8>00000000 | 0000
+unsigned long: 0<4,512>00000000 0<4,64>00000000 0<4,64>00000000 0<4,64>00000000 0<4,32>00000000 0<4,32>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,32>00000000 0<4,32>00000000 0<4,64>00000000 0<4,64>00000000 0<4,128>00000000 000000000 0<4,16>00000000 1<4,8>00000000 | 0000
+long long: 0<4,512>00000000 0<4,64>00000000 0<4,64>00000000 0<4,64>00000000 0<4,32>00000000 0<4,32>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,32>00000000 0<4,32>00000000 0<4,64>00000000 0<4,64>00000000 0<4,128>00000000 000000000 0<4,16>00000000 1<4,8>00000000 | 0000
+unsigned long long: 0<4,512>00000000 0<4,64>00000000 0<4,64>00000000 0<4,64>00000000 0<4,32>00000000 0<4,32>00000000 0<4,16>00000000 0<4,16>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,32>00000000 0<4,32>00000000 0<4,64>00000000 0<4,64>00000000 0<4,128>00000000 000000000 0<4,16>00000000 1<4,8>00000000 | 0000
+__half: 0<4,128>00000001 0<4,16>00000001 0<4,16>00000001 0<4,16>00000001 1<4,8>00000001 1<4,8>00000001 0<4,4>00000001 0<4,4>00000001 0<4,2>00000001 0<4,2>00000001 0<4,2>00000001 0<4,2>00000001 1<4,8>11111000 1<4,8>11000000 0<4,16>10000000 0<4,16>01010000 0<4,32>10000000 011111000 0<4,4>11111000 0<4,2>11111000 | 0010
+__nv_bfloat16: 0<4,128>00000001 0<4,16>00000001 0<4,16>00000001 0<4,16>00000001 1<4,8>00000001 1<4,8>00000001 0<4,4>00000001 0<4,4>00000001 0<4,2>00000001 0<4,2>00000001 0<4,2>00000001 0<4,2>00000001 1<4,8>11000000 1<4,8>11111000 0<4,16>10000000 0<4,16>01010000 0<4,32>10000000 011111000 0<4,4>11111000 0<4,2>11111000 | 0010
+__nv_fp8_e4m3: 1<4,64>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,4>11111000 0<4,4>11111000 1<4,8>10000000 1<4,8>01010000 0<4,16>10000000 011111000 0<4,2>11111000 0<4,1>11111000 | 1100
+__nv_fp8_e8m0: 1<4,64>00000000 1<4,8>00000000 1<4,8>00000000 1<4,8>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,1>00000000 0<4,4>11000000 0<4,4>11111000 1<4,8>10000000 1<4,8>01010000 0<4,16>10000000 011111000 0<4,2>11111000 0<4,1>11111000 | 1100
+__nv_fp4_e2m1: 0<4,32>00000000 0<4,4>00000000 0<4,4>00000000 0<4,4>00000000 0<4,2>00000000 0<4,2>00000000 0<4,1>00000000 0<4,1>00000000 000000000 000000000 000000000 000000000 0<4,2>11111000 0<4,2>11111000 0<4,4>10000000 0<4,4>01010000 1<4,8>10000000 011111000 0<4,1>11111000 011111000 | 1100
+__nv_tf32: 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 011000000 011000000 010000000 001010000 010000000 1<4,8>11111000 011111000 011111000 | 1100
+float: 0<4,256>00000001 0<4,32>00000001 0<4,32>00000001 0<4,32>00000001 0<4,16>00000001 0<4,16>00000001 1<4,8>00000001 1<4,8>00000001 0<4,4>00000001 0<4,4>00000001 0<4,4>00000001 0<4,4>00000001 0<4,16>11000000 0<4,16>11000000 0<4,32>10000000 0<4,32>01010000 0<4,64>10000000 011001000 1<4,8>11111000 0<4,4>11111000 | 0010
+double: 0<4,512>00000001 0<4,64>00000001 0<4,64>00000001 0<4,64>00000001 0<4,32>00000001 0<4,32>00000001 0<4,16>00000001 0<4,16>00000001 1<4,8>00000001 1<4,8>00000001 1<4,8>00000001 1<4,8>00000001 0<4,32>11000000 0<4,32>11000000 0<4,64>10000000 0<4,64>01010000 0<4,128>10000000 011000000 0<4,16>11110000 1<4,8>11111000 | 0010
 <><> 1 1 1 <>
 <><1> 1 1 0 <1>
 <><8> 1 1 0 <8>
@@ -327,6 +491,16 @@ double, double: double[] double[] double double[] double[] 1111
 <1,1,1,1><2,1,8> 1 0 0 <1,2,1,8>
 <1,1,1,1><8,8,8,8> 1 1 1 <8,8,8,8>
 01001
+11 -1 35 -1 7 1 1
+11 1 1 3 3 -1 15
+11 -1 40 -1 8 1 1
+11 -1 40 -1 8 1 1
+11 1 1 4 4 -1 20
+11 1 1 -1 5 -1 25
+11 8 8 1 1
+11 1 1
+11 16 16 1 1
+101
 3 2 3 1 3 5 7
 1 35 1 -1
 3 7 3 -1

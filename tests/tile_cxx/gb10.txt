@@ -571,6 +571,70 @@ bf0b575513348e1e casts double to float rz
 35e213afbb579f2a casts double to float ru
 935427c8d649c9be casts double to __half rz
 c34495ab62d12317 casts double to __nv_bfloat16 rz
+ce700a0a3022d9a8 casts __half to int8_t whole
+ef2c619671b462e0 casts __half to int8_t saturated
+ca171176b4709b45 casts __half to uint8_t whole
+8e3d75fbda314537 casts __half to uint8_t saturated
+8f63caed9c4039dd casts __half to int16_t whole
+8f63caed9c4039dd casts __half to int16_t saturated
+00b23be82df6b2c3 casts __half to uint16_t whole
+00b23be82df6b2c3 casts __half to uint16_t saturated
+ab3c59296d49ce11 casts __half to int32_t whole
+ab3c59296d49ce11 casts __half to int32_t saturated
+9d1fc2229c3c0948 casts __half to uint32_t whole
+9d1fc2229c3c0948 casts __half to uint32_t saturated
+81eedaf1f8be14ec casts __half to int64_t whole
+4c14ef861fd5f63a casts __half to int64_t saturated
+19602cf56e413247 casts __half to uint64_t whole
+9526bb01d33d852f casts __half to uint64_t saturated
+ae268837a81d7eaf casts __nv_bfloat16 to int8_t whole
+2ecc167948e70b22 casts __nv_bfloat16 to int8_t saturated
+395060b7c6b885d2 casts __nv_bfloat16 to uint8_t whole
+403787228cabc7c4 casts __nv_bfloat16 to uint8_t saturated
+2be62eeb11a7fc26 casts __nv_bfloat16 to int16_t whole
+2be62eeb11a7fc26 casts __nv_bfloat16 to int16_t saturated
+30182a8aec35f856 casts __nv_bfloat16 to uint16_t whole
+30182a8aec35f856 casts __nv_bfloat16 to uint16_t saturated
+ee199edf24224caa casts __nv_bfloat16 to int32_t whole
+ee199edf24224caa casts __nv_bfloat16 to int32_t saturated
+154acbba415142cd casts __nv_bfloat16 to uint32_t whole
+154acbba415142cd casts __nv_bfloat16 to uint32_t saturated
+579f63d62bf79bba casts __nv_bfloat16 to int64_t whole
+96b31057d6af47f1 casts __nv_bfloat16 to int64_t saturated
+a68216a40e654e46 casts __nv_bfloat16 to uint64_t whole
+4053aea9470784fa casts __nv_bfloat16 to uint64_t saturated
+8fb20dd427a0d412 casts float to int8_t whole
+09ed5c1ff26721d6 casts float to int8_t saturated
+2ce75365172548a9 casts float to uint8_t whole
+14d0ca629a10e11a casts float to uint8_t saturated
+78d641e7057245b3 casts float to int16_t whole
+78d641e7057245b3 casts float to int16_t saturated
+4d4a6329f5b41634 casts float to uint16_t whole
+4d4a6329f5b41634 casts float to uint16_t saturated
+b63d0d8b1d245f9c casts float to int32_t whole
+b63d0d8b1d245f9c casts float to int32_t saturated
+081a2102d770aa8b casts float to uint32_t whole
+081a2102d770aa8b casts float to uint32_t saturated
+2f4e02e7a51cfa3b casts float to int64_t whole
+e6ada6c31c165079 casts float to int64_t saturated
+434a7adbc29fbad6 casts float to uint64_t whole
+76fbb3e39ded476e casts float to uint64_t saturated
+b765b75aab0d1fbe casts double to int8_t whole
+2e7df2169681597d casts double to int8_t saturated
+21a2ba125a6b0c0c casts double to uint8_t whole
+d71b9a423f6329bb casts double to uint8_t saturated
+e84871e348d54db4 casts double to int16_t whole
+0ae17623bdf652fe casts double to int16_t saturated
+3961b84d7c3359d5 casts double to uint16_t whole
+369c26135c5fee02 casts double to uint16_t saturated
+d8be5983c7c26e61 casts double to int32_t whole
+b4227d1dd9e14e29 casts double to int32_t saturated
+ba9060f7e4025705 casts double to uint32_t whole
+7d4c47706264b032 casts double to uint32_t saturated
+eb553361d7554a3e casts double to int64_t whole
+0fc5a749d732ed0e casts double to int64_t saturated
+50685c7c9b89fa38 casts double to uint64_t whole
+68ab5466ea33f0b6 casts double to uint64_t saturated
 abf1165977c8b67d casts bool to 1i0
 abf1165977c8b67d casts bool to 1i0
 b1aa89a5d77a158e casts bool to 2i0
@@ -606,3 +670,3035 @@ ce304ca5e848ef09 shapes padding bf16 1
 8fe90ef279474b6e shapes padding bf16 3
 45bc2bf91ea76353 shapes padding bf16 4
 6a9043470242a0e2 shapes padding s64 0
+b82dede2c6a41289 sums f32/max/2
+71f77ad824fe2e64 sums f32/min/2
+88acd111682e1e98 sums f32/max_element/2
+9a63860f6eed2b27 sums f32/min_element/2
+b71302e025602aa7 sums f32/sum/2
+871adb1838a9cc22 sums f32/prod/2
+391a917426258e20 sums f32/sums/2
+6ccc72e07f7a0a4c sums f32/prods/2
+fb90ad4da04ced9a sums f32/sums_back/2
+f0e1ee744f8a2226 sums f32/prods_back/2
+cbdac14f1683dd6d sums f32/max/16
+bfd04c19274db5a5 sums f32/min/16
+755502ad1937be86 sums f32/max_element/16
+d369aac6b2970c81 sums f32/min_element/16
+19363ec41e662954 sums f32/sum/16
+1c66705082439ab9 sums f32/prod/16
+7e834283729b3246 sums f32/sums/16
+9b71ec66dc3f972a sums f32/prods/16
+9e9a1c700b28cf3a sums f32/sums_back/16
+e5470c4da5086cf7 sums f32/prods_back/16
+dfe16de273f93c20 sums f32/max/32
+cfcae1508bab240e sums f32/min/32
+2089921a5925887d sums f32/max_element/32
+2388edb54e880898 sums f32/min_element/32
+4dd01ddc8116ae16 sums f32/sum/32
+02e8888ffe841424 sums f32/prod/32
+80dd5fe9c650fc9a sums f32/sums/32
+b12489b46dc1c72a sums f32/prods/32
+baecb0bea73d9c1a sums f32/sums_back/32
+36386e2eaeaedd5a sums f32/prods_back/32
+e24eba9cc71c8703 sums f32/max/128
+4f72589cdc8cfd41 sums f32/min/128
+343777215afc3443 sums f32/max_element/128
+9302612919e431af sums f32/min_element/128
+aade7b192fa01594 sums f32/sum/128
+b0bed05085064730 sums f32/prod/128
+954d2e0419720e8c sums f32/sums/128
+856d4efae5f4079b sums f32/prods/128
+19f295b50bf9608f sums f32/sums_back/128
+fbb5b8f0437162f4 sums f32/prods_back/128
+177dfd6727b652d0 sums f32/max/1024
+1c761ef9298d4179 sums f32/min/1024
+aa56fb46356b5228 sums f32/max_element/1024
+0c830cdabb28b686 sums f32/min_element/1024
+a1b822a2d44f4700 sums f32/sum/1024
+20324fc97a4c1108 sums f32/prod/1024
+81d3f88cb74d7f06 sums f32/sums/1024
+bba7f667bdef0725 sums f32/prods/1024
+a40e19c388ea923e sums f32/sums_back/1024
+7542c6abe14358cf sums f32/prods_back/1024
+4c7fdd6bc584407a sums f32/cube
+a66e211f21baeae5 sums f32/max_nan/64
+7f5ad76d0f100828 sums f32/min_nan/64
+9abcd1d042d2c2d1 sums f32/rz/sums_back/64
+1194eabd688b0239 sums f32/rn/sum/64
+23ceba8fba3702d0 sums f32/rn/prod/64
+0cf0026e35630037 sums f32/rn/sums/64
+e68e4087157518c8 sums f32/rn/prods/64
+76356db4d9f5215f sums f32/rz/sum/64
+94c53ba4adca4c19 sums f32/rz/prod/64
+31721f3f96adc571 sums f32/rz/sums/64
+92e4851d5b3733f4 sums f32/rz/prods/64
+8f090489ef9f3af7 sums f32/rd/sum/64
+1ffce5ac89d4dcf8 sums f32/rd/prod/64
+214952a4c9754659 sums f32/rd/sums/64
+c4494f938d257ba1 sums f32/rd/prods/64
+a98ebd229169fcf5 sums f32/ru/sum/64
+9326dbd7d3af4d9d sums f32/ru/prod/64
+c205dacd01fd7065 sums f32/ru/sums/64
+fa038932922a6dfc sums f32/ru/prods/64
+011e8e68f0c04860 sums f32/ftz_rn/sum/64
+23ceba8fba3702d0 sums f32/ftz_rn/prod/64
+e4aa2a67d77448c7 sums f32/ftz_rn/sums/64
+e68e4087157518c8 sums f32/ftz_rn/prods/64
+e205bac5d959492a sums f32/ftz_ru/sum/64
+9326dbd7d3af4d9d sums f32/ftz_ru/prod/64
+052792ccb4cf6b60 sums f32/ftz_ru/sums/64
+fa038932922a6dfc sums f32/ftz_ru/prods/64
+5598c3d05ad44898 sums f32/max_ftz/64
+7f5ad76d0f100828 sums f32/min_nan_ftz/64
+18fd9b2587ffde18 sums f64/max/2
+ac1bad7f6e3c9f24 sums f64/min/2
+c10e2f6e98265c10 sums f64/max_element/2
+91247edd1597ddff sums f64/min_element/2
+aa8c80106d58b575 sums f64/sum/2
+d137dd51f2454a49 sums f64/prod/2
+1e6f4eab24226ca2 sums f64/sums/2
+4ac972d693853591 sums f64/prods/2
+86bf6ebe3ebd67a6 sums f64/sums_back/2
+94478b2127641a37 sums f64/prods_back/2
+07df3e27283729b6 sums f64/max/16
+cecd2a6e74e0aa88 sums f64/min/16
+0adaa8ac0bd96d7a sums f64/max_element/16
+f504d9ffa4584af1 sums f64/min_element/16
+06ff7622f7b87937 sums f64/sum/16
+d3398fc99503df58 sums f64/prod/16
+cb2848f9edb211d2 sums f64/sums/16
+b72b8085e840f7c9 sums f64/prods/16
+98bd9f607ab0de90 sums f64/sums_back/16
+2d0d21ee47f0a782 sums f64/prods_back/16
+d2bf15c3ad9af70b sums f64/max/32
+ee69f924cda568e2 sums f64/min/32
+f82e5e89ab821cd7 sums f64/max_element/32
+8c3996a1bcdfddfb sums f64/min_element/32
+9499b9ae58a50bfa sums f64/sum/32
+5a6e4f3ad62ccb1a sums f64/prod/32
+a22e6fcb4cce40ea sums f64/sums/32
+aa22c68f8afa0608 sums f64/prods/32
+36d151ab6773ed5a sums f64/sums_back/32
+3095a3311f516c3a sums f64/prods_back/32
+cbad2f5fdaa1f260 sums f64/max/128
+eda43d136a38154d sums f64/min/128
+dc59db6d948e9e29 sums f64/max_element/128
+3ecc53a4b58061fe sums f64/min_element/128
+3ff61943cc401b10 sums f64/sum/128
+cb8f599264443651 sums f64/prod/128
+151cf1ae1f0adff4 sums f64/sums/128
+c3470d7b8a92dbc4 sums f64/prods/128
+69e92d0d5276a6eb sums f64/sums_back/128
+0aef78c4e55f7ace sums f64/prods_back/128
+83cf6b9b26ed7297 sums f64/max/1024
+cfb71595acf3a2ca sums f64/min/1024
+0040ff710f912d82 sums f64/max_element/1024
+9ed44a313203f23a sums f64/min_element/1024
+b8a23e543b648c7d sums f64/sum/1024
+d3fbcc276de08492 sums f64/prod/1024
+82bc61405fbdd22f sums f64/sums/1024
+7a50ed04781258e6 sums f64/prods/1024
+6a89ee309cad46dd sums f64/sums_back/1024
+9f1c732a7e54f57c sums f64/prods_back/1024
+76f9d4c8424f6f90 sums f64/cube
+5c51c337554761e0 sums f64/max_nan/64
+f80056c09cc537ac sums f64/min_nan/64
+c46b3f06ae0afe66 sums f64/rz/sums_back/64
+19c5db9ac6f62410 sums f64/rn/sum/64
+6005941cc0b6b5cc sums f64/rn/prod/64
+af7e776926cffe8c sums f64/rn/sums/64
+6ab86678d594622c sums f64/rn/prods/64
+636a87a9c613c5d1 sums f64/rz/sum/64
+046fd1dcb710853e sums f64/rz/prod/64
+2176af836fb9620d sums f64/rz/sums/64
+69a03d8013f05415 sums f64/rz/prods/64
+c688aa0d6a8624c7 sums f64/rd/sum/64
+e696f02d63760769 sums f64/rd/prod/64
+089c2b457a42c73d sums f64/rd/sums/64
+69e035de6ab132d4 sums f64/rd/prods/64
+2b197a4c179e774e sums f64/ru/sum/64
+ee5a96faff60534a sums f64/ru/prod/64
+bdb259f55eee5fb3 sums f64/ru/sums/64
+e36299a1ecbd024d sums f64/ru/prods/64
+680db6f2954a721d sums f16/max/2
+7844f0c35e01d2a3 sums f16/min/2
+d4c130e45068e477 sums f16/max_element/2
+e80f0c2c5592299d sums f16/min_element/2
+83295c03300f2968 sums f16/sum/2
+67ae47ca453f3a24 sums f16/prod/2
+7e99647a4ecaf2d8 sums f16/sums/2
+b6fdda99aaaf542d sums f16/prods/2
+a64a350adfbaaad4 sums f16/sums_back/2
+ffd930bc5b784109 sums f16/prods_back/2
+833a84630b11660a sums f16/max/16
+bdc1409affc5c1a9 sums f16/min/16
+f7e31b500be3cb47 sums f16/max_element/16
+b4f8f719ce297560 sums f16/min_element/16
+307303dc40e8d31a sums f16/sum/16
+425aa4897fa4a651 sums f16/prod/16
+ac77b87effc1d4d9 sums f16/sums/16
+028d1f94b660b0e2 sums f16/prods/16
+124823ed58f91089 sums f16/sums_back/16
+8ef5c55b76aabb52 sums f16/prods_back/16
+7e4b6e734d2d94fa sums f16/max/32
+59750d170e003b86 sums f16/min/32
+6e35828320f516f7 sums f16/max_element/32
+87c7dc6c9f4a628d sums f16/min_element/32
+aaea853d2c6458ae sums f16/sum/32
+96cfa03df368619b sums f16/prod/32
+06d71c60d66b9585 sums f16/sums/32
+495d2660bb2569ef sums f16/prods/32
+58be38140dd20884 sums f16/sums_back/32
+48c0737634787baf sums f16/prods_back/32
+43e881cfd0b9ac55 sums f16/max/128
+a65d90598400a4ca sums f16/min/128
+4fe378c46246d9fc sums f16/max_element/128
+49ad1ed12f0a7b34 sums f16/min_element/128
+036f2a2d7546a440 sums f16/sum/128
+746e38f47f0d3e41 sums f16/prod/128
+4e2bd3678a7cd852 sums f16/sums/128
+cf3ef2aab74927a8 sums f16/prods/128
+074909325ff1e080 sums f16/sums_back/128
+773314109cf6e0d9 sums f16/prods_back/128
+f5356c2eb88037a6 sums f16/max/1024
+5a686e6969be833e sums f16/min/1024
+540273a127eb9bf8 sums f16/max_element/1024
+0d62b29984a0216b sums f16/min_element/1024
+ada5973dfd00f139 sums f16/sum/1024
+33eb73f10c375445 sums f16/prod/1024
+985a4fe7b5c9e2a5 sums f16/sums/1024
+ba04016740fbcdfe sums f16/prods/1024
+90f487196d83e3ef sums f16/sums_back/1024
+c88fc84ab151ed61 sums f16/prods_back/1024
+0b023b3428356851 sums f16/cube
+4f467d3f168f4e78 sums f16/max_nan/64
+3ca93eb07b2e5645 sums f16/min_nan/64
+7f24eb5bdf91d72a sums f16/rz/sums_back/64
+b1fa0507264adbdc sums f16/rn/sum/64
+f1849dd464530095 sums f16/rn/prod/64
+571bce92cc1b5de8 sums f16/rn/sums/64
+cd066b4668587aa6 sums f16/rn/prods/64
+bd8aa46a0469795c sums f16/rz/sum/64
+1961097ec24cf809 sums f16/rz/prod/64
+1900dd9d32aa0fb7 sums f16/rz/sums/64
+2393be43f8136c3f sums f16/rz/prods/64
+69e33c2b47ff60b6 sums f16/rd/sum/64
+48762965944066b8 sums f16/rd/prod/64
+5a9fe4e246ba3a6b sums f16/rd/sums/64
+642e9daca1e317e0 sums f16/rd/prods/64
+3983d6889b7dfd49 sums f16/ru/sum/64
+9141025b65bce45f sums f16/ru/prod/64
+46ccd0fc12785ac1 sums f16/ru/sums/64
+a7329fd1d6d59877 sums f16/ru/prods/64
+25c09c907097aaec sums bf16/max/2
+5a9a5d0111d81174 sums bf16/min/2
+08e9e9e25ced66c7 sums bf16/max_element/2
+85b4e61250c53f36 sums bf16/min_element/2
+7971658f2d704409 sums bf16/sum/2
+9eddb68f00810462 sums bf16/prod/2
+90f0560ce4e3fdb7 sums bf16/sums/2
+d770827471dff5e8 sums bf16/prods/2
+23884c654517f8b1 sums bf16/sums_back/2
+dcfdfebbc46edb87 sums bf16/prods_back/2
+f92b1fee68693da3 sums bf16/max/16
+22aa789d7d1dfc18 sums bf16/min/16
+58d38e1b69a48989 sums bf16/max_element/16
+3a4acbc821149ae1 sums bf16/min_element/16
+82179a325bd970d0 sums bf16/sum/16
+64b36234a33afc27 sums bf16/prod/16
+51d6273cb9857825 sums bf16/sums/16
+2f5d1155c223d6c8 sums bf16/prods/16
+b14c96b23775750f sums bf16/sums_back/16
+9b29f92664517834 sums bf16/prods_back/16
+2bf5455469894da5 sums bf16/max/32
+e879945d188f1115 sums bf16/min/32
+c469602e9e358ab8 sums bf16/max_element/32
+e19f930def8b862f sums bf16/min_element/32
+16b854d055370105 sums bf16/sum/32
+ac7d5c1b6765a613 sums bf16/prod/32
+172d820f760e69f0 sums bf16/sums/32
+e67a8e3167cf3078 sums bf16/prods/32
+cbc1d5ed129b1a1b sums bf16/sums_back/32
+2df7110178b89028 sums bf16/prods_back/32
+55ae8a74718b6dec sums bf16/max/128
+1b5f9df50a1dac6a sums bf16/min/128
+6e1fc47bee96d6b3 sums bf16/max_element/128
+13b207318e5ba2f6 sums bf16/min_element/128
+167a7a6fe09b41a2 sums bf16/sum/128
+43ba89e538b7d689 sums bf16/prod/128
+4704d83e9b6289d7 sums bf16/sums/128
+439ee76af06dab78 sums bf16/prods/128
+01c2d445fe9903df sums bf16/sums_back/128
+7350f1c447e1571c sums bf16/prods_back/128
+6fad6d86ee38dcd3 sums bf16/max/1024
+37fc1edd3c24e11d sums bf16/min/1024
+a38a603f8ac6b908 sums bf16/max_element/1024
+5079fc4d727bbdbd sums bf16/min_element/1024
+e9c1e9e1918c7ee8 sums bf16/sum/1024
+6dd1833411d85b0b sums bf16/prod/1024
+b88559b32f7d7fe5 sums bf16/sums/1024
+d2c23b9a34c92ffb sums bf16/prods/1024
+bd6d733a5ab8d7ba sums bf16/sums_back/1024
+384f6288eb3624c0 sums bf16/prods_back/1024
+c674bae2e89c3198 sums bf16/cube
+ffcb85ce3320573a sums bf16/max_nan/64
+dc46406007082053 sums bf16/min_nan/64
+c41731ca2494f7a4 sums bf16/rz/sums_back/64
+8f7f5d52bae0ec4e sums bf16/rn/sum/64
+b58a395eb4fd69ab sums bf16/rn/prod/64
+422052fad891bd2c sums bf16/rn/sums/64
+5fcd672214dbc07b sums bf16/rn/prods/64
+51a4dcb25101f3b5 sums bf16/rz/sum/64
+b7b1d7fb111b51b3 sums bf16/rz/prod/64
+e017e49939489fed sums bf16/rz/sums/64
+461af5e75c63d309 sums bf16/rz/prods/64
+2aa56a891c452d70 sums bf16/rd/sum/64
+c755931f5ee7ce27 sums bf16/rd/prod/64
+4c124f57e1d7138e sums bf16/rd/sums/64
+7857a4344171c493 sums bf16/rd/prods/64
+9672b487f44ca5cf sums bf16/ru/sum/64
+08cfdfddc80cc930 sums bf16/ru/prod/64
+2306f67896062977 sums bf16/ru/sums/64
+44f7794ce2e8458e sums bf16/ru/prods/64
+a5999546b9c3d36e sums s32/max/2
+84464304d6a18066 sums s32/min/2
+e87c59aeae4544b0 sums s32/max_element/2
+63099b299905ba5a sums s32/min_element/2
+e80a8a2bb1645116 sums s32/sum/2
+a1867b730ee72658 sums s32/prod/2
+a92c8a48c251a65f sums s32/sums/2
+1fe2d15c437e5e76 sums s32/prods/2
+3be4c2fa38d8674c sums s32/sums_back/2
+5adf5e2deace6761 sums s32/prods_back/2
+0e74cef2ff11a963 sums s32/max/16
+249cc25996f0afc7 sums s32/min/16
+336493e71a58b388 sums s32/max_element/16
+1c1bd3d32721d499 sums s32/min_element/16
+0f3384aa1453a7e2 sums s32/sum/16
+abdd3458de691948 sums s32/prod/16
+d788033e3381115b sums s32/sums/16
+e775987ec5a46b03 sums s32/prods/16
+2291eb96b98b27b8 sums s32/sums_back/16
+2ebd07d15b987eb9 sums s32/prods_back/16
+b3612dbea9758222 sums s32/max/32
+62baf6088ed9c290 sums s32/min/32
+cb44d1d9c0f96077 sums s32/max_element/32
+3fdbdc755c6c66e7 sums s32/min_element/32
+01221d30164a2ae1 sums s32/sum/32
+5e1fcda5771c4f96 sums s32/prod/32
+7efaab6a1df90a3e sums s32/sums/32
+ac0fd426a707c875 sums s32/prods/32
+184a1c83385574d3 sums s32/sums_back/32
+d73acaef90317053 sums s32/prods_back/32
+5a6ba31614e78717 sums s32/max/128
+e88991c26aad6b0e sums s32/min/128
+a7f5cb0eb3449029 sums s32/max_element/128
+9e3e29cfab7dd253 sums s32/min_element/128
+9115dc2cf2a57fb8 sums s32/sum/128
+38723a2e5e8a17aa sums s32/prod/128
+cecd04b82a5846c8 sums s32/sums/128
+b59b5a56a4b8aad9 sums s32/prods/128
+eb4ebc1e69545bd3 sums s32/sums_back/128
+204bd947585e4713 sums s32/prods_back/128
+901e871665db4f8f sums s32/max/1024
+3911710849f45b80 sums s32/min/1024
+e1d2ac9483ed704a sums s32/max_element/1024
+be8db4f8a8c47bb2 sums s32/min_element/1024
+9da89013dafd1cea sums s32/sum/1024
+374708fff7719dd5 sums s32/prod/1024
+c2609cbd8b7fa477 sums s32/sums/1024
+39e96f0f5a7af84c sums s32/prods/1024
+113f0d8f292b309b sums s32/sums_back/1024
+8c77f9e5a229e90a sums s32/prods_back/1024
+d81795d270a7bb09 sums s32/cube
+fe3bd8ae9387de65 sums u8/max/2
+877f5a3994fa2662 sums u8/min/2
+9dd7be9fe9f44232 sums u8/max_element/2
+b64938dbcd3d0799 sums u8/min_element/2
+c01bb3fda6ae416b sums u8/sum/2
+1318fb31e209dcc7 sums u8/prod/2
+4cff7580891696ac sums u8/sums/2
+fc3b224ff3e12d02 sums u8/prods/2
+efa99e884a74a919 sums u8/sums_back/2
+c3632f4c27c6a671 sums u8/prods_back/2
+9ce7f4076b5fc022 sums u8/max/16
+b2a1e8c6aae80357 sums u8/min/16
+e138caa10aa32e89 sums u8/max_element/16
+63f53b4454458585 sums u8/min_element/16
+6ba4983ab5e4b253 sums u8/sum/16
+af844118d44cfea0 sums u8/prod/16
+e9eaaf9b8cfe65e1 sums u8/sums/16
+c65ec32164224b80 sums u8/prods/16
+fa1952d2805e3cdc sums u8/sums_back/16
+08c07e0aa89ad90b sums u8/prods_back/16
+a2978685505e6e7d sums u8/max/32
+ef52434a5766ccfd sums u8/min/32
+7fa435282efbdc77 sums u8/max_element/32
+673e4faa25151d85 sums u8/min_element/32
+1aca6389a1e2b563 sums u8/sum/32
+38723a2e5e8a17aa sums u8/prod/32
+1579e98a560426c7 sums u8/sums/32
+6de24c66e1bb4cd1 sums u8/prods/32
+cd103302ed966903 sums u8/sums_back/32
+24b5f6eed1570ee0 sums u8/prods_back/32
+882bfa0fa7de0628 sums u8/max/128
+078d4400916bb681 sums u8/min/128
+61fc6b7bc1ef846b sums u8/max_element/128
+b5460a3eaf8af9e8 sums u8/min_element/128
+6eca80900d02a72f sums u8/sum/128
+66687aadf862bd77 sums u8/prod/128
+1e3511264778d628 sums u8/sums/128
+8ef3ed82b3fc6747 sums u8/prods/128
+30679150e3c0aab7 sums u8/sums_back/128
+dd45cd043eba84ec sums u8/prods_back/128
+ad5a018c74e26548 sums u8/max/1024
+df3f619804a92fdb sums u8/min/1024
+51575648aa35cc99 sums u8/max_element/1024
+9f4bfa5b566fd616 sums u8/min_element/1024
+5f74f79f368b4fd7 sums u8/sum/1024
+df3f619804a92fdb sums u8/prod/1024
+a91578d0cba3f3de sums u8/sums/1024
+6e444e7fe157b086 sums u8/prods/1024
+ede7c51f5afabf6b sums u8/sums_back/1024
+649a901d370bc439 sums u8/prods_back/1024
+6dfad729e243197c sums s64/max/2
+b7cc352588418c7b sums s64/min/2
+6438659c419f56be sums s64/max_element/2
+84c96d118a74e646 sums s64/min_element/2
+bd49fccd39fbb6e0 sums s64/sum/2
+7f16830bebfe3631 sums s64/prod/2
+70bbd8cba1ba7dc5 sums s64/sums/2
+966bbe57af7f975b sums s64/prods/2
+8eb67cd923ddb430 sums s64/sums_back/2
+d619f01b4d620a60 sums s64/prods_back/2
+42607cb672dfa333 sums s64/max/16
+d2b9e3abf4a9f8be sums s64/min/16
+a2241e35fc4bd19f sums s64/max_element/16
+fc4d9b29d0d5c4de sums s64/min_element/16
+407b6c2411670dbb sums s64/sum/16
+341724ad5fdf1cef sums s64/prod/16
+5722cb4d63cfd9cc sums s64/sums/16
+87634513218af9c1 sums s64/prods/16
+75d4c338ce104713 sums s64/sums_back/16
+f09d756f35e1c88b sums s64/prods_back/16
+38d4eac6218c02fe sums s64/max/32
+dc210372db5505b1 sums s64/min/32
+c3e26cc2023ea57b sums s64/max_element/32
+f15fd686cfd223ca sums s64/min_element/32
+86fc0b0c887e79a7 sums s64/sum/32
+68efb29b56a8f30c sums s64/prod/32
+f12cbca5ce4e5803 sums s64/sums/32
+49a2dfe3c4a07b61 sums s64/prods/32
+765d9efacfa7508c sums s64/sums_back/32
+a51417cb3aacea8b sums s64/prods_back/32
+e80d8c719d7a2c83 sums s64/max/128
+2ecfaa1804e16b6e sums s64/min/128
+4dc1b8a85ca7ba65 sums s64/max_element/128
+e944b5597510ab99 sums s64/min_element/128
+838815fea4e97fbb sums s64/sum/128
+5341e6b2646979a7 sums s64/prod/128
+1e4f985b2337ff25 sums s64/sums/128
+936c1dfd8e6ab045 sums s64/prods/128
+e0e4bf74c4c7b17e sums s64/sums_back/128
+c94532f35686670f sums s64/prods_back/128
+5a348028bbc8449c sums s64/max/1024
+35f9efe87c402730 sums s64/min/1024
+444288565a9eb980 sums s64/max_element/1024
+864f6bef8b741b4f sums s64/min_element/1024
+dc24504d5b2eac7d sums s64/sum/1024
+66687aadf862bd77 sums s64/prod/1024
+3b72639235ff81ba sums s64/sums/1024
+e36f277e7c0bb6b1 sums s64/prods/1024
+584521f9487b60d6 sums s64/sums_back/1024
+2360686c00b29ee4 sums s64/prods_back/1024
+19403f35f35e13fc sums s64/cube
+6cd0db687cc658e8 products f32/1x4x16/matmul
+74fbe19b5fe39c76 products f32/1x4x16/mma
+74fbe19b5fe39c76 products f32/1x4x16/turned
+ac95183f38cbcba2 products f32/1x4x16/both
+ff0f63de23448da1 products f32/4x4x4/matmul
+4f759464cda57886 products f32/4x4x4/mma
+d6a7dd92c21851ba products f32/4x4x4/turned
+0244a6768b50eaa1 products f32/4x4x4/both
+1903e697875acc63 products f32/8x8x16/matmul
+60febf99590f159a products f32/8x8x16/mma
+76270dd98c8d7c56 products f32/8x8x16/turned
+1450dfc3d83eaf6e products f32/8x8x16/both
+7bc71e7461056953 products f32/8x16x8/matmul
+c659f9f2b1c6c8bb products f32/8x16x8/mma
+884c9cfef43617f1 products f32/8x16x8/turned
+004559337c0f1ea2 products f32/8x16x8/both
+820797d4dcb92f51 products f32/16x8x32/matmul
+8d1b05e6167cadc8 products f32/16x8x32/mma
+fe5c9335cc25a50e products f32/16x8x32/turned
+384d655367d78169 products f32/16x8x32/both
+147073a306a1c308 products f32/16x16x16/matmul
+2c845ca79a4f825a products f32/16x16x16/mma
+473e459d22ec4155 products f32/16x16x16/turned
+951979951135a3c5 products f32/16x16x16/both
+d71c568ae2c85a05 products f32/32x8x8/matmul
+0ddfe655eaa836e3 products f32/32x8x8/mma
+e4cce9cea5b01ecc products f32/32x8x8/turned
+6f308dbe26f03717 products f32/32x8x8/both
+617c3804a4fcd53d products f32/8x32x16/matmul
+75a48db07a671acf products f32/8x32x16/mma
+567e3c1fc9783bf0 products f32/8x32x16/turned
+40741abb67995d1d products f32/8x32x16/both
+492a3b1b2eb4005e products f32/8x64x16/matmul
+b90580d4cff85b12 products f32/8x64x16/mma
+6e7e10d1be26f05c products f32/8x64x16/turned
+c1c9e49ebfba42da products f32/8x64x16/both
+2b20d9389822343a products f32/128x4x16/matmul
+fa8110511c7f42ec products f32/128x4x16/mma
+7587af1d4dc63d75 products f32/128x4x16/turned
+4048a71de0e0cdff products f32/128x4x16/both
+55ec441f514ae66c products f32/64x8x32/matmul
+e8e560cc4a7482fe products f32/64x8x32/mma
+0ce76522c16234f2 products f32/64x8x32/turned
+3b5aa914aa5d5d5b products f32/64x8x32/both
+10ed650f677f72cc products f32/32x16x4/matmul
+34f8fef160c115e8 products f32/32x16x4/mma
+d9e56076c25de01b products f32/32x16x4/turned
+40e8acfd3b6a6a71 products f32/32x16x4/both
+7a033d3959f88807 products f32/16x32x8/matmul
+196b3ec4d590c30d products f32/16x32x8/mma
+e144a82f9286838d products f32/16x32x8/turned
+0ff19406136ddd53 products f32/16x32x8/both
+c939ae8a6c339214 products f32/32x32x32/matmul
+e695f880d6ae0dfc products f32/32x32x32/mma
+cc662984c531052a products f32/32x32x32/turned
+650ef5f64bebaac2 products f32/32x32x32/both
+4c64a964d534c654 products f32/64x64x16/matmul
+c9f4481af7c7b04c products f32/64x64x16/mma
+8ca97ffc86e8577a products f32/64x64x16/turned
+ca1063189c56a7f4 products f32/64x64x16/both
+d09c5290ec4b8efb products f32/128x2x16/matmul
+bf6d3ce1c1f42fef products f32/128x2x16/mma
+85a464fa332a97f7 products f32/128x2x16/turned
+27cecf218615e5de products f32/128x2x16/both
+bf5d7597f7434340 products f32/32x16x128/matmul
+a7adfa25306c33ee products f32/32x16x128/mma
+f50b353753b67e38 products f32/32x16x128/turned
+83ce43c80098672f products f32/32x16x128/both
+90eec2b7853e4662 products f32/4x4x4x8/matmul
+dd4616497d2b8452 products f32/4x4x4x8/mma
+4ab34602ba37ef92 products f32/4x16x8x16/matmul
+af10d7d972e00442 products f32/4x16x8x16/mma
+0b844af10fb3311e products f32/2x16x16x16/matmul
+5d21626e2e230b6d products f32/2x16x16x16/mma
+1c899a2c3c1d68fd products f32/8x16x16x8/matmul
+231f6c94a58122bf products f32/8x16x16x8/mma
+6a878cd1d64408a6 products f32/2x32x32x16/matmul
+7368638b10dff258 products f32/2x32x32x16/mma
+58b8ada9ee537734 products f64/1x4x16/matmul
+477fe177fd36fb1d products f64/1x4x16/mma
+477fe177fd36fb1d products f64/1x4x16/turned
+492ad8532c68ef64 products f64/1x4x16/both
+b48751f7277ca83d products f64/4x4x4/matmul
+9e44e1939b847a9b products f64/4x4x4/mma
+bda87ac41fa88078 products f64/4x4x4/turned
+018ef558d063e6b2 products f64/4x4x4/both
+83837926a4155067 products f64/8x8x16/matmul
+01b1f112ae5d0bd0 products f64/8x8x16/mma
+4e8d395063957c69 products f64/8x8x16/turned
+d578ccd1607f359d products f64/8x8x16/both
+95c376117b4d90cd products f64/8x16x8/matmul
+eb12789ed9abceb7 products f64/8x16x8/mma
+83beeeb015d7cc8a products f64/8x16x8/turned
+d5be315cd0fa7fb6 products f64/8x16x8/both
+6b44c8819edf0c0f products f64/16x8x32/matmul
+bc8a8e2fad4eb2f5 products f64/16x8x32/mma
+8435eafef98071e2 products f64/16x8x32/turned
+f5f19d44a0333959 products f64/16x8x32/both
+89954838c4abaac7 products f64/16x16x16/matmul
+bc1de53476db9ba7 products f64/16x16x16/mma
+046048cea2078960 products f64/16x16x16/turned
+ceed4067483e044e products f64/16x16x16/both
+50246420c4325bf0 products f64/32x8x8/matmul
+b28bc7610c4456c8 products f64/32x8x8/mma
+7e0c7afce5d1a30a products f64/32x8x8/turned
+f80b44f01c27b580 products f64/32x8x8/both
+6f813cb8e4c7ce0a products f64/8x32x16/matmul
+32ac93050dca65bb products f64/8x32x16/mma
+6eed94405f2cf8a7 products f64/8x32x16/turned
+99af823a263c5cb3 products f64/8x32x16/both
+3ad5af18fee37677 products f64/8x64x16/matmul
+8de82308487f566f products f64/8x64x16/mma
+5edc602bcefc67f6 products f64/8x64x16/turned
+d09b164dd33bb890 products f64/8x64x16/both
+7d11f230dbb9b0d7 products f64/128x4x16/matmul
+98098f36bbe79914 products f64/128x4x16/mma
+30c7836363031db8 products f64/128x4x16/turned
+3595da5d39ca739c products f64/128x4x16/both
+ca48ed5abdd5e55a products f64/64x8x32/matmul
+22d7cf5ef980fa53 products f64/64x8x32/mma
+506bdf9c90fa38bd products f64/64x8x32/turned
+d96a59aa30258546 products f64/64x8x32/both
+9bd706e59cd53f76 products f64/32x16x4/matmul
+3ddd6c6f7ab47113 products f64/32x16x4/mma
+fcbf0a99b70de940 products f64/32x16x4/turned
+9f3f38260701b17a products f64/32x16x4/both
+0e0af17dd99b7b66 products f64/16x32x8/matmul
+d0c2a928b0ce6147 products f64/16x32x8/mma
+1364f1914f3c0556 products f64/16x32x8/turned
+24b732eee92c2717 products f64/16x32x8/both
+bc83d94b5c0b27db products f64/4x128x16/matmul
+035435dc9359302e products f64/4x128x16/mma
+ff474c0b0252bf55 products f64/4x128x16/turned
+fa4353f3adec586a products f64/4x128x16/both
+bb0beb9eecc02869 products f64/32x32x64/matmul
+006193c649e354bd products f64/32x32x64/mma
+aef30c9d652b12bb products f64/32x32x64/turned
+68213bcc674c079d products f64/32x32x64/both
+cbf6944f4219af3a products f64/32x32x32/matmul
+f7814f7b088ad754 products f64/32x32x32/mma
+221e1e7617269f2c products f64/32x32x32/turned
+4163a2617725830a products f64/32x32x32/both
+b12d6513774bbee3 products f64/64x64x16/matmul
+f43dc071915cc50b products f64/64x64x16/mma
+0112ab6c6240ddbc products f64/64x64x16/turned
+f0d96b58159f442b products f64/64x64x16/both
+6d993aa01225fe42 products f64/128x2x16/matmul
+4bca5175361eaa59 products f64/128x2x16/mma
+aa520b53845892e6 products f64/128x2x16/turned
+d6a58b75ab4421b8 products f64/128x2x16/both
+e135a1208a2d6d51 products f64/32x16x128/matmul
+bd518c36be894d56 products f64/32x16x128/mma
+fe4ad827c3355dcd products f64/32x16x128/turned
+dab9a4f6524b309e products f64/32x16x128/both
+78d1119efb9b48d0 products f64/4x4x4x8/matmul
+453df62fa11c8c95 products f64/4x4x4x8/mma
+aa796106f17d534e products f64/4x16x8x16/matmul
+2ade4ecdfb9d25f5 products f64/4x16x8x16/mma
+d0bd670508141ccf products f64/2x16x16x16/matmul
+e3c84775b07ebc30 products f64/2x16x16x16/mma
+0ee6a0cdc90c085a products f64/8x16x16x8/matmul
+36e2f257e9df5a9d products f64/8x16x16x8/mma
+8eb7abc88d991070 products f64/2x32x32x16/matmul
+87518b0fb51fc484 products f64/2x32x32x16/mma
+ee8d990d0ccad255 products f16/1x4x16/matmul
+05b311984f3d31b1 products f16/1x4x16/mma
+aff5fc891449543b products f16/1x4x16/turned
+943202edd2ce4578 products f16/1x4x16/both
+56bd04309f0a047a products f16/4x4x4/matmul
+164413821e9a3cdd products f16/4x4x4/mma
+888ad40cfb6692ff products f16/4x4x4/turned
+9a2161186ad8e63d products f16/4x4x4/both
+99e72423b380b0d4 products f16/8x8x16/matmul
+ea66c350eca42f50 products f16/8x8x16/mma
+52558aff15150616 products f16/8x8x16/turned
+5fb5d71e555f77fb products f16/8x8x16/both
+183a96a64ad243e5 products f16/8x16x8/matmul
+3a3d8ae4167d90d6 products f16/8x16x8/mma
+19b9f327e913bac0 products f16/8x16x8/turned
+52b10e9f4c2957ab products f16/8x16x8/both
+8d6fae22b1694027 products f16/16x8x32/matmul
+4c1732a17f9df8cf products f16/16x8x32/mma
+dc9a854c418a2cdd products f16/16x8x32/turned
+5dcb7f48361a7edf products f16/16x8x32/both
+aa610893e28cb5f0 products f16/16x16x16/matmul
+80000842ec802b46 products f16/16x16x16/mma
+5bf012284a0e1001 products f16/16x16x16/turned
+a92b01ccfd834596 products f16/16x16x16/both
+754b6fc465479619 products f16/32x8x8/matmul
+013b0b145185360e products f16/32x8x8/mma
+cfbc20720b5f1aae products f16/32x8x8/turned
+ab246982762cfb23 products f16/32x8x8/both
+436e5c0f2d0f7c09 products f16/8x32x16/matmul
+aa6df130752ab134 products f16/8x32x16/mma
+ba03aba75250df85 products f16/8x32x16/turned
+44b912c0ee25048a products f16/8x32x16/both
+d6a966c264ac4820 products f16/8x64x16/matmul
+82e095574ac8bb8b products f16/8x64x16/mma
+e2e4ef28b5860475 products f16/8x64x16/turned
+532676bd60a59db7 products f16/8x64x16/both
+0c9d20bc51026f06 products f16/128x4x16/matmul
+859bb5ea1d9c6e94 products f16/128x4x16/mma
+5ac3085201dfb9b2 products f16/128x4x16/turned
+5076c41114f0d2f5 products f16/128x4x16/both
+56ab8d152a8306a3 products f16/64x8x32/matmul
+94800836945396e5 products f16/64x8x32/mma
+a2fc3bff12c722a9 products f16/64x8x32/turned
+fb28360292c48ec5 products f16/64x8x32/both
+db448a0977fc52ca products f16/32x16x4/matmul
+d320ca60e2baa942 products f16/32x16x4/mma
+55ecc55db31aad0f products f16/32x16x4/turned
+8345b17ba611bb9c products f16/32x16x4/both
+d0f5b9c60d76cdf2 products f16/16x32x8/matmul
+8f406642d6c98f2a products f16/16x32x8/mma
+d798ba5a64c83059 products f16/16x32x8/turned
+26134499e71620de products f16/16x32x8/both
+561f033852c17383 products f16/4x128x16/matmul
+67f440de8c2e2c0b products f16/4x128x16/mma
+f1bd3f2deabb1efa products f16/4x128x16/turned
+0733cc7b03885d5d products f16/4x128x16/both
+3d80b255f8168ef9 products f16/32x32x64/matmul
+dd7ca9e27aeff495 products f16/32x32x64/mma
+daff186c9779a93d products f16/32x32x64/turned
+096af7022c958388 products f16/32x32x64/both
+7fd60b7eb1c2ad1d products f16/32x32x32/matmul
+72329cb702b21b75 products f16/32x32x32/mma
+093f433a576bafee products f16/32x32x32/turned
+fae467c12d8b92f8 products f16/32x32x32/both
+3b16558719c54366 products f16/64x64x16/matmul
+54696859fcbcc2a9 products f16/64x64x16/mma
+60a72c37458b3302 products f16/64x64x16/turned
+2c8349878966919e products f16/64x64x16/both
+601487c60e300a2f products f16/128x2x16/matmul
+50553fc03008287a products f16/128x2x16/mma
+966d6e9abc2d5608 products f16/128x2x16/turned
+76c293e81e682a49 products f16/128x2x16/both
+5098c968e36a2474 products f16/32x16x128/matmul
+47beccbecf678a05 products f16/32x16x128/mma
+2e0e9f4c18c6e2d3 products f16/32x16x128/turned
+b94faa7821fe8556 products f16/32x16x128/both
+28566c83e848038c products f16/4x4x4x8/matmul
+bbcd466a87d1b13a products f16/4x4x4x8/mma
+911be91d7e42b2cb products f16/4x16x8x16/matmul
+6be46d23e4ef2c63 products f16/4x16x8x16/mma
+3c3098cd7ebe7879 products f16/2x16x16x16/matmul
+2cc5d3c228aacbb5 products f16/2x16x16x16/mma
+558d5b9eb57ccfc6 products f16/8x16x16x8/matmul
+38561fcf08778410 products f16/8x16x16x8/mma
+cbd0e797e7c2efbe products f16/2x32x32x16/matmul
+f16c47089ab3fc66 products f16/2x32x32x16/mma
+ee8d990d0ccad255 products f16 to f32/1x4x16/matmul
+b005239118f15bc8 products f16 to f32/1x4x16/mma
+dbb50ba8e3ebe3e7 products f16 to f32/1x4x16/turned
+d6bd4e54bf07fe8c products f16 to f32/1x4x16/both
+56bd04309f0a047a products f16 to f32/4x4x4/matmul
+7e08c6f4167ae6f7 products f16 to f32/4x4x4/mma
+1e9474d523e67e66 products f16 to f32/4x4x4/turned
+5140236117f317e3 products f16 to f32/4x4x4/both
+99e72423b380b0d4 products f16 to f32/8x8x16/matmul
+cc9f633c81bff6b6 products f16 to f32/8x8x16/mma
+b51aab58e777d75b products f16 to f32/8x8x16/turned
+ea7aaee4ff6ea373 products f16 to f32/8x8x16/both
+183a96a64ad243e5 products f16 to f32/8x16x8/matmul
+3fb42789bb9f9167 products f16 to f32/8x16x8/mma
+d2c0847ff45b79af products f16 to f32/8x16x8/turned
+bbe2d21a0f1f53e0 products f16 to f32/8x16x8/both
+8d6fae22b1694027 products f16 to f32/16x8x32/matmul
+e16ac3290fd68c2d products f16 to f32/16x8x32/mma
+59f3a8a7ebdc3ce0 products f16 to f32/16x8x32/turned
+3fdfded904c1ccc2 products f16 to f32/16x8x32/both
+aa610893e28cb5f0 products f16 to f32/16x16x16/matmul
+35ccfbecbae8c90b products f16 to f32/16x16x16/mma
+859aa52f5a809e92 products f16 to f32/16x16x16/turned
+a5db08d1bb62d47a products f16 to f32/16x16x16/both
+754b6fc465479619 products f16 to f32/32x8x8/matmul
+8f99c9b083a67044 products f16 to f32/32x8x8/mma
+a64d8c04936de9a2 products f16 to f32/32x8x8/turned
+f4351470eef308a7 products f16 to f32/32x8x8/both
+436e5c0f2d0f7c09 products f16 to f32/8x32x16/matmul
+6c67d74a9d09b882 products f16 to f32/8x32x16/mma
+f7e623ce35a7a318 products f16 to f32/8x32x16/turned
+f826d5e105b33b94 products f16 to f32/8x32x16/both
+d6a966c264ac4820 products f16 to f32/8x64x16/matmul
+2dd44060ac07e2fe products f16 to f32/8x64x16/mma
+d4ea2712e09bcbef products f16 to f32/8x64x16/turned
+08087bba8bf14a9f products f16 to f32/8x64x16/both
+0c9d20bc51026f06 products f16 to f32/128x4x16/matmul
+673e08817bcc2912 products f16 to f32/128x4x16/mma
+3e9978a7ac3fcc5b products f16 to f32/128x4x16/turned
+04a905eb266d73da products f16 to f32/128x4x16/both
+56ab8d152a8306a3 products f16 to f32/64x8x32/matmul
+a05deb6936563525 products f16 to f32/64x8x32/mma
+2f542a8ddb1c344f products f16 to f32/64x8x32/turned
+3242b8589ba154bb products f16 to f32/64x8x32/both
+db448a0977fc52ca products f16 to f32/32x16x4/matmul
+ac5e27c1644241a9 products f16 to f32/32x16x4/mma
+616d3c1fbfbcb80d products f16 to f32/32x16x4/turned
+b7e9d7e00d758338 products f16 to f32/32x16x4/both
+d0f5b9c60d76cdf2 products f16 to f32/16x32x8/matmul
+ff4e311f5d487da9 products f16 to f32/16x32x8/mma
+f14b0fa601a764a7 products f16 to f32/16x32x8/turned
+37b92c35ecd30095 products f16 to f32/16x32x8/both
+561f033852c17383 products f16 to f32/4x128x16/matmul
+1d99f2ab8e437288 products f16 to f32/4x128x16/mma
+f3818388f3bb3ea1 products f16 to f32/4x128x16/turned
+3c33de93a58368b4 products f16 to f32/4x128x16/both
+3d80b255f8168ef9 products f16 to f32/32x32x64/matmul
+591b2214a8f22e07 products f16 to f32/32x32x64/mma
+d28b135fe4c026db products f16 to f32/32x32x64/turned
+82b1de302ef59f44 products f16 to f32/32x32x64/both
+7fd60b7eb1c2ad1d products f16 to f32/32x32x32/matmul
+3dd2fd2996ef5bb8 products f16 to f32/32x32x32/mma
+925b467945e15179 products f16 to f32/32x32x32/turned
+0b7f6c4a1995e905 products f16 to f32/32x32x32/both
+3b16558719c54366 products f16 to f32/64x64x16/matmul
+ac9caedbf38b305a products f16 to f32/64x64x16/mma
+53a72d41fe5a0a5a products f16 to f32/64x64x16/turned
+9c08ac110441a2e9 products f16 to f32/64x64x16/both
+601487c60e300a2f products f16 to f32/128x2x16/matmul
+e49e8f5ac7121a8e products f16 to f32/128x2x16/mma
+d3a392777718ebb9 products f16 to f32/128x2x16/turned
+889780f56b3fa451 products f16 to f32/128x2x16/both
+5098c968e36a2474 products f16 to f32/32x16x128/matmul
+7f0b966f1df6cc80 products f16 to f32/32x16x128/mma
+b5162b59b4eb1cff products f16 to f32/32x16x128/turned
+ee30de05ad61c586 products f16 to f32/32x16x128/both
+28566c83e848038c products f16 to f32/4x4x4x8/matmul
+e7e0ebe40b6726b6 products f16 to f32/4x4x4x8/mma
+911be91d7e42b2cb products f16 to f32/4x16x8x16/matmul
+ea63f3c791636ee1 products f16 to f32/4x16x8x16/mma
+3c3098cd7ebe7879 products f16 to f32/2x16x16x16/matmul
+192e75429944187b products f16 to f32/2x16x16x16/mma
+558d5b9eb57ccfc6 products f16 to f32/8x16x16x8/matmul
+2bedb82032a529bd products f16 to f32/8x16x16x8/mma
+cbd0e797e7c2efbe products f16 to f32/2x32x32x16/matmul
+ff27f0c41ce402fa products f16 to f32/2x32x32x16/mma
+f6e31d7890b50063 products bf16/1x4x16/matmul
+09105958e7d9063f products bf16/1x4x16/mma
+09105958e7d9063f products bf16/1x4x16/turned
+fabd947e678efe12 products bf16/1x4x16/both
+dc674c2a51b2714b products bf16/4x4x4/matmul
+881da1d5090e1954 products bf16/4x4x4/mma
+0fdaecca9f326913 products bf16/4x4x4/turned
+131d06686118a5ed products bf16/4x4x4/both
+bbd8be0e93c1c56c products bf16/8x8x16/matmul
+62fb3ea57538f8f0 products bf16/8x8x16/mma
+98ce6007969d9cdf products bf16/8x8x16/turned
+fd5e42ea459ef7e4 products bf16/8x8x16/both
+8cf69ae0afd81c7c products bf16/8x16x8/matmul
+50a4593dc477c8e6 products bf16/8x16x8/mma
+1e1fe9b1b5e0b2c2 products bf16/8x16x8/turned
+d0d9891d2355b168 products bf16/8x16x8/both
+c6ed50dff85c55fb products bf16/16x8x32/matmul
+700c7c710b647179 products bf16/16x8x32/mma
+7f532807ee350ec4 products bf16/16x8x32/turned
+3290681860951385 products bf16/16x8x32/both
+8765a97c1c6eb097 products bf16/16x16x16/matmul
+7e5275902637ac31 products bf16/16x16x16/mma
+118ceb3b978e8cac products bf16/16x16x16/turned
+b0257a9c2a17c6b8 products bf16/16x16x16/both
+5fd1ed02c7cd08e7 products bf16/32x8x8/matmul
+fac56ec00d13451f products bf16/32x8x8/mma
+bbc00ce232fbc692 products bf16/32x8x8/turned
+03856153233cc043 products bf16/32x8x8/both
+4f009e7b36f3de0d products bf16/8x32x16/matmul
+a85ca57d6de8e7d2 products bf16/8x32x16/mma
+74f1ea097d9817dc products bf16/8x32x16/turned
+e5f0b392f91dda2b products bf16/8x32x16/both
+9955c9767d146c4a products bf16/8x64x16/matmul
+96b564b8813361c5 products bf16/8x64x16/mma
+b0a3e5f2222d334d products bf16/8x64x16/turned
+7bebbe75616a3be0 products bf16/8x64x16/both
+2680e5d25c761ee0 products bf16/128x4x16/matmul
+a597f81295f6fa31 products bf16/128x4x16/mma
+78e34a160502c452 products bf16/128x4x16/turned
+fe13dff00ce58dd5 products bf16/128x4x16/both
+accb78dc9f5f12a2 products bf16/64x8x32/matmul
+804aabdeb7eb9151 products bf16/64x8x32/mma
+ee346fe7379d24ab products bf16/64x8x32/turned
+61223562cf9af077 products bf16/64x8x32/both
+9882d512cbbe2043 products bf16/32x16x4/matmul
+ea67f20b3ff8a8d0 products bf16/32x16x4/mma
+754288d699bb22e6 products bf16/32x16x4/turned
+33d251a2329bfd8d products bf16/32x16x4/both
+f02524e62e525b0a products bf16/16x32x8/matmul
+c09e58a84046d65f products bf16/16x32x8/mma
+39bdefbef027bb97 products bf16/16x32x8/turned
+6fd9fc81a8efa56d products bf16/16x32x8/both
+fba49f2bc2e8502f products bf16/4x128x16/matmul
+8953ecbadf574235 products bf16/4x128x16/mma
+1343cda748c17ea1 products bf16/4x128x16/turned
+7840f46c9e06a157 products bf16/4x128x16/both
+3781846a6f5e79a3 products bf16/32x32x64/matmul
+c193bd86bd922e38 products bf16/32x32x64/mma
+588c9a6137e684d5 products bf16/32x32x64/turned
+637ccf2fc7ca5007 products bf16/32x32x64/both
+b2fcc8b7d2bbbf64 products bf16/32x32x32/matmul
+ed72946e30282970 products bf16/32x32x32/mma
+ebf0251c104da639 products bf16/32x32x32/turned
+8db7a24c70989bdf products bf16/32x32x32/both
+ec95f02fd2b6d1d5 products bf16/64x64x16/matmul
+6975f930cc6bb34a products bf16/64x64x16/mma
+672922d129b7c1a3 products bf16/64x64x16/turned
+7ab4f51ac13874ca products bf16/64x64x16/both
+5bada5e570c71f02 products bf16/128x2x16/matmul
+57a6e4a70a9803c5 products bf16/128x2x16/mma
+0db7160e0c43ac13 products bf16/128x2x16/turned
+e80917d0e60c519b products bf16/128x2x16/both
+8e05f2a9a3337fa8 products bf16/32x16x128/matmul
+852ad778195e5c2c products bf16/32x16x128/mma
+b493ec411b1cc7c9 products bf16/32x16x128/turned
+c8014c2d2bc1e8db products bf16/32x16x128/both
+4e2370a4e55c38e8 products bf16/4x4x4x8/matmul
+c54fecbdbc4682fd products bf16/4x4x4x8/mma
+1b2381c1d1528355 products bf16/4x16x8x16/matmul
+042928d95d9ae749 products bf16/4x16x8x16/mma
+312df5c17d40c1a9 products bf16/2x16x16x16/matmul
+35c1bae7f9350290 products bf16/2x16x16x16/mma
+2d0569f782164bd3 products bf16/8x16x16x8/matmul
+094d7c2c13b12ad9 products bf16/8x16x16x8/mma
+7f6df48a4a4ee1db products bf16/2x32x32x16/matmul
+c7cb4191cebade4f products bf16/2x32x32x16/mma
+6fb2d877fa562fd8 products s8/1x4x16/matmul
+0df363ee6595b102 products s8/1x4x16/mma
+0df4ddffb426f29a products s8/4x4x4/matmul
+3bd0de9266025917 products s8/4x4x4/mma
+06f640635e51559a products s8/8x8x16/matmul
+9b3980631fa63966 products s8/8x8x16/mma
+62f6cf3d90a4f018 products s8/8x16x8/matmul
+4da1ee0993961a44 products s8/8x16x8/mma
+5996b2fd35ef0e05 products s8/16x8x32/matmul
+49f5a55166886e78 products s8/16x8x32/mma
+dff5c013ef19ce3e products s8/16x16x16/matmul
+c11f7120f5ee931c products s8/16x16x16/mma
+f733cc37e7e9c9d0 products s8/32x8x8/matmul
+ff17d15cf96d7656 products s8/32x8x8/mma
+14af50b125b979c5 products s8/8x32x16/matmul
+4583d22890de60bd products s8/8x32x16/mma
+ebde785e7c76b341 products s8/8x64x16/matmul
+30fcdb877dca6750 products s8/8x64x16/mma
+8f6be0953b3aac2c products s8/128x4x16/matmul
+4fcc518146c180cd products s8/128x4x16/mma
+a0c308cbe93ad08e products s8/64x8x32/matmul
+5798729dda313fd1 products s8/64x8x32/mma
+c98776716ce643f8 products s8/32x16x4/matmul
+708199a46ae2c20c products s8/32x16x4/mma
+771a72f08a4ba299 products s8/16x32x8/matmul
+78789fe9b73277b6 products s8/16x32x8/mma
+0d8c616c80c68e7f products s8/4x128x16/matmul
+57b8bae19c8884fc products s8/4x128x16/mma
+fb0f498b6f293680 products s8/32x32x64/matmul
+498223ed900307cc products s8/32x32x64/mma
+3219c371dd43d801 products s8/32x32x32/matmul
+7173b0060043bc56 products s8/32x32x32/mma
+7730870f81b6c1bd products s8/64x64x16/matmul
+de74b73873babf0d products s8/64x64x16/mma
+c8c86d648097737f products s8/128x2x16/matmul
+5e90e893c1134620 products s8/128x2x16/mma
+6ce96a0ef9a99643 products s8/32x16x128/matmul
+d5a39e13d66f2b4e products s8/32x16x128/mma
+94f73424d93f5d78 products s8/4x4x4x8/matmul
+1cb6a419724e52b5 products s8/4x4x4x8/mma
+445c92ed04f10db0 products s8/4x16x8x16/matmul
+9badbb3156eb95a4 products s8/4x16x8x16/mma
+cdf58148281fee90 products s8/2x16x16x16/matmul
+324ac8c8c52b4ca1 products s8/2x16x16x16/mma
+82769254d884b259 products s8/8x16x16x8/matmul
+c175d7c061ac4267 products s8/8x16x16x8/mma
+d6dd456deecea92f products s8/2x32x32x16/matmul
+17ab49050d201d0f products s8/2x32x32x16/mma
+ca3034da345cfcb6 products u8/1x4x16/matmul
+51be0cc29c0fccec products u8/1x4x16/mma
+cfffc9880cbce157 products u8/4x4x4/matmul
+3bd386776bf5d26c products u8/4x4x4/mma
+4ca5e7641457195e products u8/8x8x16/matmul
+eb4aeaeccce75036 products u8/8x8x16/mma
+abaa95b01f42055b products u8/8x16x8/matmul
+2ca20ae25848d1c2 products u8/8x16x8/mma
+de66738043826b79 products u8/16x8x32/matmul
+57ae700ed362da29 products u8/16x8x32/mma
+42ff3783ded9a27a products u8/16x16x16/matmul
+5b40eedcf9436ada products u8/16x16x16/mma
+6d185c4acfe14061 products u8/32x8x8/matmul
+49c03e4632d4b0d1 products u8/32x8x8/mma
+2856498c36bc1cc3 products u8/8x32x16/matmul
+1dbc13a39d773030 products u8/8x32x16/mma
+1510fe48213bc961 products u8/8x64x16/matmul
+7daa2050b0fffd43 products u8/8x64x16/mma
+d637a8fa347ee8b7 products u8/128x4x16/matmul
+7b002f766e55393b products u8/128x4x16/mma
+20f9369c18afdd15 products u8/64x8x32/matmul
+35115c8065541ef6 products u8/64x8x32/mma
+43ed6084378690ba products u8/32x16x4/matmul
+2b52d5b2c8bc9d2a products u8/32x16x4/mma
+a947c41bab429ee7 products u8/16x32x8/matmul
+6245322b6a03254b products u8/16x32x8/mma
+6816168834b02216 products u8/4x128x16/matmul
+e3fb78e651a07919 products u8/4x128x16/mma
+093344351075dc5a products u8/32x32x64/matmul
+7f1cc3c52f49e325 products u8/32x32x64/mma
+74703df7e5ba8306 products u8/32x32x32/matmul
+85f29af7f4ae795c products u8/32x32x32/mma
+834654e5adf7be2b products u8/64x64x16/matmul
+b309cc37321e9934 products u8/64x64x16/mma
+df4a040730b4d850 products u8/128x2x16/matmul
+e6f314b363a27125 products u8/128x2x16/mma
+c15ea32411f94972 products u8/32x16x128/matmul
+fe4f75660616587f products u8/32x16x128/mma
+2e00d04c9b9f1744 products u8/4x4x4x8/matmul
+2e3236b31814cc48 products u8/4x4x4x8/mma
+981d43b4d17095f4 products u8/4x16x8x16/matmul
+fcfa8cc3f17cf04a products u8/4x16x8x16/mma
+79dd22bb519005c5 products u8/2x16x16x16/matmul
+28b353be6dc18038 products u8/2x16x16x16/mma
+1cb347a7bc500d88 products u8/8x16x16x8/matmul
+e708f4edd57af44c products u8/8x16x16x8/mma
+28960c3ff21a5eeb products u8/2x32x32x16/matmul
+ce9148983c11de09 products u8/2x32x32x16/mma
+a9ab814308a413db atomics s32/add before
+4a6679615bd680d2 atomics s32/add after
+c790d89b8fafd6e7 atomics s32/add_masked before
+dc1258bf0d8695e9 atomics s32/add_masked after
+a9ab814308a413db atomics s32/sub before
+90c4be42e91d7c28 atomics s32/sub after
+c790d89b8fafd6e7 atomics s32/sub_masked before
+75134714e65e48ba atomics s32/sub_masked after
+a9ab814308a413db atomics s32/xchg before
+cd10569e6599754d atomics s32/xchg after
+c790d89b8fafd6e7 atomics s32/xchg_masked before
+4955c5c53a4f119c atomics s32/xchg_masked after
+a9ab814308a413db atomics s32/cas before
+da762d2a1480fffc atomics s32/cas after
+c790d89b8fafd6e7 atomics s32/cas_masked before
+4955c5c53a4f119c atomics s32/cas_masked after
+a9ab814308a413db atomics s32/load before
+e2cf29a563ab7932 atomics s32/load after
+c790d89b8fafd6e7 atomics s32/load_masked before
+e2cf29a563ab7932 atomics s32/load_masked after
+5f6952879aa18609 atomics s32/store before
+cd10569e6599754d atomics s32/store after
+5f6952879aa18609 atomics s32/store_masked before
+4955c5c53a4f119c atomics s32/store_masked after
+a9ab814308a413db atomics s32/and before
+ae90c28d00ddfbf0 atomics s32/and after
+c790d89b8fafd6e7 atomics s32/and_masked before
+95a2e9e3131d3f1d atomics s32/and_masked after
+a9ab814308a413db atomics s32/or before
+57669a7ad5e51360 atomics s32/or after
+c790d89b8fafd6e7 atomics s32/or_masked before
+9380af62b2c3a4fa atomics s32/or_masked after
+a9ab814308a413db atomics s32/xor before
+5576ab9b99d3dcb6 atomics s32/xor after
+c790d89b8fafd6e7 atomics s32/xor_masked before
+7ebc63eb55792053 atomics s32/xor_masked after
+a9ab814308a413db atomics s32/max before
+bf805829f8b08087 atomics s32/max after
+c790d89b8fafd6e7 atomics s32/max_masked before
+58925ac645972eaf atomics s32/max_masked after
+a9ab814308a413db atomics s32/min before
+bdd7635d31fb09cb atomics s32/min after
+c790d89b8fafd6e7 atomics s32/min_masked before
+cfa4352235a54bc7 atomics s32/min_masked after
+a9ab814308a413db atomics u32/add before
+4a6679615bd680d2 atomics u32/add after
+c790d89b8fafd6e7 atomics u32/add_masked before
+dc1258bf0d8695e9 atomics u32/add_masked after
+a9ab814308a413db atomics u32/sub before
+90c4be42e91d7c28 atomics u32/sub after
+c790d89b8fafd6e7 atomics u32/sub_masked before
+75134714e65e48ba atomics u32/sub_masked after
+a9ab814308a413db atomics u32/xchg before
+cd10569e6599754d atomics u32/xchg after
+c790d89b8fafd6e7 atomics u32/xchg_masked before
+4955c5c53a4f119c atomics u32/xchg_masked after
+a9ab814308a413db atomics u32/cas before
+da762d2a1480fffc atomics u32/cas after
+c790d89b8fafd6e7 atomics u32/cas_masked before
+4955c5c53a4f119c atomics u32/cas_masked after
+a9ab814308a413db atomics u32/load before
+e2cf29a563ab7932 atomics u32/load after
+c790d89b8fafd6e7 atomics u32/load_masked before
+e2cf29a563ab7932 atomics u32/load_masked after
+5f6952879aa18609 atomics u32/store before
+cd10569e6599754d atomics u32/store after
+5f6952879aa18609 atomics u32/store_masked before
+4955c5c53a4f119c atomics u32/store_masked after
+a9ab814308a413db atomics u32/and before
+ae90c28d00ddfbf0 atomics u32/and after
+c790d89b8fafd6e7 atomics u32/and_masked before
+95a2e9e3131d3f1d atomics u32/and_masked after
+a9ab814308a413db atomics u32/or before
+57669a7ad5e51360 atomics u32/or after
+c790d89b8fafd6e7 atomics u32/or_masked before
+9380af62b2c3a4fa atomics u32/or_masked after
+a9ab814308a413db atomics u32/xor before
+5576ab9b99d3dcb6 atomics u32/xor after
+c790d89b8fafd6e7 atomics u32/xor_masked before
+7ebc63eb55792053 atomics u32/xor_masked after
+a9ab814308a413db atomics u32/max before
+234220106d03ddb1 atomics u32/max after
+c790d89b8fafd6e7 atomics u32/max_masked before
+4183aa3e4d90a5b2 atomics u32/max_masked after
+a9ab814308a413db atomics u32/min before
+6bad646f37827890 atomics u32/min after
+c790d89b8fafd6e7 atomics u32/min_masked before
+592ba0d054d030b1 atomics u32/min_masked after
+3298127bbd1770fc atomics s64/add before
+a7fc26c9acd6985c atomics s64/add after
+7c961415db3daeb6 atomics s64/add_masked before
+e5f07081746f0c72 atomics s64/add_masked after
+3298127bbd1770fc atomics s64/sub before
+bd3b7df02b7dd83c atomics s64/sub after
+7c961415db3daeb6 atomics s64/sub_masked before
+7d3cd3420d80ce59 atomics s64/sub_masked after
+3298127bbd1770fc atomics s64/xchg before
+3d3c2a7853907326 atomics s64/xchg after
+7c961415db3daeb6 atomics s64/xchg_masked before
+8bfd419340ee8214 atomics s64/xchg_masked after
+3298127bbd1770fc atomics s64/cas before
+94821a7b71b99279 atomics s64/cas after
+7c961415db3daeb6 atomics s64/cas_masked before
+8bfd419340ee8214 atomics s64/cas_masked after
+3298127bbd1770fc atomics s64/load before
+f8d716ba359ca5a4 atomics s64/load after
+7c961415db3daeb6 atomics s64/load_masked before
+f8d716ba359ca5a4 atomics s64/load_masked after
+d950c16954a103d5 atomics s64/store before
+3d3c2a7853907326 atomics s64/store after
+d950c16954a103d5 atomics s64/store_masked before
+8bfd419340ee8214 atomics s64/store_masked after
+3298127bbd1770fc atomics s64/and before
+8c811a20a52575ab atomics s64/and after
+7c961415db3daeb6 atomics s64/and_masked before
+90a2b193e1413179 atomics s64/and_masked after
+3298127bbd1770fc atomics s64/or before
+da3c9b8bebbc8167 atomics s64/or after
+7c961415db3daeb6 atomics s64/or_masked before
+1eb58ac600d12776 atomics s64/or_masked after
+3298127bbd1770fc atomics s64/xor before
+a90501194eb94e74 atomics s64/xor after
+7c961415db3daeb6 atomics s64/xor_masked before
+97819202790c5cda atomics s64/xor_masked after
+3298127bbd1770fc atomics s64/max before
+0c630b7fa892017c atomics s64/max after
+7c961415db3daeb6 atomics s64/max_masked before
+ee508ac48c27dded atomics s64/max_masked after
+3298127bbd1770fc atomics s64/min before
+38ce0fdfa49c70d2 atomics s64/min after
+7c961415db3daeb6 atomics s64/min_masked before
+e74b6c9c9429caa1 atomics s64/min_masked after
+3298127bbd1770fc atomics u64/add before
+a7fc26c9acd6985c atomics u64/add after
+7c961415db3daeb6 atomics u64/add_masked before
+e5f07081746f0c72 atomics u64/add_masked after
+3298127bbd1770fc atomics u64/sub before
+bd3b7df02b7dd83c atomics u64/sub after
+7c961415db3daeb6 atomics u64/sub_masked before
+7d3cd3420d80ce59 atomics u64/sub_masked after
+3298127bbd1770fc atomics u64/xchg before
+3d3c2a7853907326 atomics u64/xchg after
+7c961415db3daeb6 atomics u64/xchg_masked before
+8bfd419340ee8214 atomics u64/xchg_masked after
+3298127bbd1770fc atomics u64/cas before
+94821a7b71b99279 atomics u64/cas after
+7c961415db3daeb6 atomics u64/cas_masked before
+8bfd419340ee8214 atomics u64/cas_masked after
+3298127bbd1770fc atomics u64/load before
+f8d716ba359ca5a4 atomics u64/load after
+7c961415db3daeb6 atomics u64/load_masked before
+f8d716ba359ca5a4 atomics u64/load_masked after
+d950c16954a103d5 atomics u64/store before
+3d3c2a7853907326 atomics u64/store after
+d950c16954a103d5 atomics u64/store_masked before
+8bfd419340ee8214 atomics u64/store_masked after
+3298127bbd1770fc atomics u64/and before
+8c811a20a52575ab atomics u64/and after
+7c961415db3daeb6 atomics u64/and_masked before
+90a2b193e1413179 atomics u64/and_masked after
+3298127bbd1770fc atomics u64/or before
+da3c9b8bebbc8167 atomics u64/or after
+7c961415db3daeb6 atomics u64/or_masked before
+1eb58ac600d12776 atomics u64/or_masked after
+3298127bbd1770fc atomics u64/xor before
+a90501194eb94e74 atomics u64/xor after
+7c961415db3daeb6 atomics u64/xor_masked before
+97819202790c5cda atomics u64/xor_masked after
+3298127bbd1770fc atomics u64/max before
+bb0bfe22b825fd4f atomics u64/max after
+7c961415db3daeb6 atomics u64/max_masked before
+56ee9696ad9b07d1 atomics u64/max_masked after
+3298127bbd1770fc atomics u64/min before
+17d362c9f5d49b49 atomics u64/min after
+7c961415db3daeb6 atomics u64/min_masked before
+b7d09b009dd3953d atomics u64/min_masked after
+65bd382d008c65e2 atomics f32/add before
+3988f4b6a4d65092 atomics f32/add after
+a9111c695b9e5224 atomics f32/add_masked before
+b0ad7c5f0a9de850 atomics f32/add_masked after
+65bd382d008c65e2 atomics f32/sub before
+42ebb7b1c7fda85c atomics f32/sub after
+a9111c695b9e5224 atomics f32/sub_masked before
+e53700e2afc51005 atomics f32/sub_masked after
+65bd382d008c65e2 atomics f32/xchg before
+5cfeee7c76be90f2 atomics f32/xchg after
+a9111c695b9e5224 atomics f32/xchg_masked before
+d2d60b0392f9cf91 atomics f32/xchg_masked after
+65bd382d008c65e2 atomics f32/cas before
+05aa73ddad4e7c4a atomics f32/cas after
+a9111c695b9e5224 atomics f32/cas_masked before
+d2d60b0392f9cf91 atomics f32/cas_masked after
+65bd382d008c65e2 atomics f32/load before
+eb3ec309f27548fe atomics f32/load after
+a9111c695b9e5224 atomics f32/load_masked before
+eb3ec309f27548fe atomics f32/load_masked after
+f0e612d0279337aa atomics f32/store before
+5cfeee7c76be90f2 atomics f32/store after
+f0e612d0279337aa atomics f32/store_masked before
+d2d60b0392f9cf91 atomics f32/store_masked after
+071b063f796a0a7a atomics f64/add before
+2cb46006f5acc040 atomics f64/add after
+c518ace60fe0a544 atomics f64/add_masked before
+84d952151025c3ae atomics f64/add_masked after
+071b063f796a0a7a atomics f64/sub before
+77c18d3bd642bc55 atomics f64/sub after
+c518ace60fe0a544 atomics f64/sub_masked before
+e21a7cfe167d0408 atomics f64/sub_masked after
+071b063f796a0a7a atomics f64/xchg before
+6de6f1d7956cefb9 atomics f64/xchg after
+c518ace60fe0a544 atomics f64/xchg_masked before
+7fa67e4239e54174 atomics f64/xchg_masked after
+071b063f796a0a7a atomics f64/cas before
+d3a4d59691c0cb47 atomics f64/cas after
+c518ace60fe0a544 atomics f64/cas_masked before
+7fa67e4239e54174 atomics f64/cas_masked after
+071b063f796a0a7a atomics f64/load before
+fa05d0737ab422bc atomics f64/load after
+c518ace60fe0a544 atomics f64/load_masked before
+fa05d0737ab422bc atomics f64/load_masked after
+9cfe0ccb3c09c25d atomics f64/store before
+6de6f1d7956cefb9 atomics f64/store after
+9cfe0ccb3c09c25d atomics f64/store_masked before
+7fa67e4239e54174 atomics f64/store_masked after
+de7c5ce10a5c81f7 atomics f16/add before
+19195f9fae63f667 atomics f16/add after
+dc1f9c0b17fd4e5c atomics f16/add_masked before
+03c206fe3a52ce02 atomics f16/add_masked after
+de7c5ce10a5c81f7 atomics f16/sub before
+e8460322f7258ee2 atomics f16/sub after
+dc1f9c0b17fd4e5c atomics f16/sub_masked before
+6f1752aee2b48e77 atomics f16/sub_masked after
+0c8200c2d98fd48b atomics bf16/add before
+671ea739100b91e8 atomics bf16/add after
+a0c40d394604b289 atomics bf16/add_masked before
+972630cf0fe97d86 atomics bf16/add_masked after
+0c8200c2d98fd48b atomics bf16/sub before
+77d4fd24e57411fe atomics bf16/sub after
+a0c40d394604b289 atomics bf16/sub_masked before
+954623f6f0764934 atomics bf16/sub_masked after
+0744dc1c13e0e10a views s32/looked
+46ff35af533b83e1 views s32/spread
+ee51e0e9ae16045f views s32/crowd 0
+e2fb4e89b9b1822d views s32/crowd 1
+f449ca714ba82c9b views s32/crowd 2
+9d95791ccb1ae604 views s32/crowd 3
+abf8fe6abed097ce views s32/crowd 4
+7b61452bccfbc2dc views s32/crowd 5
+a0d6c7f568d4f8d4 views s32/crowd 6
+137462635be00846 views u32/looked
+e914f192b663002d views u32/spread
+ee51e0e9ae16045f views u32/crowd 0
+e2fb4e89b9b1822d views u32/crowd 1
+f449ca714ba82c9b views u32/crowd 2
+9d95791ccb1ae604 views u32/crowd 3
+abf8fe6abed097ce views u32/crowd 4
+4a77db4f037d966b views u32/crowd 5
+4b1057b0fc7fc29e views u32/crowd 6
+8f5b65c2b719c521 views s64/looked
+900f096dcdd7bb99 views s64/spread
+5ee0149eb8ae02b9 views s64/crowd 0
+fd053f0e24e9f84c views s64/crowd 1
+244bc1196134a2b5 views s64/crowd 2
+b894c79cec19cb40 views s64/crowd 3
+9f8a2493aea22e65 views s64/crowd 4
+dc280aaa17cad4c3 views s64/crowd 5
+433ce404076a039c views s64/crowd 6
+4759b7e23cb9ccf9 views u64/looked
+2b625820cce7cdde views u64/spread
+5ee0149eb8ae02b9 views u64/crowd 0
+fd053f0e24e9f84c views u64/crowd 1
+244bc1196134a2b5 views u64/crowd 2
+b894c79cec19cb40 views u64/crowd 3
+9f8a2493aea22e65 views u64/crowd 4
+a918e0f1d4a48bb4 views u64/crowd 5
+fb60dfbc4f4c2d5c views u64/crowd 6
+9004bacdf7a2468e views f32/looked
+3ce92ada6818efb3 views f32/spread
+e87238c1cc98f7a6 views f32/crowd 0
+4d90275a7049d2a5 views f32/crowd 1
+11ab6ecc57d611b9 views f64/looked
+2244ffe978e2e8d7 views f64/spread
+332815292a1dab83 views f64/crowd 0
+9af17af271de6d7a views f64/crowd 1
+61a4d170207ce53e views f16/looked
+15de181ab7472c54 views f16/spread
+308e913cc0ef1d27 views f16/crowd 0
+1df5a26e0e6a5d74 views f16/crowd 1
+0d1be1c5d999e10a views bf16/looked
+5db11a71b64ec98a views bf16/spread
+cdefb1143096ae3f views bf16/crowd 0
+1a488a8ccc535130 views bf16/crowd 1
+62cb335a97984be5 views assumed
+9674a0f8795b7e81 functions f32/sqrt0
+c8b6178a9a68a515 functions f32/sqrt1
+a36a5cd6fe064286 functions f32/sqrt2
+5ce364e34ef00b6d functions f32/sqrt3
+3951273392455abe functions f32/sqrt4
+57169a117fd822a1 functions f32/sqrt5
+3c826a01f764a084 functions f32/sqrt6
+d53275cbf53f1f5a functions f32/sqrt7
+e7986fa88e5e72f7 functions f32/ceil0
+b49a5eeaa05e42a7 functions f32/ceil1
+7077c2e3578e2acb functions f32/ceil2
+7780d7bf65ec7a1b functions f32/ceil3
+2e86e5ef8b62a67e functions f32/ceil4
+d4552e0a014b96d3 functions f32/ceil5
+4a6a467bd91e4c96 functions f32/ceil6
+54dfe33995b02cc7 functions f32/ceil7
+ccce6cf5c90c73d7 functions f32/floor0
+b9e70e02a7ead073 functions f32/floor1
+661b6f0fd9225e11 functions f32/floor2
+4fa3d8c9d053046a functions f32/floor3
+a8c5fadd871c685b functions f32/floor4
+537fccc73751640e functions f32/floor5
+ee15e34c90f000c5 functions f32/floor6
+51ef8eaaab442b0c functions f32/floor7
+988a70cef75ece78 functions f32/sqrt_rz0
+50aa65701ff09044 functions f32/sqrt_rz1
+65a7b7a9c164813c functions f32/sqrt_rz2
+459fc1f35bf6511f functions f32/sqrt_rz3
+23e93f3a2eb75337 functions f32/sqrt_rz4
+1eef9f71b97f5663 functions f32/sqrt_rz5
+3cbbd78301c779fc functions f32/sqrt_rz6
+ab03d85b4fc1ea21 functions f32/sqrt_rz7
+988a70cef75ece78 functions f32/sqrt_rd0
+50aa65701ff09044 functions f32/sqrt_rd1
+65a7b7a9c164813c functions f32/sqrt_rd2
+459fc1f35bf6511f functions f32/sqrt_rd3
+23e93f3a2eb75337 functions f32/sqrt_rd4
+1eef9f71b97f5663 functions f32/sqrt_rd5
+3cbbd78301c779fc functions f32/sqrt_rd6
+ab03d85b4fc1ea21 functions f32/sqrt_rd7
+412d0e55f698b034 functions f32/sqrt_ru0
+c2e5e325562292db functions f32/sqrt_ru1
+e5dbfcc9518123cf functions f32/sqrt_ru2
+71837273e8470f29 functions f32/sqrt_ru3
+e31c762e65e80da4 functions f32/sqrt_ru4
+f66b64f9655a41e5 functions f32/sqrt_ru5
+383058a2bf1119b8 functions f32/sqrt_ru6
+36e037e8be3bf382 functions f32/sqrt_ru7
+176cbd5e42c674c5 functions f32/sin0
+c78f91709c9abfeb functions f32/sin1
+fbe9b25ce36e952f functions f32/sin2
+dda62948757c575d functions f32/sin3
+e3fffc958fa5b1ce functions f32/sin4
+3c26ef1a6a46932f functions f32/sin5
+f33adb60f47475d1 functions f32/sin6
+8a087dd5608c2e5b functions f32/sin7
+35f683291d9594a8 functions f32/cos0
+c19e0f3685bfae25 functions f32/cos1
+9e6a7d84f583ccbf functions f32/cos2
+f0ec7d86188e2af4 functions f32/cos3
+212d400ed9240eb6 functions f32/cos4
+36880cb3f9915226 functions f32/cos5
+eb26c4299afcc2a2 functions f32/cos6
+def7f43554093876 functions f32/cos7
+ed3beea28993808e functions f32/tan0
+a2ddffc1e7c6de63 functions f32/tan1
+9b4af7ca86b8972d functions f32/tan2
+1b2ab69ef10077a9 functions f32/tan3
+d09347449b3eeebd functions f32/tan4
+49341558ec39555f functions f32/tan5
+87e990b67a7b5381 functions f32/tan6
+3b46a43ea1100702 functions f32/tan7
+622358810dfacdb6 functions f32/sinh0
+ff453e949269fc4c functions f32/sinh1
+5a0392d228c500c6 functions f32/sinh2
+cf55e5446f9d23db functions f32/sinh3
+cfaf893d2f04c1b7 functions f32/sinh4
+a3277d0931c9d40f functions f32/sinh5
+7a6ee8fd427480e9 functions f32/sinh6
+b54ec9947aa96e2e functions f32/sinh7
+d9ac6a8f84e10be1 functions f32/cosh0
+e84843fa86852882 functions f32/cosh1
+af043daffd605e36 functions f32/cosh2
+29dd8605c11764ed functions f32/cosh3
+85ac649d4bdf3551 functions f32/cosh4
+7174254bb4b54ddd functions f32/cosh5
+7a7aa1e150c125f1 functions f32/cosh6
+4b11124daa0c6ebc functions f32/cosh7
+0b9c48a55347d639 functions f32/tanh0
+4537c1c6dcd9193e functions f32/tanh1
+b969930d04521f0d functions f32/tanh2
+7b4ffe14df6a2c6f functions f32/tanh3
+848e947cf69a5b87 functions f32/tanh4
+e920139170d45213 functions f32/tanh5
+524c2013634ef3ba functions f32/tanh6
+eb7b5f58a2e3a6b1 functions f32/tanh7
+75954fe3b0aa11dd functions f32/exp0
+fa6e94e44b1bf076 functions f32/exp1
+f6f81c7d1e0f9d6a functions f32/exp2
+213570e25ec35e57 functions f32/exp3
+71fdacc70e07d2eb functions f32/exp4
+176f0a17a1ae1c0e functions f32/exp5
+8321f0872f09a240 functions f32/exp6
+bab4d06c53fa600f functions f32/exp7
+9f9ab2b82fa7d487 functions f32/exp20
+66d44cbb15f2665c functions f32/exp21
+bd3e5025fec220e7 functions f32/exp22
+af7c6eb95c4d8ef0 functions f32/exp23
+0502c862f03357e5 functions f32/exp24
+e9fcc227fa2a1578 functions f32/exp25
+9c4c92aa4b4b4f66 functions f32/exp26
+45019355fa86b271 functions f32/exp27
+f0aa4269bfefe41e functions f32/log0
+b1112cbcd48eed6a functions f32/log1
+3ad206b11ffab651 functions f32/log2
+efa22eaa4b5e6dee functions f32/log3
+8277212099595ad4 functions f32/log4
+c42aad18d99771e0 functions f32/log5
+8cdf01fdb1e7d523 functions f32/log6
+4f4d017b663a17a9 functions f32/log7
+a496ec96b4fae597 functions f32/log20
+6b5780d7cf5d9828 functions f32/log21
+a31482f49603d2ff functions f32/log22
+1c40cb3229d0fc69 functions f32/log23
+2f9742cc91bc4c0d functions f32/log24
+e0193a15b0a7b18c functions f32/log25
+35bebcd08e63ea93 functions f32/log26
+f27926215d566a50 functions f32/log27
+4a5ac3506cfc862f functions f32/rsqrt0
+857ab639dda35df9 functions f32/rsqrt1
+fd4c4595d882e3f2 functions f32/rsqrt2
+ef58fad4aea480ee functions f32/rsqrt3
+504d27b2d65f28af functions f32/rsqrt4
+2abbf221077bfee0 functions f32/rsqrt5
+39495f504d473187 functions f32/rsqrt6
+b908607cf7e0847f functions f32/rsqrt7
+5df4eb462b800049 functions f32/pow0
+970f43c7b8b9033a functions f32/pow1
+9e4b3cfea322c20f functions f32/pow2
+0d95f490f7c0c62c functions f32/pow3
+b124467923c47003 functions f32/pow4
+da56d76429be7713 functions f32/pow5
+8ecb6605b854e135 functions f32/pow6
+b09006b3d289a9a9 functions f32/pow7
+b750215a7d09de4a functions f32/atan20
+3d194967d639f7fd functions f32/atan21
+f4fd5148f2e114a8 functions f32/atan22
+356713c97921c48d functions f32/atan23
+5013308b5faa900e functions f32/atan24
+07712d0e5d2a029d functions f32/atan25
+0574e23971d27204 functions f32/atan26
+11b14a82c51ceaca functions f32/atan27
+a1106e6075dcc8f8 functions f32/powi0
+469957186efee51d functions f32/powi1
+5e75e74646963c8e functions f32/powi2
+079c8a7115cc0f52 functions f32/powi3
+267034e69201894d functions f32/powi4
+eec5b8d380c18204 functions f32/powi5
+7ebd48136bb71a28 functions f32/powi6
+8536f0a67999f4bf functions f32/powi7
+a2cf62884782ef73 functions f32/tanh_fast0
+fab50b8480e6cb09 functions f32/tanh_fast1
+4142cb4f9c4dfe5b functions f32/tanh_fast2
+0fe09805f24f9d7f functions f32/tanh_fast3
+bdddbbad96197a64 functions f32/tanh_fast4
+63a5556f2ba27639 functions f32/tanh_fast5
+437ce497c67ac943 functions f32/tanh_fast6
+c66f9a99d4cd476c functions f32/tanh_fast7
+9fd69f079ebb2687 functions f32/exp_fast0
+90015d98c424e54a functions f32/exp_fast1
+693fbe13701a8127 functions f32/exp_fast2
+4de9bd6e4fdeae7c functions f32/exp_fast3
+0c222f04af999e96 functions f32/exp_fast4
+a17f9dd8cfbf05e8 functions f32/exp_fast5
+e6ce035e959b503f functions f32/exp_fast6
+fc2c15caf769613c functions f32/exp_fast7
+9f9ab2b82fa7d487 functions f32/exp2_ftz0
+66d44cbb15f2665c functions f32/exp2_ftz1
+ca5535d7e7f93edc functions f32/exp2_ftz2
+67d0af5a9a93e51f functions f32/exp2_ftz3
+0502c862f03357e5 functions f32/exp2_ftz4
+e9fcc227fa2a1578 functions f32/exp2_ftz5
+a4eb1720ec78514a functions f32/exp2_ftz6
+45019355fa86b271 functions f32/exp2_ftz7
+619b9ca99994a4e2 functions f32/rsqrt_ftz0
+2914080c0273fb07 functions f32/rsqrt_ftz1
+186a37dc0489d73a functions f32/rsqrt_ftz2
+cf0d854a494abae7 functions f32/rsqrt_ftz3
+504d27b2d65f28af functions f32/rsqrt_ftz4
+2abbf221077bfee0 functions f32/rsqrt_ftz5
+39495f504d473187 functions f32/rsqrt_ftz6
+b908607cf7e0847f functions f32/rsqrt_ftz7
+4ae5638149a19e33 functions f32/sqrt_fast0
+423271cb33ddd8bf functions f32/sqrt_fast1
+4433bdd8d2654d36 functions f32/sqrt_fast2
+68685931e4274c18 functions f32/sqrt_fast3
+86c58113c2787a33 functions f32/sqrt_fast4
+888f3c76a002b9be functions f32/sqrt_fast5
+a544e9b2b8483c5d functions f32/sqrt_fast6
+25d0a6c61d680763 functions f32/sqrt_fast7
+f972c0df07b4dd5e functions f32/sqrt_fast_ftz0
+914625006316e589 functions f32/sqrt_fast_ftz1
+db1e00cb0af06876 functions f32/sqrt_fast_ftz2
+788a5d1f3aca32af functions f32/sqrt_fast_ftz3
+86c58113c2787a33 functions f32/sqrt_fast_ftz4
+888f3c76a002b9be functions f32/sqrt_fast_ftz5
+a544e9b2b8483c5d functions f32/sqrt_fast_ftz6
+25d0a6c61d680763 functions f32/sqrt_fast_ftz7
+a0b500ee3aa7343f functions f32/sqrt_ftz0
+2c3d3f56ee07c694 functions f32/sqrt_ftz1
+2ba035af238be495 functions f32/sqrt_ftz2
+340132461afcf5fc functions f32/sqrt_ftz3
+3951273392455abe functions f32/sqrt_ftz4
+57169a117fd822a1 functions f32/sqrt_ftz5
+3c826a01f764a084 functions f32/sqrt_ftz6
+d53275cbf53f1f5a functions f32/sqrt_ftz7
+25845675bb1943ba functions f32/div_fast0
+f234dba09942ef05 functions f32/div_fast1
+3f1ff4ff258df4ec functions f32/div_fast2
+c510a1d646547b52 functions f32/div_fast3
+575d8420dd3fdaa3 functions f32/div_fast4
+4340b7ce1ddaae51 functions f32/div_fast5
+35497baf21e52e75 functions f32/div_fast6
+9607f69543d79d38 functions f32/div_fast7
+fc246cf31f006410 functions f32/div_fast_ftz0
+c5edc78a219d7534 functions f32/div_fast_ftz1
+b5b3f4e74392a280 functions f32/div_fast_ftz2
+f98d8a82f626492c functions f32/div_fast_ftz3
+f080b3aa385f76f7 functions f32/div_fast_ftz4
+3a079a28a6690011 functions f32/div_fast_ftz5
+35497baf21e52e75 functions f32/div_fast_ftz6
+fe90a4c3251d4c62 functions f32/div_fast_ftz7
+9d151f91aad37010 functions f32/div_full0
+2e1c1b3a59a8669e functions f32/div_full1
+adc758e3426c73b3 functions f32/div_full2
+ad01a9e6e2496fe8 functions f32/div_full3
+4554345b5b539e34 functions f32/div_full4
+87a18b383853cc16 functions f32/div_full5
+ef3433b136f27dc9 functions f32/div_full6
+95cddfbf4940ff2b functions f32/div_full7
+c3629863e650028b functions f32/div_full_ftz0
+0b2aa0b5807f5d89 functions f32/div_full_ftz1
+3b9a1510519e17c3 functions f32/div_full_ftz2
+83d2aeb418452bfa functions f32/div_full_ftz3
+f080b3aa385f76f7 functions f32/div_full_ftz4
+9dcfeba6e6b78fab functions f32/div_full_ftz5
+ef3433b136f27dc9 functions f32/div_full_ftz6
+02f6397584b3eee4 functions f32/div_full_ftz7
+10f97dd2612357d9 functions f64/sqrt0
+df7e33020d93d2a2 functions f64/sqrt1
+b13640825220ccb7 functions f64/sqrt2
+f58691682b50ed63 functions f64/sqrt3
+5829faf1f02d68f4 functions f64/sqrt4
+7ab731e7635c717b functions f64/sqrt5
+6e9c270f7aafb0e1 functions f64/sqrt6
+005c091ff015cac6 functions f64/sqrt7
+9800b038207492b1 functions f64/ceil0
+fc0caa7bfb30b52f functions f64/ceil1
+37b368d7686f753f functions f64/ceil2
+a8715f3767388d38 functions f64/ceil3
+4c3d18800235c94f functions f64/ceil4
+0b9d09ecd8b4e8b6 functions f64/ceil5
+211a8680e7799798 functions f64/ceil6
+547940fb211cd820 functions f64/ceil7
+cc9cf5f2e55f7e18 functions f64/floor0
+f217be989af9f80a functions f64/floor1
+5680e2968dec9f3d functions f64/floor2
+0605e2382952c73d functions f64/floor3
+9900f1a0711fdac0 functions f64/floor4
+9c08ac95fd4ba367 functions f64/floor5
+e399a6414522013d functions f64/floor6
+c6cddd0fbac820f9 functions f64/floor7
+14fbce4db0f553ba functions f64/sqrt_rz0
+45ff5605d1b3211d functions f64/sqrt_rz1
+bfc2ad86284217ab functions f64/sqrt_rz2
+c42312a120dddbe3 functions f64/sqrt_rz3
+70c20f2adbe8091b functions f64/sqrt_rz4
+8da8facfcdd4f6f6 functions f64/sqrt_rz5
+e0d33d7dea6843a7 functions f64/sqrt_rz6
+0423d9073bdab710 functions f64/sqrt_rz7
+14fbce4db0f553ba functions f64/sqrt_rd0
+45ff5605d1b3211d functions f64/sqrt_rd1
+bfc2ad86284217ab functions f64/sqrt_rd2
+c42312a120dddbe3 functions f64/sqrt_rd3
+70c20f2adbe8091b functions f64/sqrt_rd4
+8da8facfcdd4f6f6 functions f64/sqrt_rd5
+e0d33d7dea6843a7 functions f64/sqrt_rd6
+0423d9073bdab710 functions f64/sqrt_rd7
+02325cc808e6c4f1 functions f64/sqrt_ru0
+43a3fd7a96d592bf functions f64/sqrt_ru1
+6358e789f2185101 functions f64/sqrt_ru2
+88682c9bceb5135d functions f64/sqrt_ru3
+7d77ec397ec881f2 functions f64/sqrt_ru4
+39a3270918bc8c05 functions f64/sqrt_ru5
+04dc094dd4c6ed7c functions f64/sqrt_ru6
+cced96fb3820b27a functions f64/sqrt_ru7
+60abc4c11731639b functions f16/sqrt0
+b4774139d19ac206 functions f16/sqrt1
+69fb0dc1fc5869a9 functions f16/sqrt2
+ce774d63441f2ff6 functions f16/sqrt3
+858ed0c4e236f6d8 functions f16/sqrt4
+5808ddef75a51cf5 functions f16/sqrt5
+08a1568ddd9f44e1 functions f16/sqrt6
+cf6eeccc4d53abc6 functions f16/sqrt7
+97923268cdd182b9 functions f16/sqrt8
+9a887382f5078aab functions f16/sqrt9
+9a887382f5078aab functions f16/sqrt10
+9a887382f5078aab functions f16/sqrt11
+9a887382f5078aab functions f16/sqrt12
+9a887382f5078aab functions f16/sqrt13
+9a887382f5078aab functions f16/sqrt14
+9a887382f5078aab functions f16/sqrt15
+9dfeb0d49f7cbbf1 functions f16/sqrt16
+eab4433e39f93baf functions f16/ceil0
+25f1bfdc8e46464c functions f16/ceil1
+25f1bfdc8e46464c functions f16/ceil2
+e72d4c2ad96c9275 functions f16/ceil3
+65c46d197a577176 functions f16/ceil4
+4c6f48b4f60f0615 functions f16/ceil5
+402905178afed84d functions f16/ceil6
+3dcc7125aa570c97 functions f16/ceil7
+2d2da937cbc95d11 functions f16/ceil8
+2d2da937cbc95d11 functions f16/ceil9
+2d2da937cbc95d11 functions f16/ceil10
+c13459b01f600a31 functions f16/ceil11
+2e520c06a613f2a7 functions f16/ceil12
+8a92485e568a0917 functions f16/ceil13
+359e8c926c0afcae functions f16/ceil14
+81bf34d3ed26062e functions f16/ceil15
+84b67a010d84e7d5 functions f16/ceil16
+9f1dcbc35c350d60 functions f16/floor0
+9f1dcbc35c350d60 functions f16/floor1
+9f1dcbc35c350d60 functions f16/floor2
+c082f094a7286d09 functions f16/floor3
+6f1026ac51113e24 functions f16/floor4
+579efefae7689f83 functions f16/floor5
+be35abea2101efb8 functions f16/floor6
+3dcc7125aa570c97 functions f16/floor7
+4a0b16731e8b4717 functions f16/floor8
+46c8ddc9b78c8236 functions f16/floor9
+46c8ddc9b78c8236 functions f16/floor10
+2e64e39741a924ab functions f16/floor11
+80094bf2af74d614 functions f16/floor12
+82f9f09c78f0118e functions f16/floor13
+1a26afbc6c1996c8 functions f16/floor14
+81bf34d3ed26062e functions f16/floor15
+c3c7a2829c230028 functions f16/floor16
+813d7b573ecaf5d0 functions f16/sqrt_rz0
+0476b17b9aac1e5e functions f16/sqrt_rz1
+87445976a8cff8f7 functions f16/sqrt_rz2
+7646c3e02c722a53 functions f16/sqrt_rz3
+f91336cc766bf40e functions f16/sqrt_rz4
+92fab2fe99fab595 functions f16/sqrt_rz5
+b0a02c0b87ac4a5e functions f16/sqrt_rz6
+c0727efea1c283ba functions f16/sqrt_rz7
+97923268cdd182b9 functions f16/sqrt_rz8
+9a887382f5078aab functions f16/sqrt_rz9
+9a887382f5078aab functions f16/sqrt_rz10
+9a887382f5078aab functions f16/sqrt_rz11
+9a887382f5078aab functions f16/sqrt_rz12
+9a887382f5078aab functions f16/sqrt_rz13
+9a887382f5078aab functions f16/sqrt_rz14
+9a887382f5078aab functions f16/sqrt_rz15
+9243e9deee83febb functions f16/sqrt_rz16
+813d7b573ecaf5d0 functions f16/sqrt_rd0
+0476b17b9aac1e5e functions f16/sqrt_rd1
+87445976a8cff8f7 functions f16/sqrt_rd2
+7646c3e02c722a53 functions f16/sqrt_rd3
+f91336cc766bf40e functions f16/sqrt_rd4
+92fab2fe99fab595 functions f16/sqrt_rd5
+b0a02c0b87ac4a5e functions f16/sqrt_rd6
+c0727efea1c283ba functions f16/sqrt_rd7
+97923268cdd182b9 functions f16/sqrt_rd8
+9a887382f5078aab functions f16/sqrt_rd9
+9a887382f5078aab functions f16/sqrt_rd10
+9a887382f5078aab functions f16/sqrt_rd11
+9a887382f5078aab functions f16/sqrt_rd12
+9a887382f5078aab functions f16/sqrt_rd13
+9a887382f5078aab functions f16/sqrt_rd14
+9a887382f5078aab functions f16/sqrt_rd15
+9243e9deee83febb functions f16/sqrt_rd16
+39abb8e64eda213f functions f16/sqrt_ru0
+a164a30cbbcca435 functions f16/sqrt_ru1
+16f98f411e6c5207 functions f16/sqrt_ru2
+aa34e04d377d429d functions f16/sqrt_ru3
+eacffdb4813fe4a5 functions f16/sqrt_ru4
+0d537c1cab76d6b7 functions f16/sqrt_ru5
+dac9ba1b776adddf functions f16/sqrt_ru6
+b496c43e5c81e761 functions f16/sqrt_ru7
+97923268cdd182b9 functions f16/sqrt_ru8
+9a887382f5078aab functions f16/sqrt_ru9
+9a887382f5078aab functions f16/sqrt_ru10
+9a887382f5078aab functions f16/sqrt_ru11
+9a887382f5078aab functions f16/sqrt_ru12
+9a887382f5078aab functions f16/sqrt_ru13
+9a887382f5078aab functions f16/sqrt_ru14
+9a887382f5078aab functions f16/sqrt_ru15
+98179a9903b7ad8f functions f16/sqrt_ru16
+8500f04e6b29f969 functions f16/sin0
+043e9e80645c45dd functions f16/sin1
+168ccc6075479910 functions f16/sin2
+35afa16fd31e2574 functions f16/sin3
+42ed36482ef044c8 functions f16/sin4
+e3b806dc924f6dbf functions f16/sin5
+1c722a0fea2382b9 functions f16/sin6
+b46fb41925c5b6e9 functions f16/sin7
+5981b5fc9fdc32d2 functions f16/sin8
+7ad9e9f56bd56bd6 functions f16/sin9
+1055f96199277f96 functions f16/sin10
+eaf52bfa0765e9a4 functions f16/sin11
+cef8ab570e1c915c functions f16/sin12
+69fbff8d413a2e91 functions f16/sin13
+c50c4428c76d85e2 functions f16/sin14
+1d07e2e3f38af152 functions f16/sin15
+070e283cc6fa321b functions f16/sin16
+25f1bfdc8e46464c functions f16/cos0
+25f1bfdc8e46464c functions f16/cos1
+dc9ae5fe2d076856 functions f16/cos2
+17ed6826651f4cce functions f16/cos3
+e029f65299027ccf functions f16/cos4
+5f05f0bbd4e8a5f4 functions f16/cos5
+3058cccd7c151ecd functions f16/cos6
+a71669ff39ddde2b functions f16/cos7
+25f1bfdc8e46464c functions f16/cos8
+25f1bfdc8e46464c functions f16/cos9
+dc9ae5fe2d076856 functions f16/cos10
+17ed6826651f4cce functions f16/cos11
+e029f65299027ccf functions f16/cos12
+5f05f0bbd4e8a5f4 functions f16/cos13
+3058cccd7c151ecd functions f16/cos14
+a71669ff39ddde2b functions f16/cos15
+86087b5defbc9338 functions f16/cos16
+8500f04e6b29f969 functions f16/tan0
+043e9e80645c45dd functions f16/tan1
+27db1397d222834f functions f16/tan2
+23bce7fc2d4cd78d functions f16/tan3
+e104dd102316dde0 functions f16/tan4
+115ddf61679888a1 functions f16/tan5
+d5b90752d6caf708 functions f16/tan6
+04164edf9a6cd182 functions f16/tan7
+5981b5fc9fdc32d2 functions f16/tan8
+7ad9e9f56bd56bd6 functions f16/tan9
+90531fe2d19da29f functions f16/tan10
+24d6ecb4771eab78 functions f16/tan11
+f701a9a09b84525f functions f16/tan12
+9c3bc116d3850890 functions f16/tan13
+f2964faa8dc21723 functions f16/tan14
+5cded78a9ba86704 functions f16/tan15
+e6fe14be0d3c5ef1 functions f16/tan16
+8500f04e6b29f969 functions f16/sinh0
+043e9e80645c45dd functions f16/sinh1
+8bfa4a7dd9c1b9ac functions f16/sinh2
+669b73d00596b28a functions f16/sinh3
+c16c2cb97dc12c9f functions f16/sinh4
+a1feb02d452f49f3 functions f16/sinh5
+a1feb02d452f49f3 functions f16/sinh6
+8a40acca32224874 functions f16/sinh7
+5981b5fc9fdc32d2 functions f16/sinh8
+7ad9e9f56bd56bd6 functions f16/sinh9
+5959abf51456ce8b functions f16/sinh10
+c2e20e3f6bfef12e functions f16/sinh11
+da4ca2d5de3af2b9 functions f16/sinh12
+606c359ac6f94659 functions f16/sinh13
+606c359ac6f94659 functions f16/sinh14
+6a0ca9c4a72b50b2 functions f16/sinh15
+e374e7e6862677e8 functions f16/sinh16
+25f1bfdc8e46464c functions f16/cosh0
+25f1bfdc8e46464c functions f16/cosh1
+f7f18e1f78236674 functions f16/cosh2
+aeb3c31abe196b5c functions f16/cosh3
+9280f15fb3f173e2 functions f16/cosh4
+a1feb02d452f49f3 functions f16/cosh5
+a1feb02d452f49f3 functions f16/cosh6
+8a40acca32224874 functions f16/cosh7
+25f1bfdc8e46464c functions f16/cosh8
+25f1bfdc8e46464c functions f16/cosh9
+f7f18e1f78236674 functions f16/cosh10
+aeb3c31abe196b5c functions f16/cosh11
+9280f15fb3f173e2 functions f16/cosh12
+a1feb02d452f49f3 functions f16/cosh13
+a1feb02d452f49f3 functions f16/cosh14
+8a40acca32224874 functions f16/cosh15
+265fd0aee8c7c658 functions f16/cosh16
+8500f04e6b29f969 functions f16/tanh0
+043e9e80645c45dd functions f16/tanh1
+dcc9b3ffbd89962c functions f16/tanh2
+3b8aa9bc5bd8c404 functions f16/tanh3
+53cd54a1f5a2431a functions f16/tanh4
+25f1bfdc8e46464c functions f16/tanh5
+25f1bfdc8e46464c functions f16/tanh6
+94422ad166d0be10 functions f16/tanh7
+5981b5fc9fdc32d2 functions f16/tanh8
+7ad9e9f56bd56bd6 functions f16/tanh9
+1d7b4b5377d1853a functions f16/tanh10
+1f7e5aaee5995668 functions f16/tanh11
+4cc673e52c11a504 functions f16/tanh12
+46c8ddc9b78c8236 functions f16/tanh13
+46c8ddc9b78c8236 functions f16/tanh14
+8605e3eedecc62fd functions f16/tanh15
+716593c5291a4e52 functions f16/tanh16
+25f1bfdc8e46464c functions f16/exp0
+4c0b2f908e80a412 functions f16/exp1
+ce2b0de1de8abe0e functions f16/exp2
+607cec5842b8f0b4 functions f16/exp3
+d130ef1570aca7b8 functions f16/exp4
+a1feb02d452f49f3 functions f16/exp5
+a1feb02d452f49f3 functions f16/exp6
+8a40acca32224874 functions f16/exp7
+7e85fb5c48ba4cba functions f16/exp8
+ab9667e3a8b7b4ea functions f16/exp9
+3390b71c973a433d functions f16/exp10
+c5c2e3d778fc2ce3 functions f16/exp11
+42f3f4fbd63567c0 functions f16/exp12
+9f1dcbc35c350d60 functions f16/exp13
+9f1dcbc35c350d60 functions f16/exp14
+756c9aef6e0649d9 functions f16/exp15
+d74b726a78542752 functions f16/exp16
+25f1bfdc8e46464c functions f16/exp20
+31e5b201df3760f3 functions f16/exp21
+c974d5e47f1c3032 functions f16/exp22
+49cd78164bf5cffe functions f16/exp23
+21515561e310c896 functions f16/exp24
+a1feb02d452f49f3 functions f16/exp25
+a1feb02d452f49f3 functions f16/exp26
+8a40acca32224874 functions f16/exp27
+81fe03416c4991d6 functions f16/exp28
+6fc1f16deb256668 functions f16/exp29
+1182a158a0c6eefa functions f16/exp210
+6a702b54dd1132a1 functions f16/exp211
+91736903dde66201 functions f16/exp212
+9f1dcbc35c350d60 functions f16/exp213
+9f1dcbc35c350d60 functions f16/exp214
+756c9aef6e0649d9 functions f16/exp215
+da530ccc962740e8 functions f16/exp216
+0148e6758678e092 functions f16/log0
+edbf91242f03c44f functions f16/log1
+a54d49bb26d13aac functions f16/log2
+36aa9300ade03b33 functions f16/log3
+f816d4c7da067225 functions f16/log4
+25bcde2a070df335 functions f16/log5
+cb554da990e18d90 functions f16/log6
+c6553bf15ec9b726 functions f16/log7
+b561ae1c2497015d functions f16/log8
+9a887382f5078aab functions f16/log9
+9a887382f5078aab functions f16/log10
+9a887382f5078aab functions f16/log11
+9a887382f5078aab functions f16/log12
+9a887382f5078aab functions f16/log13
+9a887382f5078aab functions f16/log14
+9a887382f5078aab functions f16/log15
+aec41717e2a48dfa functions f16/log16
+01c8dd96a79972c3 functions f16/log20
+f1ac11da560e3621 functions f16/log21
+8f2dd82c7b476d8b functions f16/log22
+61b482024b038576 functions f16/log23
+c36144bb2b9c4ad6 functions f16/log24
+5b99a9cf6d7b84a5 functions f16/log25
+0ba50b7d03d3d4d0 functions f16/log26
+701834461d08bc2e functions f16/log27
+b561ae1c2497015d functions f16/log28
+9a887382f5078aab functions f16/log29
+9a887382f5078aab functions f16/log210
+9a887382f5078aab functions f16/log211
+9a887382f5078aab functions f16/log212
+9a887382f5078aab functions f16/log213
+9a887382f5078aab functions f16/log214
+9a887382f5078aab functions f16/log215
+5e40bf4cf590c2f2 functions f16/log216
+8d99222af9ad9644 functions f16/rsqrt0
+fcbb552fb63e50ef functions f16/rsqrt1
+dc82e9de16a43232 functions f16/rsqrt2
+5252e6cd43a674fa functions f16/rsqrt3
+63c9237f821ac0fd functions f16/rsqrt4
+488b2b0310333ab5 functions f16/rsqrt5
+d615c3b1b354c7b3 functions f16/rsqrt6
+c00dbbc0fe7a5807 functions f16/rsqrt7
+b561ae1c2497015d functions f16/rsqrt8
+9a887382f5078aab functions f16/rsqrt9
+9a887382f5078aab functions f16/rsqrt10
+9a887382f5078aab functions f16/rsqrt11
+9a887382f5078aab functions f16/rsqrt12
+9a887382f5078aab functions f16/rsqrt13
+9a887382f5078aab functions f16/rsqrt14
+9a887382f5078aab functions f16/rsqrt15
+d6cea19dd07745f7 functions f16/rsqrt16
+e8f706c19f49db87 functions f16/pow0
+f3c5b0081eb1e86a functions f16/pow1
+4e361626d71741f3 functions f16/pow2
+3b66aba63f37defe functions f16/pow3
+0523ed656bea0d4c functions f16/pow4
+bc4a30db03a7d683 functions f16/pow5
+f03e3102eae81c23 functions f16/pow6
+0b9dc7cea3f14315 functions f16/pow7
+5cf13f70b1845ab6 functions f16/pow8
+e93f6716a0ddd933 functions f16/pow9
+72fb7900fec8d9bc functions f16/pow10
+8ee81d79a1e54664 functions f16/pow11
+37522d91b62a635d functions f16/pow12
+39e34f7324a77267 functions f16/pow13
+364ae0e8ad337309 functions f16/pow14
+3a7b400db5685aa9 functions f16/pow15
+726ccbecae04d9e4 functions f16/pow16
+a58847aa963226e8 functions f16/atan20
+8eed17be624b3d73 functions f16/atan21
+32ba4c8ff38b1498 functions f16/atan22
+4f146057470be1d9 functions f16/atan23
+62a85147e5f5fc08 functions f16/atan24
+86fe9393daae5f61 functions f16/atan25
+b6a146d73db3616e functions f16/atan26
+31b07bc9398b25e4 functions f16/atan27
+87f90bc74b3323e6 functions f16/atan28
+3abae50b8ec6ebbf functions f16/atan29
+be6a081bb651577b functions f16/atan210
+b21dbef4634e009d functions f16/atan211
+6e4598c4206f574b functions f16/atan212
+a467ac5747eeef1a functions f16/atan213
+de805d506f58fc45 functions f16/atan214
+e32d07bb4704dca5 functions f16/atan215
+ce77136eb4873375 functions f16/atan216
+ea78e976a15d6a31 functions f16/powi0
+8ed10c553d3c3396 functions f16/powi1
+71c066dc0f7f26f4 functions f16/powi2
+50271d8fcf722c34 functions f16/powi3
+26a13b21b7f99c71 functions f16/powi4
+774c3a6d468d36a6 functions f16/powi5
+2467c0f493cb7d7e functions f16/powi6
+2bf2d36be1424f4a functions f16/powi7
+c3ab0cfe1ab0cd38 functions f16/powi8
+51227f2c8e264626 functions f16/powi9
+52e45822aae11b92 functions f16/powi10
+7b61be8d437dd232 functions f16/powi11
+799df2e5a6f42833 functions f16/powi12
+cb5fb8ff15b06165 functions f16/powi13
+0142f20400deea45 functions f16/powi14
+a8438852f9f3d6a6 functions f16/powi15
+6d331cd97f70f112 functions f16/powi16
+c4f06199a977ca9e functions bf16/sqrt0
+353acf2854f5f3fc functions bf16/sqrt1
+8c6e5e9f7ef6b172 functions bf16/sqrt2
+5a894518732d0bdf functions bf16/sqrt3
+faa659e46fb6a291 functions bf16/sqrt4
+9e746c434bce026a functions bf16/sqrt5
+1f61a3400d8f7a51 functions bf16/sqrt6
+3bbff497190ac574 functions bf16/sqrt7
+97923268cdd182b9 functions bf16/sqrt8
+9a887382f5078aab functions bf16/sqrt9
+9a887382f5078aab functions bf16/sqrt10
+9a887382f5078aab functions bf16/sqrt11
+9a887382f5078aab functions bf16/sqrt12
+9a887382f5078aab functions bf16/sqrt13
+9a887382f5078aab functions bf16/sqrt14
+9a887382f5078aab functions bf16/sqrt15
+64e58a4cad3a9ee4 functions bf16/sqrt16
+84d4192261fffe5d functions bf16/ceil0
+8676bed4ca36c6e3 functions bf16/ceil1
+8676bed4ca36c6e3 functions bf16/ceil2
+990b0f0972817195 functions bf16/ceil3
+9cd48a7fa8a9a737 functions bf16/ceil4
+53d0439ba7526212 functions bf16/ceil5
+399a775363fdc37a functions bf16/ceil6
+36f5791d7b9840a5 functions bf16/ceil7
+2d2da937cbc95d11 functions bf16/ceil8
+2d2da937cbc95d11 functions bf16/ceil9
+2d2da937cbc95d11 functions bf16/ceil10
+28314d4b89744417 functions bf16/ceil11
+d488727731b81407 functions bf16/ceil12
+e350b0625f31c251 functions bf16/ceil13
+2e7306dfe02295d2 functions bf16/ceil14
+3c30b3f9f9661c6d functions bf16/ceil15
+8a480f721d540eab functions bf16/ceil16
+9f1dcbc35c350d60 functions bf16/floor0
+9f1dcbc35c350d60 functions bf16/floor1
+9f1dcbc35c350d60 functions bf16/floor2
+a8e33156d7257222 functions bf16/floor3
+2d7f8391facf628b functions bf16/floor4
+53d0439ba7526212 functions bf16/floor5
+399a775363fdc37a functions bf16/floor6
+36f5791d7b9840a5 functions bf16/floor7
+32531c920817eab5 functions bf16/floor8
+ed6d374aea537172 functions bf16/floor9
+ed6d374aea537172 functions bf16/floor10
+531b4f19512697a9 functions bf16/floor11
+ffc2aabebd4f5a52 functions bf16/floor12
+e350b0625f31c251 functions bf16/floor13
+2e7306dfe02295d2 functions bf16/floor14
+3c30b3f9f9661c6d functions bf16/floor15
+b5aa355f7eb20ad8 functions bf16/floor16
+5806371904271e5a functions bf16/sqrt_rz0
+429aebc8050609c3 functions bf16/sqrt_rz1
+b9e9f3a2ebba62e2 functions bf16/sqrt_rz2
+8aa93ffcaa6c92cd functions bf16/sqrt_rz3
+381c851a1ef6010a functions bf16/sqrt_rz4
+3871994a9f7b273e functions bf16/sqrt_rz5
+42848db71d9a4423 functions bf16/sqrt_rz6
+e94baa0822eaf9b6 functions bf16/sqrt_rz7
+97923268cdd182b9 functions bf16/sqrt_rz8
+9a887382f5078aab functions bf16/sqrt_rz9
+9a887382f5078aab functions bf16/sqrt_rz10
+9a887382f5078aab functions bf16/sqrt_rz11
+9a887382f5078aab functions bf16/sqrt_rz12
+9a887382f5078aab functions bf16/sqrt_rz13
+9a887382f5078aab functions bf16/sqrt_rz14
+9a887382f5078aab functions bf16/sqrt_rz15
+c36db9b1817c828b functions bf16/sqrt_rz16
+5806371904271e5a functions bf16/sqrt_rd0
+429aebc8050609c3 functions bf16/sqrt_rd1
+b9e9f3a2ebba62e2 functions bf16/sqrt_rd2
+8aa93ffcaa6c92cd functions bf16/sqrt_rd3
+381c851a1ef6010a functions bf16/sqrt_rd4
+3871994a9f7b273e functions bf16/sqrt_rd5
+42848db71d9a4423 functions bf16/sqrt_rd6
+e94baa0822eaf9b6 functions bf16/sqrt_rd7
+97923268cdd182b9 functions bf16/sqrt_rd8
+9a887382f5078aab functions bf16/sqrt_rd9
+9a887382f5078aab functions bf16/sqrt_rd10
+9a887382f5078aab functions bf16/sqrt_rd11
+9a887382f5078aab functions bf16/sqrt_rd12
+9a887382f5078aab functions bf16/sqrt_rd13
+9a887382f5078aab functions bf16/sqrt_rd14
+9a887382f5078aab functions bf16/sqrt_rd15
+c36db9b1817c828b functions bf16/sqrt_rd16
+79349e4a8aaccb90 functions bf16/sqrt_ru0
+836c3d09adfdf0fc functions bf16/sqrt_ru1
+bf4f294949cce6db functions bf16/sqrt_ru2
+908c118d72ccbc51 functions bf16/sqrt_ru3
+8cc8efcf3ea42b32 functions bf16/sqrt_ru4
+98b4c21caab10d79 functions bf16/sqrt_ru5
+09cd1554b1d01cca functions bf16/sqrt_ru6
+67ee89144bb2d539 functions bf16/sqrt_ru7
+97923268cdd182b9 functions bf16/sqrt_ru8
+9a887382f5078aab functions bf16/sqrt_ru9
+9a887382f5078aab functions bf16/sqrt_ru10
+9a887382f5078aab functions bf16/sqrt_ru11
+9a887382f5078aab functions bf16/sqrt_ru12
+9a887382f5078aab functions bf16/sqrt_ru13
+9a887382f5078aab functions bf16/sqrt_ru14
+9a887382f5078aab functions bf16/sqrt_ru15
+222674ac727d1042 functions bf16/sqrt_ru16
+8500f04e6b29f969 functions bf16/sin0
+043e9e80645c45dd functions bf16/sin1
+5a31457df1a53b61 functions bf16/sin2
+15e3a814aeeb2636 functions bf16/sin3
+2b22111cf7fceeb7 functions bf16/sin4
+b4a9d3a9aa880fec functions bf16/sin5
+31b17b257fa08037 functions bf16/sin6
+811adce5264afda4 functions bf16/sin7
+5981b5fc9fdc32d2 functions bf16/sin8
+7ad9e9f56bd56bd6 functions bf16/sin9
+fce488f6a44eb9ed functions bf16/sin10
+2c52c596d6b6b116 functions bf16/sin11
+4313431058aa46fa functions bf16/sin12
+0e821eba40278982 functions bf16/sin13
+a3b4b31bfbc92d68 functions bf16/sin14
+843727d6d9ed60ec functions bf16/sin15
+37bf1d63ec13a265 functions bf16/sin16
+8676bed4ca36c6e3 functions bf16/cos0
+8676bed4ca36c6e3 functions bf16/cos1
+8676bed4ca36c6e3 functions bf16/cos2
+ee6e9708f6cbde77 functions bf16/cos3
+f8727f39fc91a33d functions bf16/cos4
+aa2cbf90f9bb584d functions bf16/cos5
+e4779e341f5017bc functions bf16/cos6
+66a7c5827d5a5fd8 functions bf16/cos7
+8676bed4ca36c6e3 functions bf16/cos8
+8676bed4ca36c6e3 functions bf16/cos9
+8676bed4ca36c6e3 functions bf16/cos10
+ee6e9708f6cbde77 functions bf16/cos11
+f8727f39fc91a33d functions bf16/cos12
+aa2cbf90f9bb584d functions bf16/cos13
+e4779e341f5017bc functions bf16/cos14
+66a7c5827d5a5fd8 functions bf16/cos15
+833c280c0f3d2f86 functions bf16/cos16
+8500f04e6b29f969 functions bf16/tan0
+043e9e80645c45dd functions bf16/tan1
+5a31457df1a53b61 functions bf16/tan2
+9317559b0744124d functions bf16/tan3
+f18f99419d7bf586 functions bf16/tan4
+308da87d6eebb314 functions bf16/tan5
+3f0606de089cddba functions bf16/tan6
+71b3bb19fc6b029e functions bf16/tan7
+5981b5fc9fdc32d2 functions bf16/tan8
+7ad9e9f56bd56bd6 functions bf16/tan9
+fce488f6a44eb9ed functions bf16/tan10
+4576dfe4337e42d1 functions bf16/tan11
+e1cd8bb9cb850dc6 functions bf16/tan12
+cb8c43de55247569 functions bf16/tan13
+7e66499da885df23 functions bf16/tan14
+09c5ceb6934eb958 functions bf16/tan15
+9dc15d01a7da1a98 functions bf16/tan16
+8500f04e6b29f969 functions bf16/sinh0
+043e9e80645c45dd functions bf16/sinh1
+5a31457df1a53b61 functions bf16/sinh2
+eed7fdd96967d825 functions bf16/sinh3
+c328e7d8883ee6d0 functions bf16/sinh4
+5671440ba49d7641 functions bf16/sinh5
+5671440ba49d7641 functions bf16/sinh6
+e98d597d7fb873d4 functions bf16/sinh7
+5981b5fc9fdc32d2 functions bf16/sinh8
+7ad9e9f56bd56bd6 functions bf16/sinh9
+fce488f6a44eb9ed functions bf16/sinh10
+71a840a289748984 functions bf16/sinh11
+de7cf1491c74fb3c functions bf16/sinh12
+1444d3c8647413dd functions bf16/sinh13
+1444d3c8647413dd functions bf16/sinh14
+9a339135158f3eb1 functions bf16/sinh15
+8c1235dbb021406e functions bf16/sinh16
+8676bed4ca36c6e3 functions bf16/cosh0
+8676bed4ca36c6e3 functions bf16/cosh1
+8676bed4ca36c6e3 functions bf16/cosh2
+2333a799a077bbdd functions bf16/cosh3
+25b020dd9c11cba7 functions bf16/cosh4
+5671440ba49d7641 functions bf16/cosh5
+5671440ba49d7641 functions bf16/cosh6
+e98d597d7fb873d4 functions bf16/cosh7
+8676bed4ca36c6e3 functions bf16/cosh8
+8676bed4ca36c6e3 functions bf16/cosh9
+8676bed4ca36c6e3 functions bf16/cosh10
+2333a799a077bbdd functions bf16/cosh11
+25b020dd9c11cba7 functions bf16/cosh12
+5671440ba49d7641 functions bf16/cosh13
+5671440ba49d7641 functions bf16/cosh14
+e98d597d7fb873d4 functions bf16/cosh15
+e11b1537b590f224 functions bf16/cosh16
+8500f04e6b29f969 functions bf16/tanh0
+043e9e80645c45dd functions bf16/tanh1
+5a31457df1a53b61 functions bf16/tanh2
+d2ff895fcef2ebcd functions bf16/tanh3
+3c931704e721ef4e functions bf16/tanh4
+8676bed4ca36c6e3 functions bf16/tanh5
+8676bed4ca36c6e3 functions bf16/tanh6
+af279b15943a5ce5 functions bf16/tanh7
+5981b5fc9fdc32d2 functions bf16/tanh8
+7ad9e9f56bd56bd6 functions bf16/tanh9
+fce488f6a44eb9ed functions bf16/tanh10
+997afcf4c6f028c0 functions bf16/tanh11
+69a859006651cfaf functions bf16/tanh12
+ed6d374aea537172 functions bf16/tanh13
+ed6d374aea537172 functions bf16/tanh14
+a5b4fd43a5112215 functions bf16/tanh15
+18f070b220ad4fb9 functions bf16/tanh16
+8676bed4ca36c6e3 functions bf16/exp0
+8676bed4ca36c6e3 functions bf16/exp1
+8676bed4ca36c6e3 functions bf16/exp2
+3a3c53ad09b5f925 functions bf16/exp3
+f93756152eab14c1 functions bf16/exp4
+5671440ba49d7641 functions bf16/exp5
+5671440ba49d7641 functions bf16/exp6
+e98d597d7fb873d4 functions bf16/exp7
+8676bed4ca36c6e3 functions bf16/exp8
+8676bed4ca36c6e3 functions bf16/exp9
+8676bed4ca36c6e3 functions bf16/exp10
+212ff7de488e1b63 functions bf16/exp11
+586cebde1ccc993b functions bf16/exp12
+9f1dcbc35c350d60 functions bf16/exp13
+9f1dcbc35c350d60 functions bf16/exp14
+741e24d859ae6ab6 functions bf16/exp15
+4ccda5458ece6f5d functions bf16/exp16
+8676bed4ca36c6e3 functions bf16/exp20
+8676bed4ca36c6e3 functions bf16/exp21
+8676bed4ca36c6e3 functions bf16/exp22
+5774ebb507c4b788 functions bf16/exp23
+f841d1ac77f3bebf functions bf16/exp24
+5671440ba49d7641 functions bf16/exp25
+5671440ba49d7641 functions bf16/exp26
+e98d597d7fb873d4 functions bf16/exp27
+8676bed4ca36c6e3 functions bf16/exp28
+8676bed4ca36c6e3 functions bf16/exp29
+8676bed4ca36c6e3 functions bf16/exp210
+e374dcc8c6df001e functions bf16/exp211
+b5a857efdf322357 functions bf16/exp212
+9f1dcbc35c350d60 functions bf16/exp213
+9f1dcbc35c350d60 functions bf16/exp214
+741e24d859ae6ab6 functions bf16/exp215
+ba58d3ea97588cf2 functions bf16/exp216
+519975e5ddfd669f functions bf16/log0
+5996a4dcdcb6cca8 functions bf16/log1
+2490748e51ff0cf0 functions bf16/log2
+75985ae638470df1 functions bf16/log3
+b420521f171de9ae functions bf16/log4
+6fe36b2579a2c291 functions bf16/log5
+cd81d4da186a8e07 functions bf16/log6
+d393b75861017cab functions bf16/log7
+a1bb5315138f9a79 functions bf16/log8
+9a887382f5078aab functions bf16/log9
+9a887382f5078aab functions bf16/log10
+9a887382f5078aab functions bf16/log11
+9a887382f5078aab functions bf16/log12
+9a887382f5078aab functions bf16/log13
+9a887382f5078aab functions bf16/log14
+9a887382f5078aab functions bf16/log15
+6ea73f39367e6bfb functions bf16/log16
+6fac89bfea458e9b functions bf16/log20
+50cd0964554d14a1 functions bf16/log21
+c9a9b8a1ff5bc3de functions bf16/log22
+35f58402f4bf3b1d functions bf16/log23
+93e406f784b908da functions bf16/log24
+df4841270c8e17bc functions bf16/log25
+2dbed77b55614f37 functions bf16/log26
+312edc660637ec43 functions bf16/log27
+a1bb5315138f9a79 functions bf16/log28
+9a887382f5078aab functions bf16/log29
+9a887382f5078aab functions bf16/log210
+9a887382f5078aab functions bf16/log211
+9a887382f5078aab functions bf16/log212
+9a887382f5078aab functions bf16/log213
+9a887382f5078aab functions bf16/log214
+9a887382f5078aab functions bf16/log215
+8954fd7b2009efe7 functions bf16/log216
+66924ca10119532f functions bf16/rsqrt0
+d73cbc07f5c45100 functions bf16/rsqrt1
+b6088ac327ca712f functions bf16/rsqrt2
+d662bb6fd3464a9d functions bf16/rsqrt3
+08c318b55ed6a66c functions bf16/rsqrt4
+bcba3ca7183c255b functions bf16/rsqrt5
+411514b65338bcb9 functions bf16/rsqrt6
+374068b8316ad5d4 functions bf16/rsqrt7
+a1bb5315138f9a79 functions bf16/rsqrt8
+9a887382f5078aab functions bf16/rsqrt9
+9a887382f5078aab functions bf16/rsqrt10
+9a887382f5078aab functions bf16/rsqrt11
+9a887382f5078aab functions bf16/rsqrt12
+9a887382f5078aab functions bf16/rsqrt13
+9a887382f5078aab functions bf16/rsqrt14
+9a887382f5078aab functions bf16/rsqrt15
+ba4e95fa59b51da2 functions bf16/rsqrt16
+ec429635084e7fd2 functions bf16/pow0
+a20221cfa4508b1e functions bf16/pow1
+d6cce6f1543c3bde functions bf16/pow2
+6a838177370fe107 functions bf16/pow3
+1869a8d649ed5e29 functions bf16/pow4
+fa88c372948cf6d6 functions bf16/pow5
+7788d8c58c816e29 functions bf16/pow6
+cad949080c2e05da functions bf16/pow7
+1a1e182308140d15 functions bf16/pow8
+5aa0680f9200033b functions bf16/pow9
+5f2a46b5faafe53e functions bf16/pow10
+26295a8b42463523 functions bf16/pow11
+61d1b2dc06989987 functions bf16/pow12
+24c985a6925276fd functions bf16/pow13
+1584b36dae24fa54 functions bf16/pow14
+0d18e31866fc5fb0 functions bf16/pow15
+f3df060a4c5cd878 functions bf16/pow16
+eb0356ca96a64044 functions bf16/atan20
+30e5f060c6fd4541 functions bf16/atan21
+f204380c4a53b16b functions bf16/atan22
+078a01e5cfa1f013 functions bf16/atan23
+be3cb7baf4f9ed57 functions bf16/atan24
+4bfdd2017de54d68 functions bf16/atan25
+b05a52aa83637f62 functions bf16/atan26
+f37630a9f791abf8 functions bf16/atan27
+58d24c2597b24bad functions bf16/atan28
+d48b33beb122b33b functions bf16/atan29
+a1375a3f866abc2b functions bf16/atan210
+0a221c2b9ad8ecb6 functions bf16/atan211
+caa832cbfb5dfad3 functions bf16/atan212
+24c9e91d31e65ebc functions bf16/atan213
+8fee27aa77e8f9a4 functions bf16/atan214
+6254230935caa183 functions bf16/atan215
+d25384229a6051e3 functions bf16/atan216
+7f3ecdadcf6c8e16 functions bf16/powi0
+448bdf954f1de87b functions bf16/powi1
+28bbc71dccc033c2 functions bf16/powi2
+a00692ff093df554 functions bf16/powi3
+d77bc3114105cc4f functions bf16/powi4
+feaba71965108657 functions bf16/powi5
+58579cae8178041e functions bf16/powi6
+e94a6e2105d1ba43 functions bf16/powi7
+658bd681ffe9ba78 functions bf16/powi8
+91525890f946b8ba functions bf16/powi9
+900076ed5d8490e0 functions bf16/powi10
+e82f5ce5acf046fa functions bf16/powi11
+771fc83974e103f6 functions bf16/powi12
+7fc0cbf593d191b9 functions bf16/powi13
+4887e6cf571a8b56 functions bf16/powi14
+b66303cd05f4b82f functions bf16/powi15
+ff27853714ea7c4c functions bf16/powi16
+740a962f38eba9f9 small __nv_fp8_e4m3 to __nv_fp8_e8m0 0
+8fc29aeb557ece94 small __nv_fp8_e4m3 to __nv_fp4_e2m1 0
+a240810849cb397e small __nv_fp8_e4m3 to __nv_tf32 0
+45784bc6c2bb4462 small __nv_fp8_e4m3 to int8_t 0
+ab7078d11b97627e small __nv_fp8_e4m3 to uint8_t 0
+a641cfc38fa34fb9 small __nv_fp8_e4m3 to int16_t 0
+2a3cc63f93aa81d2 small __nv_fp8_e4m3 to uint16_t 0
+bc4274b8e387dda9 small __nv_fp8_e4m3 to int32_t 0
+0ab3d31fb1027d23 small __nv_fp8_e4m3 to uint32_t 0
+35bacaeb82fa361e small __nv_fp8_e4m3 to int64_t 0
+94ac225e8d4f49a3 small __nv_fp8_e4m3 to uint64_t 0
+56b7b0150aa14cda small __nv_fp8_e4m3 to __half 0
+68b88ea87876aac7 small __nv_fp8_e4m3 to __nv_bfloat16 0
+6e4e170aaee699df small __nv_fp8_e4m3 to float 0
+903b3d26d84e6d03 small __nv_fp8_e4m3 to double 0
+c30abdca63b258bd small __nv_fp8_e4m3 to bool 0
+3d5883d9586210cd small __nv_fp8_e8m0 to __nv_fp8_e4m3 0
+3cbbd0cc6c6e3e4a small __nv_fp8_e8m0 to __nv_fp4_e2m1 0
+9c0e5a0c7f2cd7ca small __nv_fp8_e8m0 to __nv_tf32 0
+90e8664c4162d5d7 small __nv_fp8_e8m0 to int8_t 0
+8d3edd3e4dd4276f small __nv_fp8_e8m0 to uint8_t 0
+7bfaf42522d951ff small __nv_fp8_e8m0 to int16_t 0
+e93c353beb6c0083 small __nv_fp8_e8m0 to uint16_t 0
+9a97ea9c13bfdcc4 small __nv_fp8_e8m0 to int32_t 0
+4bb69b4bb9a031db small __nv_fp8_e8m0 to uint32_t 0
+20f526c8ec9fce56 small __nv_fp8_e8m0 to int64_t 0
+1f4e3e0a98d77cbb small __nv_fp8_e8m0 to uint64_t 0
+1dcc0fb6fe8d5c38 small __nv_fp8_e8m0 to __half 0
+ad4549e4494728da small __nv_fp8_e8m0 to __nv_bfloat16 0
+dc3b729c5c542392 small __nv_fp8_e8m0 to float 0
+e6bb2e1b1849dbe5 small __nv_fp8_e8m0 to double 0
+3431383721510cf1 small __nv_fp8_e8m0 to bool 0
+45cccdf259d3a401 small __nv_fp4_e2m1 to __nv_fp8_e4m3 0
+ff0a52bd6eb01bcc small __nv_fp4_e2m1 to __nv_fp8_e8m0 0
+52830f3ba326c59e small __nv_fp4_e2m1 to __nv_tf32 0
+a4539fc983ef33b5 small __nv_fp4_e2m1 to int8_t 0
+730105787249d968 small __nv_fp4_e2m1 to uint8_t 0
+372c5db3d71ad424 small __nv_fp4_e2m1 to int16_t 0
+b515553c8ca383eb small __nv_fp4_e2m1 to uint16_t 0
+bc6bc916f6be038c small __nv_fp4_e2m1 to int32_t 0
+3d3a3ba4fcda45be small __nv_fp4_e2m1 to uint32_t 0
+e19d1b01b79b3da8 small __nv_fp4_e2m1 to int64_t 0
+510c5099a441165e small __nv_fp4_e2m1 to uint64_t 0
+1e2966394865b8c0 small __nv_fp4_e2m1 to __half 0
+693077cc66705ac8 small __nv_fp4_e2m1 to __nv_bfloat16 0
+52830f3ba326c59e small __nv_fp4_e2m1 to float 0
+ae140f93dae02e80 small __nv_fp4_e2m1 to double 0
+a37dbb507525ead5 small __nv_fp4_e2m1 to bool 0
+8dd6a84d98d561fd small __nv_tf32 to __nv_fp8_e4m3 0
+4d46b589102d5900 small __nv_tf32 to __nv_fp8_e4m3 1
+f6858138000dcaef small __nv_tf32 to __nv_fp8_e4m3 2
+550d232da8a0fa0e small __nv_tf32 to __nv_fp8_e4m3 3
+910c58704f03e86f small __nv_tf32 to __nv_fp8_e4m3 4
+fba95a0b15b4749a small __nv_tf32 to __nv_fp8_e4m3 5
+9576d54b0d33025a small __nv_tf32 to __nv_fp8_e4m3 6
+4d513be12c9f3223 small __nv_tf32 to __nv_fp8_e4m3 7
+6e0c3505f801fcf3 small __nv_tf32 to __nv_fp8_e8m0 0
+db768dfb838073a9 small __nv_tf32 to __nv_fp8_e8m0 1
+3db12d6d201f3b73 small __nv_tf32 to __nv_fp8_e8m0 2
+e94c535c601c5a1c small __nv_tf32 to __nv_fp8_e8m0 3
+1ebcee4f43494111 small __nv_tf32 to __nv_fp8_e8m0 4
+7cd6bed397ebdf90 small __nv_tf32 to __nv_fp8_e8m0 5
+a8e8c90b10855d65 small __nv_tf32 to __nv_fp8_e8m0 6
+487ce3f8a4e38d31 small __nv_tf32 to __nv_fp8_e8m0 7
+5bdd868f7497b717 small __nv_tf32 to __nv_fp4_e2m1 0
+7ed9aecfe60f43ad small __nv_tf32 to __nv_fp4_e2m1 1
+97029357975fc859 small __nv_tf32 to __nv_fp4_e2m1 2
+564883a0d63d639a small __nv_tf32 to __nv_fp4_e2m1 3
+5bf381dcc1200b14 small __nv_tf32 to __nv_fp4_e2m1 4
+15b82fd224951f71 small __nv_tf32 to __nv_fp4_e2m1 5
+2133b411190f87cc small __nv_tf32 to __nv_fp4_e2m1 6
+f7d04a3d3e559d6b small __nv_tf32 to __nv_fp4_e2m1 7
+7479ebc58322c32c small __nv_tf32 to int8_t 0
+c41ac651ba0f31a8 small __nv_tf32 to int8_t 1
+c2fc84aa17daa3b3 small __nv_tf32 to int8_t 2
+1c0befcbeb254679 small __nv_tf32 to int8_t 3
+9cda2aaf98cb31f9 small __nv_tf32 to int8_t 4
+102d4c7e315544df small __nv_tf32 to int8_t 5
+56d7019b6c48b621 small __nv_tf32 to int8_t 6
+1631c01da6ac5232 small __nv_tf32 to int8_t 7
+333628de3c33bb70 small __nv_tf32 to uint8_t 0
+4814dfbe1500bad2 small __nv_tf32 to uint8_t 1
+1aa54eb6ac6c96b8 small __nv_tf32 to uint8_t 2
+9efa7d4424da5607 small __nv_tf32 to uint8_t 3
+f4aee437b262ec92 small __nv_tf32 to uint8_t 4
+878e523505b2eff0 small __nv_tf32 to uint8_t 5
+0e11dd4bca2b887e small __nv_tf32 to uint8_t 6
+d13f57cb647f9ec3 small __nv_tf32 to uint8_t 7
+2e84f98d0d2b0d92 small __nv_tf32 to int16_t 0
+a63709b9df7840d0 small __nv_tf32 to int16_t 1
+d444af981a7e58e9 small __nv_tf32 to int16_t 2
+930b4a5137096bbe small __nv_tf32 to int16_t 3
+818d5bf36bd4d787 small __nv_tf32 to int16_t 4
+b977f2e05f08d82c small __nv_tf32 to int16_t 5
+024fd33e3e077590 small __nv_tf32 to int16_t 6
+93113ff47a56b12a small __nv_tf32 to int16_t 7
+6a1edc264bf81ac9 small __nv_tf32 to uint16_t 0
+f0fe86e8303be628 small __nv_tf32 to uint16_t 1
+92bab537dea432cc small __nv_tf32 to uint16_t 2
+fa810786cb3a8085 small __nv_tf32 to uint16_t 3
+b737e179e175e56f small __nv_tf32 to uint16_t 4
+7fc77dd51f27580e small __nv_tf32 to uint16_t 5
+450ac9480a2a4101 small __nv_tf32 to uint16_t 6
+207cb704894ff302 small __nv_tf32 to uint16_t 7
+dd14bba44df1bec4 small __nv_tf32 to int32_t 0
+bdbb64fcc25f4528 small __nv_tf32 to int32_t 1
+76a9b3e613296a4b small __nv_tf32 to int32_t 2
+ad705f633b29bec1 small __nv_tf32 to int32_t 3
+9dc5313f77fcb5ae small __nv_tf32 to int32_t 4
+fdcef38bf5261be7 small __nv_tf32 to int32_t 5
+0248fb8957ffa2f8 small __nv_tf32 to int32_t 6
+a4fe083e516a2681 small __nv_tf32 to int32_t 7
+bbc3968d4bf0e863 small __nv_tf32 to uint32_t 0
+3ffd612b3303a9bc small __nv_tf32 to uint32_t 1
+1524e956f9a58d8a small __nv_tf32 to uint32_t 2
+00ff3c8e69be52a0 small __nv_tf32 to uint32_t 3
+32ca775ddd0fa894 small __nv_tf32 to uint32_t 4
+05261c4814e7a840 small __nv_tf32 to uint32_t 5
+8102161d89c107e0 small __nv_tf32 to uint32_t 6
+a663c6df416608e4 small __nv_tf32 to uint32_t 7
+158d70d142390639 small __nv_tf32 to int64_t 0
+a01216ae8c80e449 small __nv_tf32 to int64_t 1
+2c17fdeb6c75028e small __nv_tf32 to int64_t 2
+c94d0bd276d8bbbe small __nv_tf32 to int64_t 3
+9dd92adc0cc410ff small __nv_tf32 to int64_t 4
+cbecc6607a55d208 small __nv_tf32 to int64_t 5
+5410b75850581a9c small __nv_tf32 to int64_t 6
+0c9f04c1a427ba2d small __nv_tf32 to int64_t 7
+0d478a179ac604a8 small __nv_tf32 to uint64_t 0
+47c87ebdc08c12c4 small __nv_tf32 to uint64_t 1
+0f73e070472c1c83 small __nv_tf32 to uint64_t 2
+a6e6252ac9d42444 small __nv_tf32 to uint64_t 3
+86035ef70ea788b2 small __nv_tf32 to uint64_t 4
+b25d9231161e2014 small __nv_tf32 to uint64_t 5
+632f53dd9fe22422 small __nv_tf32 to uint64_t 6
+a5dd7c2d0adf485a small __nv_tf32 to uint64_t 7
+f9b29e9020d52e96 small __nv_tf32 to __half 0
+b3addad4cf706202 small __nv_tf32 to __half 1
+d8c9b88902537dea small __nv_tf32 to __half 2
+6195b3d878aa0d03 small __nv_tf32 to __half 3
+815444fa3fc9b6da small __nv_tf32 to __half 4
+7d334e49a7b933c7 small __nv_tf32 to __half 5
+92c09eacfe08ca1e small __nv_tf32 to __half 6
+d6b6735f48705a54 small __nv_tf32 to __half 7
+67f6c73a705cfc7d small __nv_tf32 to __nv_bfloat16 0
+40330f2036589d45 small __nv_tf32 to __nv_bfloat16 1
+8d9a20a4dc806726 small __nv_tf32 to __nv_bfloat16 2
+ba9b89fa8dc9d401 small __nv_tf32 to __nv_bfloat16 3
+6079a3cf3e7a806b small __nv_tf32 to __nv_bfloat16 4
+b7c796f2abf1dcd5 small __nv_tf32 to __nv_bfloat16 5
+0fb682c3667db99c small __nv_tf32 to __nv_bfloat16 6
+e3b08613a45ee179 small __nv_tf32 to __nv_bfloat16 7
+b71b34f05e236d17 small __nv_tf32 to float 0
+b42931b7f0560b94 small __nv_tf32 to float 1
+11276072b574cdd2 small __nv_tf32 to float 2
+fbc0405a69e25ed2 small __nv_tf32 to float 3
+9b6802474b5d3bc2 small __nv_tf32 to float 4
+1aeddd9731ba797f small __nv_tf32 to float 5
+a0833c0a828be408 small __nv_tf32 to float 6
+133771efa935dba0 small __nv_tf32 to float 7
+4904c42d9967fff7 small __nv_tf32 to double 0
+10c024632523a698 small __nv_tf32 to double 1
+4912aa8a404f3c12 small __nv_tf32 to double 2
+1cd24f8a6252f2ab small __nv_tf32 to double 3
+77348865625220ac small __nv_tf32 to double 4
+0c0e0092d8c5291e small __nv_tf32 to double 5
+0ff50d5438cf50f5 small __nv_tf32 to double 6
+15f28ab0a8b1d261 small __nv_tf32 to double 7
+3431383721510cf1 small __nv_tf32 to bool 0
+3431383721510cf1 small __nv_tf32 to bool 1
+3431383721510cf1 small __nv_tf32 to bool 2
+3431383721510cf1 small __nv_tf32 to bool 3
+3431383721510cf1 small __nv_tf32 to bool 4
+3431383721510cf1 small __nv_tf32 to bool 5
+3431383721510cf1 small __nv_tf32 to bool 6
+3431383721510cf1 small __nv_tf32 to bool 7
+05a66557c2e810cf small int8_t to __nv_fp8_e4m3 0
+ca79601dda10d366 small int8_t to __nv_fp8_e8m0 0
+b1bdf188b7589b17 small int8_t to __nv_fp4_e2m1 0
+b74220ef35a97417 small int8_t to __nv_tf32 0
+0266914ed0b16039 small uint8_t to __nv_fp8_e4m3 0
+773fa7467adb8929 small uint8_t to __nv_fp8_e8m0 0
+5d32ff9cfcf36e9a small uint8_t to __nv_fp4_e2m1 0
+7da4a6ec53b65ac3 small uint8_t to __nv_tf32 0
+de31cbccfb1b495f small int16_t to __nv_fp8_e4m3 0
+e7daf495e3922f03 small int16_t to __nv_fp8_e4m3 1
+e7daf495e3922f03 small int16_t to __nv_fp8_e4m3 2
+e7daf495e3922f03 small int16_t to __nv_fp8_e4m3 3
+e7daf495e3922f03 small int16_t to __nv_fp8_e4m3 4
+e7daf495e3922f03 small int16_t to __nv_fp8_e4m3 5
+e7daf495e3922f03 small int16_t to __nv_fp8_e4m3 6
+e7daf495e3922f03 small int16_t to __nv_fp8_e4m3 7
+dd73064c55efc0ca small int16_t to __nv_fp8_e4m3 8
+dd73064c55efc0ca small int16_t to __nv_fp8_e4m3 9
+dd73064c55efc0ca small int16_t to __nv_fp8_e4m3 10
+dd73064c55efc0ca small int16_t to __nv_fp8_e4m3 11
+dd73064c55efc0ca small int16_t to __nv_fp8_e4m3 12
+dd73064c55efc0ca small int16_t to __nv_fp8_e4m3 13
+dd73064c55efc0ca small int16_t to __nv_fp8_e4m3 14
+3e74284fd5c5ae0a small int16_t to __nv_fp8_e4m3 15
+027b729ea734cbcf small int16_t to __nv_fp8_e8m0 0
+f67d9575edc1b0e7 small int16_t to __nv_fp8_e8m0 1
+813d3c04ee5f81ed small int16_t to __nv_fp8_e8m0 2
+ae7d46c0d88a6ca9 small int16_t to __nv_fp8_e8m0 3
+82f3039baa5872ca small int16_t to __nv_fp8_e8m0 4
+e74414f6383a4b3e small int16_t to __nv_fp8_e8m0 5
+e74414f6383a4b3e small int16_t to __nv_fp8_e8m0 6
+e74414f6383a4b3e small int16_t to __nv_fp8_e8m0 7
+e74414f6383a4b3e small int16_t to __nv_fp8_e8m0 8
+e74414f6383a4b3e small int16_t to __nv_fp8_e8m0 9
+e74414f6383a4b3e small int16_t to __nv_fp8_e8m0 10
+e74414f6383a4b3e small int16_t to __nv_fp8_e8m0 11
+ae7d46c0d88a6ca9 small int16_t to __nv_fp8_e8m0 12
+ae7d46c0d88a6ca9 small int16_t to __nv_fp8_e8m0 13
+084dc50589f45e02 small int16_t to __nv_fp8_e8m0 14
+1971bd9f47bae5e9 small int16_t to __nv_fp8_e8m0 15
+31a7e154688bd167 small int16_t to __nv_fp4_e2m1 0
+c9ac7b0624824f84 small int16_t to __nv_fp4_e2m1 1
+c9ac7b0624824f84 small int16_t to __nv_fp4_e2m1 2
+c9ac7b0624824f84 small int16_t to __nv_fp4_e2m1 3
+c9ac7b0624824f84 small int16_t to __nv_fp4_e2m1 4
+c9ac7b0624824f84 small int16_t to __nv_fp4_e2m1 5
+c9ac7b0624824f84 small int16_t to __nv_fp4_e2m1 6
+c9ac7b0624824f84 small int16_t to __nv_fp4_e2m1 7
+a17f54b1452b2bda small int16_t to __nv_fp4_e2m1 8
+a17f54b1452b2bda small int16_t to __nv_fp4_e2m1 9
+a17f54b1452b2bda small int16_t to __nv_fp4_e2m1 10
+a17f54b1452b2bda small int16_t to __nv_fp4_e2m1 11
+a17f54b1452b2bda small int16_t to __nv_fp4_e2m1 12
+a17f54b1452b2bda small int16_t to __nv_fp4_e2m1 13
+a17f54b1452b2bda small int16_t to __nv_fp4_e2m1 14
+4e84894ae992345a small int16_t to __nv_fp4_e2m1 15
+bbc367fd8610a9fc small int16_t to __nv_tf32 0
+adb2b9ce9429fa75 small int16_t to __nv_tf32 1
+7d4c60d926070fcc small int16_t to __nv_tf32 2
+5291868342dcb185 small int16_t to __nv_tf32 3
+2e14b87331e681c7 small int16_t to __nv_tf32 4
+5c5273fe04f00abf small int16_t to __nv_tf32 5
+25bfc6e0ab246be2 small int16_t to __nv_tf32 6
+e63ee54d2b256454 small int16_t to __nv_tf32 7
+c1a4fb9e0a9bd5a2 small int16_t to __nv_tf32 8
+c00226c03f831e6e small int16_t to __nv_tf32 9
+f1e37f452cc960c5 small int16_t to __nv_tf32 10
+bbe342835e3ed0b5 small int16_t to __nv_tf32 11
+e981700cb761c74a small int16_t to __nv_tf32 12
+7bf1c74f65d4d19c small int16_t to __nv_tf32 13
+76b328dbd9f1cde1 small int16_t to __nv_tf32 14
+7e9db3032a806199 small int16_t to __nv_tf32 15
+de31cbccfb1b495f small uint16_t to __nv_fp8_e4m3 0
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 1
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 2
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 3
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 4
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 5
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 6
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 7
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 8
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 9
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 10
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 11
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 12
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 13
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 14
+e7daf495e3922f03 small uint16_t to __nv_fp8_e4m3 15
+027b729ea734cbcf small uint16_t to __nv_fp8_e8m0 0
+f67d9575edc1b0e7 small uint16_t to __nv_fp8_e8m0 1
+813d3c04ee5f81ed small uint16_t to __nv_fp8_e8m0 2
+ae7d46c0d88a6ca9 small uint16_t to __nv_fp8_e8m0 3
+82f3039baa5872ca small uint16_t to __nv_fp8_e8m0 4
+e74414f6383a4b3e small uint16_t to __nv_fp8_e8m0 5
+e74414f6383a4b3e small uint16_t to __nv_fp8_e8m0 6
+e74414f6383a4b3e small uint16_t to __nv_fp8_e8m0 7
+02ac8ed705b730e2 small uint16_t to __nv_fp8_e8m0 8
+8978919782d4276f small uint16_t to __nv_fp8_e8m0 9
+8978919782d4276f small uint16_t to __nv_fp8_e8m0 10
+8978919782d4276f small uint16_t to __nv_fp8_e8m0 11
+8978919782d4276f small uint16_t to __nv_fp8_e8m0 12
+8978919782d4276f small uint16_t to __nv_fp8_e8m0 13
+8978919782d4276f small uint16_t to __nv_fp8_e8m0 14
+8978919782d4276f small uint16_t to __nv_fp8_e8m0 15
+31a7e154688bd167 small uint16_t to __nv_fp4_e2m1 0
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 1
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 2
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 3
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 4
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 5
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 6
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 7
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 8
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 9
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 10
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 11
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 12
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 13
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 14
+c9ac7b0624824f84 small uint16_t to __nv_fp4_e2m1 15
+bbc367fd8610a9fc small uint16_t to __nv_tf32 0
+adb2b9ce9429fa75 small uint16_t to __nv_tf32 1
+7d4c60d926070fcc small uint16_t to __nv_tf32 2
+5291868342dcb185 small uint16_t to __nv_tf32 3
+2e14b87331e681c7 small uint16_t to __nv_tf32 4
+5c5273fe04f00abf small uint16_t to __nv_tf32 5
+25bfc6e0ab246be2 small uint16_t to __nv_tf32 6
+e63ee54d2b256454 small uint16_t to __nv_tf32 7
+573dd9c36de5334b small uint16_t to __nv_tf32 8
+028830dc2c45af22 small uint16_t to __nv_tf32 9
+1a63e2827f2031e2 small uint16_t to __nv_tf32 10
+f0f15efe141f84da small uint16_t to __nv_tf32 11
+6de073667fc3d855 small uint16_t to __nv_tf32 12
+baff4940edebe212 small uint16_t to __nv_tf32 13
+9d640a2cf8a681f7 small uint16_t to __nv_tf32 14
+0806f6263700732d small uint16_t to __nv_tf32 15
+c28dea2b831692bf small int32_t to __nv_fp8_e4m3 0
+0a81026fa5fd80f8 small int32_t to __nv_fp8_e4m3 1
+4afebfa4fdd1a02d small int32_t to __nv_fp8_e4m3 2
+3bc20675d504eaae small int32_t to __nv_fp8_e4m3 3
+6bf0fd7ef928320b small int32_t to __nv_fp8_e4m3 4
+b5e7f72d5769442d small int32_t to __nv_fp8_e4m3 5
+8dc1b133dd2987f3 small int32_t to __nv_fp8_e4m3 6
+329d5d0cee0da40c small int32_t to __nv_fp8_e4m3 7
+48319ec7d80e8ac1 small int32_t to __nv_fp8_e8m0 0
+8268d56723d3a180 small int32_t to __nv_fp8_e8m0 1
+8597b9c8bd9a0a79 small int32_t to __nv_fp8_e8m0 2
+788ed49de2262a61 small int32_t to __nv_fp8_e8m0 3
+5d62e04ee60b8e5c small int32_t to __nv_fp8_e8m0 4
+072c593746763f53 small int32_t to __nv_fp8_e8m0 5
+23fc1753c59a7459 small int32_t to __nv_fp8_e8m0 6
+a05bfa2be2a3d372 small int32_t to __nv_fp8_e8m0 7
+eb469a091d256231 small int32_t to __nv_fp4_e2m1 0
+e6b65ddb749d4ec4 small int32_t to __nv_fp4_e2m1 1
+93dd4242a24446cb small int32_t to __nv_fp4_e2m1 2
+b84085d1e62a5b41 small int32_t to __nv_fp4_e2m1 3
+890e68a322919c72 small int32_t to __nv_fp4_e2m1 4
+2999bdbe87eddc74 small int32_t to __nv_fp4_e2m1 5
+155d93904ce22db2 small int32_t to __nv_fp4_e2m1 6
+33df4ae4511f28b7 small int32_t to __nv_fp4_e2m1 7
+9b2e6b034d1e20bb small int32_t to __nv_tf32 0
+2e07761d654c9fb7 small int32_t to __nv_tf32 1
+444d07ff7b97a9d6 small int32_t to __nv_tf32 2
+d0c136af1720d130 small int32_t to __nv_tf32 3
+29cb130648d82ce3 small int32_t to __nv_tf32 4
+5ee70df21789b179 small int32_t to __nv_tf32 5
+c1fff55c9c81ed14 small int32_t to __nv_tf32 6
+ccf23ea2a8b70205 small int32_t to __nv_tf32 7
+a68c073bf3025269 small uint32_t to __nv_fp8_e4m3 0
+c49d907b0f95ab05 small uint32_t to __nv_fp8_e4m3 1
+d8326cff762d5780 small uint32_t to __nv_fp8_e4m3 2
+9c261d809507c6f0 small uint32_t to __nv_fp8_e4m3 3
+ba8ad42ee76db78f small uint32_t to __nv_fp8_e4m3 4
+b7a920f1aa5bf832 small uint32_t to __nv_fp8_e4m3 5
+45f784e1f3fa2608 small uint32_t to __nv_fp8_e4m3 6
+bde8b7c8b8f16757 small uint32_t to __nv_fp8_e4m3 7
+f6edcd1d32e5e450 small uint32_t to __nv_fp8_e8m0 0
+4601ce43309065e4 small uint32_t to __nv_fp8_e8m0 1
+c0af7f85583bdf41 small uint32_t to __nv_fp8_e8m0 2
+f0224a9ba6637ab3 small uint32_t to __nv_fp8_e8m0 3
+b528a8699053b898 small uint32_t to __nv_fp8_e8m0 4
+e800baf453eadea9 small uint32_t to __nv_fp8_e8m0 5
+140b80fe63728937 small uint32_t to __nv_fp8_e8m0 6
+0072d3284fe32a13 small uint32_t to __nv_fp8_e8m0 7
+e3dc1e4ff88f0b19 small uint32_t to __nv_fp4_e2m1 0
+930abeebdb11fb2d small uint32_t to __nv_fp4_e2m1 1
+065979552ffdad9a small uint32_t to __nv_fp4_e2m1 2
+544c0fad38e86d05 small uint32_t to __nv_fp4_e2m1 3
+974a9217dc75a2df small uint32_t to __nv_fp4_e2m1 4
+0fc79325d9f63055 small uint32_t to __nv_fp4_e2m1 5
+e7e73aa159e54cf1 small uint32_t to __nv_fp4_e2m1 6
+aa13957d04c182fc small uint32_t to __nv_fp4_e2m1 7
+dde1ac4ea7fe43ca small uint32_t to __nv_tf32 0
+fae35a6d1e65ccc8 small uint32_t to __nv_tf32 1
+dd7edefa554ddb2f small uint32_t to __nv_tf32 2
+7bdf6aa8955da0e1 small uint32_t to __nv_tf32 3
+21d22c5a10f1d569 small uint32_t to __nv_tf32 4
+ef4b09c236b7a8b0 small uint32_t to __nv_tf32 5
+9b3c12a93936b8ac small uint32_t to __nv_tf32 6
+e7ed378842e0d7a0 small uint32_t to __nv_tf32 7
+c138197511601332 small int64_t to __nv_fp8_e4m3 0
+3e4aebdc257bb428 small int64_t to __nv_fp8_e4m3 1
+42c025d90833c9d0 small int64_t to __nv_fp8_e4m3 2
+6a5f0ca3cdddd9b9 small int64_t to __nv_fp8_e4m3 3
+008a8ddbb6a7a670 small int64_t to __nv_fp8_e4m3 4
+4d92c713e7a6b070 small int64_t to __nv_fp8_e4m3 5
+1f81b60f2313e3a5 small int64_t to __nv_fp8_e4m3 6
+19b63d22e136f674 small int64_t to __nv_fp8_e4m3 7
+946a154bc32dbcdd small int64_t to __nv_fp8_e8m0 0
+f82669251d261f48 small int64_t to __nv_fp8_e8m0 1
+e69d571612fe4287 small int64_t to __nv_fp8_e8m0 2
+265e6fe8e5b2750c small int64_t to __nv_fp8_e8m0 3
+c5215ab13be2d81a small int64_t to __nv_fp8_e8m0 4
+6ae5d7b44e6c7018 small int64_t to __nv_fp8_e8m0 5
+bf6f704f21a74edb small int64_t to __nv_fp8_e8m0 6
+06d2cd795c54820a small int64_t to __nv_fp8_e8m0 7
+e59086bb77c68b83 small int64_t to __nv_fp4_e2m1 0
+1198910b31596a80 small int64_t to __nv_fp4_e2m1 1
+bed7e297601dd666 small int64_t to __nv_fp4_e2m1 2
+891af28f82c4cbe1 small int64_t to __nv_fp4_e2m1 3
+9f5c1be688f05286 small int64_t to __nv_fp4_e2m1 4
+31110a03f56940f1 small int64_t to __nv_fp4_e2m1 5
+faff2fe629da997e small int64_t to __nv_fp4_e2m1 6
+54e3ac4194a31749 small int64_t to __nv_fp4_e2m1 7
+cb62a0d8f495c681 small int64_t to __nv_tf32 0
+4d698896a87c5de0 small int64_t to __nv_tf32 1
+bdc868d61fd97122 small int64_t to __nv_tf32 2
+3a3c3c38f8c447ed small int64_t to __nv_tf32 3
+cc8b2f06a0966a80 small int64_t to __nv_tf32 4
+ba0001b38acd38a5 small int64_t to __nv_tf32 5
+6dbb426d5bf3bf4d small int64_t to __nv_tf32 6
+9befc9a787f053fe small int64_t to __nv_tf32 7
+c9d67bd36a249ae9 small uint64_t to __nv_fp8_e4m3 0
+0e3555cc7b19ef5a small uint64_t to __nv_fp8_e4m3 1
+14599b0bcb2932cf small uint64_t to __nv_fp8_e4m3 2
+2bad0a457939a792 small uint64_t to __nv_fp8_e4m3 3
+3fac3490e2ac3e18 small uint64_t to __nv_fp8_e4m3 4
+feeff3cc2d69d2b0 small uint64_t to __nv_fp8_e4m3 5
+72faefe130f4bc1b small uint64_t to __nv_fp8_e4m3 6
+3b8fdf19a06f6071 small uint64_t to __nv_fp8_e4m3 7
+fbdc18265f86cd70 small uint64_t to __nv_fp8_e8m0 0
+2db39ca815fb175c small uint64_t to __nv_fp8_e8m0 1
+f32de89405cf1eb6 small uint64_t to __nv_fp8_e8m0 2
+5c2f67873086e735 small uint64_t to __nv_fp8_e8m0 3
+2067b2bfa8ef63ea small uint64_t to __nv_fp8_e8m0 4
+256dadcefbf2e5d2 small uint64_t to __nv_fp8_e8m0 5
+5abadc42cd323ce8 small uint64_t to __nv_fp8_e8m0 6
+29c666d928b370b1 small uint64_t to __nv_fp8_e8m0 7
+1563fb8239abb28f small uint64_t to __nv_fp4_e2m1 0
+6bc63e90ffd6822f small uint64_t to __nv_fp4_e2m1 1
+6a327693dbaf7719 small uint64_t to __nv_fp4_e2m1 2
+57752635425e1313 small uint64_t to __nv_fp4_e2m1 3
+2fa1a21b38d743a3 small uint64_t to __nv_fp4_e2m1 4
+f5619f07986322e5 small uint64_t to __nv_fp4_e2m1 5
+792ce111d5004c3e small uint64_t to __nv_fp4_e2m1 6
+7b531c3bc3802b67 small uint64_t to __nv_fp4_e2m1 7
+429fcc9e530b758a small uint64_t to __nv_tf32 0
+5952fafee6208c39 small uint64_t to __nv_tf32 1
+8b4468551675e8c1 small uint64_t to __nv_tf32 2
+2e7e17ed1501be7d small uint64_t to __nv_tf32 3
+c6adebbfc39d0dcf small uint64_t to __nv_tf32 4
+38ce57e26a2077a3 small uint64_t to __nv_tf32 5
+9e91bb6d25c66f05 small uint64_t to __nv_tf32 6
+e4e9aff5e32279d5 small uint64_t to __nv_tf32 7
+ad7facb2586fc6e9 small __half to __nv_fp8_e4m3 0
+8d3c251d9be8f53a small __half to __nv_fp8_e4m3 1
+420486ddf229d527 small __half to __nv_fp8_e4m3 2
+a224034a966150eb small __half to __nv_fp8_e4m3 3
+1c8071012f58016e small __half to __nv_fp8_e4m3 4
+ee4228a7f989c002 small __half to __nv_fp8_e4m3 5
+e7daf495e3922f03 small __half to __nv_fp8_e4m3 6
+03ea1bc39fbccffc small __half to __nv_fp8_e4m3 7
+78aacbc3fb34efb8 small __half to __nv_fp8_e4m3 8
+54b8fc2284d54dcf small __half to __nv_fp8_e4m3 9
+6510ee9481e59077 small __half to __nv_fp8_e4m3 10
+7947e535c42583ca small __half to __nv_fp8_e4m3 11
+2530ec0d271c4eff small __half to __nv_fp8_e4m3 12
+1e1d78dcf80113a5 small __half to __nv_fp8_e4m3 13
+dd73064c55efc0ca small __half to __nv_fp8_e4m3 14
+9c8b1ac4a570c0de small __half to __nv_fp8_e4m3 15
+6355cbfd931b1272 small __half to __nv_fp8_e8m0 0
+0e7553353a7d938a small __half to __nv_fp8_e8m0 1
+2b2639590689f617 small __half to __nv_fp8_e8m0 2
+1249c523e6ba7e4b small __half to __nv_fp8_e8m0 3
+70a4edd2570b6957 small __half to __nv_fp8_e8m0 4
+f44df5db933713f7 small __half to __nv_fp8_e8m0 5
+56edde84c3188492 small __half to __nv_fp8_e8m0 6
+03ed28419e8dc397 small __half to __nv_fp8_e8m0 7
+6355cbfd931b1272 small __half to __nv_fp8_e8m0 8
+0e7553353a7d938a small __half to __nv_fp8_e8m0 9
+2b2639590689f617 small __half to __nv_fp8_e8m0 10
+1249c523e6ba7e4b small __half to __nv_fp8_e8m0 11
+70a4edd2570b6957 small __half to __nv_fp8_e8m0 12
+f44df5db933713f7 small __half to __nv_fp8_e8m0 13
+56edde84c3188492 small __half to __nv_fp8_e8m0 14
+03ed28419e8dc397 small __half to __nv_fp8_e8m0 15
+ad7facb2586fc6e9 small __half to __nv_fp4_e2m1 0
+ad7facb2586fc6e9 small __half to __nv_fp4_e2m1 1
+ad7facb2586fc6e9 small __half to __nv_fp4_e2m1 2
+8d3c251d9be8f53a small __half to __nv_fp4_e2m1 3
+a7dff9ea8e4deec4 small __half to __nv_fp4_e2m1 4
+c9ac7b0624824f84 small __half to __nv_fp4_e2m1 5
+c9ac7b0624824f84 small __half to __nv_fp4_e2m1 6
+c9ac7b0624824f84 small __half to __nv_fp4_e2m1 7
+1e640ad0fd3b249a small __half to __nv_fp4_e2m1 8
+1e640ad0fd3b249a small __half to __nv_fp4_e2m1 9
+1e640ad0fd3b249a small __half to __nv_fp4_e2m1 10
+ba482f2465044159 small __half to __nv_fp4_e2m1 11
+b50b23e58c249e74 small __half to __nv_fp4_e2m1 12
+a17f54b1452b2bda small __half to __nv_fp4_e2m1 13
+a17f54b1452b2bda small __half to __nv_fp4_e2m1 14
+33acacfa4c04cb3b small __half to __nv_fp4_e2m1 15
+9a46792a48d8e428 small __half to __nv_tf32 0
+32fb15b1614b175a small __half to __nv_tf32 1
+0c1c1228097b57ca small __half to __nv_tf32 2
+c6e96b6a54e22818 small __half to __nv_tf32 3
+7e66949d8dcf0db4 small __half to __nv_tf32 4
+5499a7e2c7668dc7 small __half to __nv_tf32 5
+e5b44882f812a834 small __half to __nv_tf32 6
+531b50f974c46791 small __half to __nv_tf32 7
+a46e9cfe32e7af0d small __half to __nv_tf32 8
+9b5992009d75a4ee small __half to __nv_tf32 9
+90b43eafafa56541 small __half to __nv_tf32 10
+2c2f5664d0f37d53 small __half to __nv_tf32 11
+f3c801791d3fbcfb small __half to __nv_tf32 12
+f05ba7c88ac67067 small __half to __nv_tf32 13
+e188bdea0eab9acb small __half to __nv_tf32 14
+80b68b9e73ee6bca small __half to __nv_tf32 15
+ad7facb2586fc6e9 small __nv_bfloat16 to __nv_fp8_e4m3 0
+ad7facb2586fc6e9 small __nv_bfloat16 to __nv_fp8_e4m3 1
+ad7facb2586fc6e9 small __nv_bfloat16 to __nv_fp8_e4m3 2
+d0cd9da55288c379 small __nv_bfloat16 to __nv_fp8_e4m3 3
+86db5d4ba1be4d64 small __nv_bfloat16 to __nv_fp8_e4m3 4
+e7daf495e3922f03 small __nv_bfloat16 to __nv_fp8_e4m3 5
+e7daf495e3922f03 small __nv_bfloat16 to __nv_fp8_e4m3 6
+cc611893b77d848f small __nv_bfloat16 to __nv_fp8_e4m3 7
+78aacbc3fb34efb8 small __nv_bfloat16 to __nv_fp8_e4m3 8
+78aacbc3fb34efb8 small __nv_bfloat16 to __nv_fp8_e4m3 9
+78aacbc3fb34efb8 small __nv_bfloat16 to __nv_fp8_e4m3 10
+3610d765d8b512fd small __nv_bfloat16 to __nv_fp8_e4m3 11
+3abc793dec9ea81f small __nv_bfloat16 to __nv_fp8_e4m3 12
+dd73064c55efc0ca small __nv_bfloat16 to __nv_fp8_e4m3 13
+dd73064c55efc0ca small __nv_bfloat16 to __nv_fp8_e4m3 14
+6202f81d8d4849e5 small __nv_bfloat16 to __nv_fp8_e4m3 15
+805646c819fbd529 small __nv_bfloat16 to __nv_fp8_e8m0 0
+c222c6829f2faa83 small __nv_bfloat16 to __nv_fp8_e8m0 1
+5e2dcae8c3ce726a small __nv_bfloat16 to __nv_fp8_e8m0 2
+7a94915e77b153ba small __nv_bfloat16 to __nv_fp8_e8m0 3
+96334285b7ea7b69 small __nv_bfloat16 to __nv_fp8_e8m0 4
+3cfa32e423c98c29 small __nv_bfloat16 to __nv_fp8_e8m0 5
+04ae9dd6d6958d4f small __nv_bfloat16 to __nv_fp8_e8m0 6
+61c73c3c5c4f8ddc small __nv_bfloat16 to __nv_fp8_e8m0 7
+805646c819fbd529 small __nv_bfloat16 to __nv_fp8_e8m0 8
+c222c6829f2faa83 small __nv_bfloat16 to __nv_fp8_e8m0 9
+5e2dcae8c3ce726a small __nv_bfloat16 to __nv_fp8_e8m0 10
+7a94915e77b153ba small __nv_bfloat16 to __nv_fp8_e8m0 11
+96334285b7ea7b69 small __nv_bfloat16 to __nv_fp8_e8m0 12
+3cfa32e423c98c29 small __nv_bfloat16 to __nv_fp8_e8m0 13
+04ae9dd6d6958d4f small __nv_bfloat16 to __nv_fp8_e8m0 14
+61c73c3c5c4f8ddc small __nv_bfloat16 to __nv_fp8_e8m0 15
+ad7facb2586fc6e9 small __nv_bfloat16 to __nv_fp4_e2m1 0
+ad7facb2586fc6e9 small __nv_bfloat16 to __nv_fp4_e2m1 1
+ad7facb2586fc6e9 small __nv_bfloat16 to __nv_fp4_e2m1 2
+870c2d809afa96b3 small __nv_bfloat16 to __nv_fp4_e2m1 3
+70f1c0829bcbb9ee small __nv_bfloat16 to __nv_fp4_e2m1 4
+c9ac7b0624824f84 small __nv_bfloat16 to __nv_fp4_e2m1 5
+c9ac7b0624824f84 small __nv_bfloat16 to __nv_fp4_e2m1 6
+c9ac7b0624824f84 small __nv_bfloat16 to __nv_fp4_e2m1 7
+1e640ad0fd3b249a small __nv_bfloat16 to __nv_fp4_e2m1 8
+1e640ad0fd3b249a small __nv_bfloat16 to __nv_fp4_e2m1 9
+1e640ad0fd3b249a small __nv_bfloat16 to __nv_fp4_e2m1 10
+4af7bed1b517073f small __nv_bfloat16 to __nv_fp4_e2m1 11
+63d849f711d36d13 small __nv_bfloat16 to __nv_fp4_e2m1 12
+a17f54b1452b2bda small __nv_bfloat16 to __nv_fp4_e2m1 13
+a17f54b1452b2bda small __nv_bfloat16 to __nv_fp4_e2m1 14
+59966cc0c55fa0bb small __nv_bfloat16 to __nv_fp4_e2m1 15
+8c4da7af4f869783 small __nv_bfloat16 to __nv_tf32 0
+609cea4493720770 small __nv_bfloat16 to __nv_tf32 1
+e6f05f87078e6ddc small __nv_bfloat16 to __nv_tf32 2
+4e68f7b36daa4036 small __nv_bfloat16 to __nv_tf32 3
+7db4b759ecc8986b small __nv_bfloat16 to __nv_tf32 4
+ff5f18971c08ef23 small __nv_bfloat16 to __nv_tf32 5
+0965237d498b7ad4 small __nv_bfloat16 to __nv_tf32 6
+977d5a82c13c4c8c small __nv_bfloat16 to __nv_tf32 7
+5e1a290a29747c32 small __nv_bfloat16 to __nv_tf32 8
+b2bd6fa4a9c1fa48 small __nv_bfloat16 to __nv_tf32 9
+48ebbb5cad12fbe7 small __nv_bfloat16 to __nv_tf32 10
+b7981f2fc3b40f0b small __nv_bfloat16 to __nv_tf32 11
+0af1a08d83e8498c small __nv_bfloat16 to __nv_tf32 12
+f36d616e07149f7c small __nv_bfloat16 to __nv_tf32 13
+881b1ac235505b4d small __nv_bfloat16 to __nv_tf32 14
+9ef99b5db17b2c07 small __nv_bfloat16 to __nv_tf32 15
+8dd6a84d98d561fd small float to __nv_fp8_e4m3 0
+4d46b589102d5900 small float to __nv_fp8_e4m3 1
+f6858138000dcaef small float to __nv_fp8_e4m3 2
+550d232da8a0fa0e small float to __nv_fp8_e4m3 3
+910c58704f03e86f small float to __nv_fp8_e4m3 4
+fba95a0b15b4749a small float to __nv_fp8_e4m3 5
+9576d54b0d33025a small float to __nv_fp8_e4m3 6
+4d513be12c9f3223 small float to __nv_fp8_e4m3 7
+6e0c3505f801fcf3 small float to __nv_fp8_e8m0 0
+db768dfb838073a9 small float to __nv_fp8_e8m0 1
+3db12d6d201f3b73 small float to __nv_fp8_e8m0 2
+e94c535c601c5a1c small float to __nv_fp8_e8m0 3
+1ebcee4f43494111 small float to __nv_fp8_e8m0 4
+7cd6bed397ebdf90 small float to __nv_fp8_e8m0 5
+a8e8c90b10855d65 small float to __nv_fp8_e8m0 6
+487ce3f8a4e38d31 small float to __nv_fp8_e8m0 7
+5bdd868f7497b717 small float to __nv_fp4_e2m1 0
+7ed9aecfe60f43ad small float to __nv_fp4_e2m1 1
+97029357975fc859 small float to __nv_fp4_e2m1 2
+564883a0d63d639a small float to __nv_fp4_e2m1 3
+5bf381dcc1200b14 small float to __nv_fp4_e2m1 4
+15b82fd224951f71 small float to __nv_fp4_e2m1 5
+2133b411190f87cc small float to __nv_fp4_e2m1 6
+f7d04a3d3e559d6b small float to __nv_fp4_e2m1 7
+d88e7c1176500ca6 small float to __nv_tf32 0
+2a1833575fbe8b0e small float to __nv_tf32 1
+c09ff78bf4ccbf20 small float to __nv_tf32 2
+80bef414360aed10 small float to __nv_tf32 3
+5f68fa96d2363598 small float to __nv_tf32 4
+66e010d33906ef72 small float to __nv_tf32 5
+a562734c83472553 small float to __nv_tf32 6
+6844d7161a61d85d small float to __nv_tf32 7
+52b17f97e5d45a28 small double to __nv_fp8_e4m3 0
+47e3f13eac17b698 small double to __nv_fp8_e4m3 1
+e8e052edd4525d3a small double to __nv_fp8_e4m3 2
+10f2a872b917cace small double to __nv_fp8_e4m3 3
+f81a4a50e65f8aee small double to __nv_fp8_e4m3 4
+5e21b8adcff1a02b small double to __nv_fp8_e4m3 5
+d080e1ea7222f831 small double to __nv_fp8_e4m3 6
+f3af203359436eff small double to __nv_fp8_e4m3 7
+b925d726e31167cb small double to __nv_fp8_e8m0 0
+363baf43fa8d488b small double to __nv_fp8_e8m0 1
+8f387c0902a1c779 small double to __nv_fp8_e8m0 2
+920aeca69bc07123 small double to __nv_fp8_e8m0 3
+9869b0bbdb681aa7 small double to __nv_fp8_e8m0 4
+1e2f4b32d0f15d43 small double to __nv_fp8_e8m0 5
+acd4d7ea72a4777c small double to __nv_fp8_e8m0 6
+8029e1581f3bc066 small double to __nv_fp8_e8m0 7
+e1c39121b17c5594 small double to __nv_fp4_e2m1 0
+b0f484ec93ae0ff0 small double to __nv_fp4_e2m1 1
+f83892822850915e small double to __nv_fp4_e2m1 2
+56bcd95eb9f06fed small double to __nv_fp4_e2m1 3
+3efd360b2d73da7c small double to __nv_fp4_e2m1 4
+7c1adc75fa33ad17 small double to __nv_fp4_e2m1 5
+fec833829d1046bf small double to __nv_fp4_e2m1 6
+7dbdfb6d2ed23b82 small double to __nv_fp4_e2m1 7
+9e1f74c95828558d small double to __nv_tf32 0
+d03bbe271afbe573 small double to __nv_tf32 1
+fa4fbf7283835034 small double to __nv_tf32 2
+e3ba70be01e3ec07 small double to __nv_tf32 3
+8809c8f57719cd87 small double to __nv_tf32 4
+bee480d9abed52dc small double to __nv_tf32 5
+9e155e4a6ae2e673 small double to __nv_tf32 6
+e0f78a8474f9fdfe small double to __nv_tf32 7
+f928927f0f071c43 small float to e8m0 rz 0
+14fec4af3018b84f small float to e8m0 rz 1
+00561afa7594d083 small float to e8m0 rz 2
+28f8596af4a06080 small float to e8m0 rz 3
+1a43462f9dbf8c9e small float to e8m0 rz 4
+6208783c3962766f small float to e8m0 rz 5
+b9eeef1f6d036ee2 small float to e8m0 rz 6
+2d7645de75bfdae4 small float to e8m0 rz 7
+6e0c3505f801fcf3 small float to e8m0 ru 0
+db768dfb838073a9 small float to e8m0 ru 1
+3db12d6d201f3b73 small float to e8m0 ru 2
+e94c535c601c5a1c small float to e8m0 ru 3
+1ebcee4f43494111 small float to e8m0 ru 4
+7cd6bed397ebdf90 small float to e8m0 ru 5
+a8e8c90b10855d65 small float to e8m0 ru 6
+487ce3f8a4e38d31 small float to e8m0 ru 7
+a505df80fa81e79c small double to e8m0 rz 0
+2403e0e014d54ff2 small double to e8m0 rz 1
+87b476dafc11d9c9 small double to e8m0 rz 2
+7b5251b3783db74a small double to e8m0 rz 3
+e969fe814b6fd3cc small double to e8m0 rz 4
+a07f2e374af652e1 small double to e8m0 rz 5
+028ef4e0bcf4cb40 small double to e8m0 rz 6
+8afcd42cdb1f8271 small double to e8m0 rz 7
+cdd008424fd8bbf1 small bf16 to e8m0 rz 0
+1d99fa38c786c0ea small bf16 to e8m0 rz 1
+87150d65eb7e0177 small bf16 to e8m0 rz 2
+85a04cf12fb911cb small bf16 to e8m0 rz 3
+db1b4c55cea6de49 small bf16 to e8m0 rz 4
+1ed6d0c6cdca5bac small bf16 to e8m0 rz 5
+123231ad0010e88e small bf16 to e8m0 rz 6
+75b3250822f91671 small bf16 to e8m0 rz 7
+cdd008424fd8bbf1 small bf16 to e8m0 rz 8
+1d99fa38c786c0ea small bf16 to e8m0 rz 9
+87150d65eb7e0177 small bf16 to e8m0 rz 10
+85a04cf12fb911cb small bf16 to e8m0 rz 11
+db1b4c55cea6de49 small bf16 to e8m0 rz 12
+1ed6d0c6cdca5bac small bf16 to e8m0 rz 13
+123231ad0010e88e small bf16 to e8m0 rz 14
+75b3250822f91671 small bf16 to e8m0 rz 15
+25c7db3a64e19f6f small float to tf32 rz 0
+d6864bc6dea1f907 small float to tf32 rz 1
+8f57c91001d53d45 small float to tf32 rz 2
+f16065e751025b75 small float to tf32 rz 3
+0ba351f0263e60c7 small float to tf32 rz 4
+ea429849d28a0b0f small float to tf32 rz 5
+b7abf6399c69caaa small float to tf32 rz 6
+0201c0333fe6f9ca small float to tf32 rz 7
+e271a53127ceef2a small float to tf32 rna 0
+6c66f37c30d1d05c small float to tf32 rna 1
+1f0361593f6b27c1 small float to tf32 rna 2
+e422d653e39cf1c3 small float to tf32 rna 3
+7d8a057b874bb004 small float to tf32 rna 4
+c792e58e876062af small float to tf32 rna 5
+f2aacfad746a39e1 small float to tf32 rna 6
+33e7cc5ee6efc6a2 small float to tf32 rna 7
+a5a224c0018e58e0 small double to tf32 rz 0
+84c9d83c9c5ce062 small double to tf32 rz 1
+89b3932dd2f3763b small double to tf32 rz 2
+82a3fb41d2d9ded6 small double to tf32 rz 3
+cbcfbd97f5861481 small double to tf32 rz 4
+0ccb0218f1d69f92 small double to tf32 rz 5
+0801ca6d51081704 small double to tf32 rz 6
+53aba2be14a327bc small double to tf32 rz 7
+ca75135d3f51a881 small padding e4m3 0
+0ada2660887ebcd5 small padding e4m3 1
+94bfc62a5814d71e small padding e4m3 2
+b62e020b5a4405fa small padding e8m0 0
+ca75135d3f51a881 small padding e2m1 0
+dffa81dd364e8e78 small padding tf32 0
+0173fc342c5f8e1d small padding tf32 1
+a6601d568b09387f small padding tf32 2
+d7777c0849271ab0 small padding tf32 3
+a5765333cd5a34f3 small padding tf32 4
+669f4877ebc11d1c small e4m3 to f16/8x8x16/matmul
+c85089d7e58ff6ca small e4m3 to f16/8x8x16/mma
+061cff1cc78ffd48 small e4m3 to f16/16x16x32/matmul
+d8117f32396f86ab small e4m3 to f16/16x16x32/mma
+c9e92100d106e96e small e4m3 to f16/32x8x32/matmul
+34e48e8c8b041576 small e4m3 to f16/32x8x32/mma
+13a500f3b0390795 small e4m3 to f16/16x32x16/matmul
+37308fc325e820e5 small e4m3 to f16/16x32x16/mma
+574d66afed21a9ec small e4m3 to f16/32x16x8/matmul
+3c09a27ed5053c02 small e4m3 to f16/32x16x8/mma
+0a5a1ba433622bd0 small e4m3 to f16/64x8x4/matmul
+c94c885896572402 small e4m3 to f16/64x8x4/mma
+c4e2d4262d55ba4a small e4m3 to f16/32x32x64/matmul
+a3e32d47e5d6679e small e4m3 to f16/32x32x64/mma
+98d51feee4da45ed small e4m3 to f16/32x16x128/matmul
+78ad938ea8595d62 small e4m3 to f16/32x16x128/mma
+3344a3929cdb415d small e4m3 to f16/8x64x16/matmul
+f6527355367e53f3 small e4m3 to f16/8x64x16/mma
+669f4877ebc11d1c small e4m3 to f32/8x8x16/matmul
+97764b37e3423641 small e4m3 to f32/8x8x16/mma
+061cff1cc78ffd48 small e4m3 to f32/16x16x32/matmul
+25b7c85d142cca4a small e4m3 to f32/16x16x32/mma
+c9e92100d106e96e small e4m3 to f32/32x8x32/matmul
+b1c4ae247fed5888 small e4m3 to f32/32x8x32/mma
+13a500f3b0390795 small e4m3 to f32/16x32x16/matmul
+e3c36c2136cfd91f small e4m3 to f32/16x32x16/mma
+574d66afed21a9ec small e4m3 to f32/32x16x8/matmul
+dba95e880628f252 small e4m3 to f32/32x16x8/mma
+0a5a1ba433622bd0 small e4m3 to f32/64x8x4/matmul
+31a7c626c3fcdf41 small e4m3 to f32/64x8x4/mma
+c4e2d4262d55ba4a small e4m3 to f32/32x32x64/matmul
+aee18afdff04918b small e4m3 to f32/32x32x64/mma
+98d51feee4da45ed small e4m3 to f32/32x16x128/matmul
+c2b7e1dd63a7a396 small e4m3 to f32/32x16x128/mma
+3344a3929cdb415d small e4m3 to f32/8x64x16/matmul
+761d63668865c453 small e4m3 to f32/8x64x16/mma
+de3112d01a8a1649 small tf32/8x8x16/matmul
+50e7d69ae0a72c27 small tf32/8x8x16/mma
+6f6b929e3f428dad small tf32/16x16x32/matmul
+666c237b93083d87 small tf32/16x16x32/mma
+14f301de46f3fe00 small tf32/32x8x32/matmul
+199e6271944b6ba4 small tf32/32x8x32/mma
+8f391adb5a4ca724 small tf32/16x32x16/matmul
+fad1e28e9c185763 small tf32/16x32x16/mma
+3f4301981a3494ed small tf32/32x16x8/matmul
+4ff4ecefc469c7df small tf32/32x16x8/mma
+415d9232a51ebe96 small tf32/64x8x4/matmul
+4512d6b5c28e9a33 small tf32/64x8x4/mma
+05705bc03b0bbdc9 small tf32/32x32x64/matmul
+6afe02119d68ae24 small tf32/32x32x64/mma
+91e7896d305863b1 small tf32/32x16x128/matmul
+238e2f6bed61cbcc small tf32/32x16x128/mma
+54a511bb5680bf37 small tf32/8x64x16/matmul
+73741669db43e764 small tf32/8x64x16/mma
+8aaee6bd59d8da88 small e4m3 by e8m0/8x8x32
+ee9a57d19ea30ef1 small e4m3 by e8m0/16x16x64
+1a3ed61e0a90ae17 small e4m3 by e8m0/32x16x32
+18adc83da8f211ac small e4m3 by e8m0/8x64x64
+89bffe83a55f22a3 small e4m3 by e8m0/32x16x64
+08159f0d2ccb7662 small e4m3 by e8m0/64x8x128
+4bcea18472170fd7 small e4m3 by e8m0/32x32x64
+407d6c3088dd6c5f small e4m3 by e8m0/2x16x16x64
+9593547122af509c small e4m3 by e8m0/2x16x8x64
+934a13b17c9293f1 small e2m1 by e8m0 of 32/8x8x32
+7516365a3bea71df small e2m1 by e8m0 of 32/16x16x64
+bf403ea584493469 small e2m1 by e8m0 of 32/32x16x32
+0e38362c0b7a21c1 small e2m1 by e8m0 of 32/8x64x64
+9d12204f40258dfe small e2m1 by e8m0 of 32/32x16x64
+804a164ffc2a5992 small e2m1 by e8m0 of 32/64x8x128
+c99fa126fd778104 small e2m1 by e8m0 of 32/32x32x64
+3a9ecbecce5f9e9e small e2m1 by e8m0 of 32/2x16x16x64
+52454aa782248a29 small e2m1 by e8m0 of 32/2x16x8x64
+a50b3229bf9475a7 small e2m1 by e8m0 of 16/8x8x32
+517121f0a94d0efc small e2m1 by e8m0 of 16/16x16x64
+1943f1ea2f6ad34e small e2m1 by e8m0 of 16/32x16x32
+330de753bac45536 small e2m1 by e8m0 of 16/8x64x64
+92fe3cb19162846f small e2m1 by e8m0 of 16/32x16x64
+890a722872524377 small e2m1 by e8m0 of 16/64x8x128
+da71f8282981206c small e2m1 by e8m0 of 16/32x32x64
+a73f6851e36e8984 small e2m1 by e8m0 of 16/2x16x16x64
+0fbf9ef8ef3ccc26 small e2m1 by e8m0 of 16/2x16x8x64
+5f2cf95c65646c9e small e2m1 by e4m3/8x8x32
+5680d5173f320496 small e2m1 by e4m3/16x16x64
+dd0b8ccb9856ca17 small e2m1 by e4m3/32x16x32
+8e0befde3cf5d934 small e2m1 by e4m3/8x64x64
+1e237457e3fa6fa9 small e2m1 by e4m3/32x16x64
+c5885ea29e9e1cbd small e2m1 by e4m3/64x8x128
+a5767b3ee983bc2f small e2m1 by e4m3/32x32x64
+547ccd62068f6303 small e2m1 by e4m3/2x16x16x64
+e90d8fcc032e807e small e2m1 by e4m3/2x16x8x64
+69ff2fa34285c604 layouts bits
+91c5d96610b4702a layouts layout 0
+7068a13f5b7d1bb9 layouts layout 1
+3f20f41ed5f2b3ee layouts layout 2
+c647d3c6e0606a00 layouts layout 3
+2c4172240ccd2240 layouts layout 4
+3f20f41ed5f2b3ee layouts layout 5

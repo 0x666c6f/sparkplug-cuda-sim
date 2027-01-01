@@ -11,6 +11,7 @@ add_library(cuda_emulator::sim ALIAS cuda_emulator_sim)
 add_library(cuda_emulator INTERFACE)
 target_link_libraries(cuda_emulator INTERFACE cuda_emulator_sim)
 add_library(cuda_emulator::cuda_emulator ALIAS cuda_emulator)
+target_sources(cuda_emulator_sim PRIVATE emu/tile_math.cpp)
 target_link_libraries(cuda_emulator_sim PUBLIC -pthread) # blocks side by side have a host thread each
 target_compile_features(cuda_emulator_sim PUBLIC cxx_std_17)
 target_compile_options(cuda_emulator_sim PUBLIC
@@ -1707,6 +1708,11 @@ if(BUILD_TESTING)
     add_test(NAME inline_ptx_wmma_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_wmma/check.py" ${part}
       "${CMAKE_CXX_COMPILER}" 1 ${libraries})
     set_tests_properties(inline_ptx_wmma_${part} PROPERTIES TIMEOUT 420)
+  endforeach()
+  foreach(part sums products atomics views functions small layouts) # CUDA Tile C++, which needs C++20
+    add_test(NAME tile_cxx_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/tile_cxx/check.py" ${part}
+      "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>")
+    set_tests_properties(tile_cxx_${part} PROPERTIES TIMEOUT 420)
   endforeach()
   foreach(part replay faults stops statements) # suld.b and sust.b, over the cases of the C++ surface test
     add_test(NAME inline_ptx_surface_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_surface/check.py" ${part}

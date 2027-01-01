@@ -47,7 +47,7 @@ FAULTS = {
 
 
 def fault(folder, common, name, old, new, meant):
-    source = (EMU / "mma_sync.cpp").read_text()
+    source = (EMU / "mma_sync.cpp").read_text().replace('#include "mma_sum.h"\n', (EMU / "mma_sum.h").read_text(), 1)  # both files are one here
     if source.count(old) != 1:
         sys.exit(f"FAIL mma_sync.cpp has not one place for: {old}")
     (folder / "mma_sync.cpp").write_text(source.replace(old, new))

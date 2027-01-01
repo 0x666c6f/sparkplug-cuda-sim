@@ -35,6 +35,8 @@ struct Call {
   bool sparse = false, scaled = false;  // which operands the caller gave
 };
 void sync(const Call& call);
+// D = C + A B of a whole fragment of m16n8 with block scales, without lanes: C and D in rows, A in rows of k codes and B in columns of k codes, and up to 4 scales for each.
+void fragment(const Form& f, uint32_t (*sum)[8], const uint8_t* a, const uint8_t* b, const uint8_t* scale_a, const uint8_t* scale_b);
 
 inline void sync(const Form& f, void* d, const void* a, const void* b, const void* c) { sync(Call{&f, d, a, b, c}); }
 inline void sync(const Form& f, void* d, const void* a, const void* b, const void* c, uint32_t metadata, uint32_t selector) {
