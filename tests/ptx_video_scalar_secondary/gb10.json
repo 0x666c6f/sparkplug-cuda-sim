@@ -1,0 +1,29 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  3183,
+  3187,
+  3229,
+  3230
+ ],
+ "build": "gb10-probe (nvcc 13.5 -std=c++17 -O3 -arch=sm_121 --fmad=false) video_scalar_secondary.cu",
+ "runs": "jobs 3229 and 3230 (178-form source, gb10-probe gate jobs): two fresh processes, byte-identical, equal to the digest; jobs 3183 and 3187 (240-form source, same inputs): byte-identical, the same words for these 178 forms and the rule for all 240",
+ "source": {
+  "video_scalar_secondary.cu": "93b3aac155cbad128599e601bfffe85e8a25e5732d937192ad6c00cf09020508"
+ },
+ "sha256": {
+  "video_scalar_secondary.out": "e5a2d5ef4d1c0563bd86482d995efb2d5d4ddd254d6167709c80a3ed7adc2d57"
+ },
+ "mutants": {
+  "vadd.s32.s32.s32.add as vsub.s32.s32.s32.add": 15744,
+  "vsub.u32.u32.u32.add as vadd.u32.u32.u32.add": 15744,
+  "vabsdiff.s32.s32.s32.min as vabsdiff.s32.s32.s32.max": 16356,
+  "vmin.s32.s32.s32.max as vmax.s32.s32.s32.max": 10871,
+  "vmax.u32.u32.u32.min as vmin.u32.u32.u32.min": 10780,
+  "vadd.s32.s32.s32.sat.add as vadd.s32.s32.s32.add": 3796,
+  "vmin.s32.s32.s32.add as vmin.s32.s32.s32.max": 16246,
+  "vmax.s32.s32.s32.sat.max as vmax.s32.s32.s32.sat.min": 16341,
+  "vabsdiff.s32.s32.s32.add as vabsdiff.s32.s32.s32.max": 16152,
+  "vsub.s32.s32.s32.sat.min as vsub.s32.s32.s32.sat.max": 16342
+ }
+}

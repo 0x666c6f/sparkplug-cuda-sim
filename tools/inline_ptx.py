@@ -1131,6 +1131,45 @@ REG_WIDTH = {'b': 8, 'h': 16, 'r': 32, 'l': 64}
 
 
 
+# Scalar video instructions with a secondary operation, as a GB10 gives them (tests/ptx_video_scalar_secondary): 178 of the
+# 240 forms. The other 62 stay refused: a GB10 gives them other words than the PTX ISA rule (GB10 job 3183).
+VIDEO_SECONDARY_REFUSED = frozenset((
+    'vadd.u32.u32.u32.min', 'vadd.u32.u32.u32.max', 'vadd.u32.u32.u32.sat.add', 'vadd.u32.u32.u32.sat.min',
+    'vadd.u32.u32.u32.sat.max', 'vadd.u32.u32.s32.min', 'vadd.u32.u32.s32.max', 'vadd.u32.u32.s32.sat.add',
+    'vadd.u32.u32.s32.sat.min', 'vadd.u32.u32.s32.sat.max', 'vadd.u32.s32.u32.min', 'vadd.u32.s32.u32.max',
+    'vadd.u32.s32.u32.sat.add', 'vadd.u32.s32.u32.sat.min', 'vadd.u32.s32.u32.sat.max', 'vadd.u32.s32.s32.min',
+    'vadd.u32.s32.s32.max', 'vadd.u32.s32.s32.sat.min', 'vadd.u32.s32.s32.sat.max', 'vadd.s32.u32.u32.min',
+    'vadd.s32.u32.u32.max', 'vadd.s32.u32.s32.min', 'vadd.s32.u32.s32.max', 'vadd.s32.s32.u32.min',
+    'vadd.s32.s32.u32.max', 'vadd.s32.s32.s32.min', 'vadd.s32.s32.s32.max', 'vsub.u32.u32.u32.min',
+    'vsub.u32.u32.u32.max', 'vsub.u32.u32.u32.sat.min', 'vsub.u32.u32.u32.sat.max', 'vsub.u32.u32.s32.min',
+    'vsub.u32.u32.s32.max', 'vsub.u32.u32.s32.sat.add', 'vsub.u32.u32.s32.sat.min', 'vsub.u32.u32.s32.sat.max',
+    'vsub.u32.s32.u32.min', 'vsub.u32.s32.u32.max', 'vsub.u32.s32.s32.min', 'vsub.u32.s32.s32.max',
+    'vsub.u32.s32.s32.sat.min', 'vsub.u32.s32.s32.sat.max', 'vsub.s32.u32.u32.min', 'vsub.s32.u32.u32.max',
+    'vsub.s32.u32.s32.min', 'vsub.s32.u32.s32.max', 'vsub.s32.s32.u32.min', 'vsub.s32.s32.u32.max',
+    'vsub.s32.s32.s32.min', 'vsub.s32.s32.s32.max', 'vabsdiff.u32.u32.s32.sat.add', 'vabsdiff.u32.u32.s32.sat.max',
+    'vabsdiff.u32.s32.u32.sat.add', 'vabsdiff.u32.s32.u32.sat.max', 'vmin.u32.u32.s32.min', 'vmin.u32.u32.s32.max',
+    'vmin.u32.s32.u32.min', 'vmin.u32.s32.u32.max', 'vmin.u32.s32.s32.min', 'vmin.u32.s32.s32.max',
+    'vmax.u32.s32.s32.min', 'vmax.u32.s32.s32.max',
+))
+
+
+def video_secondary_forms():
+    import itertools
+    refused = VIDEO_SECONDARY_REFUSED
+    ns = '::emu::ptx::video_secondary::'
+    for op, kind in (('vadd', 'add'), ('vsub', 'sub'), ('vabsdiff', 'absdiff'), ('vmin', 'min'), ('vmax', 'max')):
+        for d, a, b in itertools.product(('u32', 's32'), repeat=3):
+            for sat in ('', '.sat'):
+                for op2, kind2 in (('add', 'plus'), ('min', 'lower'), ('max', 'upper')):
+                    name = f'{op}.{d}.{a}.{b}{sat}.{op2}'
+                    if name not in refused:
+                        s = [str(t == 's32').lower() for t in (d, a, b)]
+                        yield name, ('rrrr', f'{ns}word<{s[0]}, {s[1]}, {s[2]}, {ns}{kind}, {str(bool(sat)).lower()}, {ns}{kind2}>')
+
+
+SCALAR.update(video_secondary_forms())
+
+
 # Scalar signed or unsigned 16-bit integers to FP16/BF16.
 for dest, bfloat in (('f16', 'false'), ('bf16', 'true')):
     for source, ctype in (('s16', '::int16_t'), ('u16', '::uint16_t')):

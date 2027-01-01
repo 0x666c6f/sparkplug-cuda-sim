@@ -23,6 +23,7 @@
 #include "ptx_packed_bf16_expand.h"
 #include "ptx_int.h"
 #include "ptx_sreg.h"
+#include "ptx_video_secondary.h"
 #include "ptx_mem_order.h"
 #include "ptx_cvt_int.h"
 #include "ptx_video.h"
