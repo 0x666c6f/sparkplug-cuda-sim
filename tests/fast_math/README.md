@@ -71,3 +71,21 @@ are 13.5's, or 13.0's with `CUDA_EMU_MATH_TOOLKIT=13000`, which `bessel-13.0` se
 | `y0f` | 940,175,334, and 931,786,727 with `-ftz=true` | has that `j0f` inside |
 | `cyl_bessel_i0f` | 2,815,206 | has the `expm1f` of 13.5 inside, from 9 on |
 | `cyl_bessel_i1f` | 2,905,464 | the same, from 8.085 on |
+
+## Opt-in full-domain CUDA 13.5 sinf replay
+
+Configure a Release build with testing enabled, then run
+`cmake --build BUILD --target sinf_full_replay`. This target verifies all
+2^32 raw input words in each of keep and FTZ. It resumes verified chunks
+under `BUILD/sinf-full-replay/Release` when the emitter and reference
+hashes match, and saves the first mismatching chunk there.
+
+`sinf-full.json` records the CUDA 13.5 GB10 reference and the frozen tree
+that passed the Release emulator replay. Both modes use 16 contiguous
+input ranges and 256 ordered chunk digests. The replay checks a one-bit
+output mutation for the first chunk in each mode.
+
+For a bounded run, configure with `-DCUDA_EMULATOR_SINF_REPLAY_PART=0`
+and build the same target. Parts 0 through 15 each select 16 chunks
+per mode. Part 0 also exercises both one-bit controls. An empty
+setting selects the full domain.

@@ -699,6 +699,28 @@ if(BUILD_TESTING)
     endforeach()
   endforeach()
 
+  # Full-domain CPU replay is built and run only when its target is requested.
+  foreach(mode keep ftz)
+    add_executable(sinf_full_replay_${mode} EXCLUDE_FROM_ALL tests/fast_math/sinf-full.cpp)
+    target_link_libraries(sinf_full_replay_${mode} PRIVATE cuda_emulator::cuda_emulator)
+    target_compile_definitions(sinf_full_replay_${mode} PRIVATE
+      CUDA_EMU_MATH_TOOLKIT=13050 $<$<STREQUAL:${mode},ftz>:CUDA_EMU_FTZ>)
+  endforeach()
+  set(CUDA_EMULATOR_SINF_REPLAY_PART "" CACHE STRING "Limit the opt-in sinf replay to part 0 through 15")
+  set(sinf_replay_args)
+  if(NOT CUDA_EMULATOR_SINF_REPLAY_PART STREQUAL "")
+    if(NOT CUDA_EMULATOR_SINF_REPLAY_PART MATCHES "^([0-9]|1[0-5])$")
+      message(FATAL_ERROR "CUDA_EMULATOR_SINF_REPLAY_PART must be empty or an integer from 0 to 15")
+    endif()
+    list(APPEND sinf_replay_args --part "${CUDA_EMULATOR_SINF_REPLAY_PART}")
+  endif()
+  add_custom_target(sinf_full_replay
+    COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/fast_math/sinf-full.py"
+      "$<TARGET_FILE:sinf_full_replay_keep>" "$<TARGET_FILE:sinf_full_replay_ftz>"
+      "${CMAKE_CURRENT_BINARY_DIR}/sinf-full-replay/$<CONFIG>" ${sinf_replay_args}
+    DEPENDS sinf_full_replay_keep sinf_full_replay_ftz
+    USES_TERMINAL VERBATIM)
+
   # The functions of <math.h> with an operand that is no float, or a result that is none, for two CUDA toolkits.
   foreach(toolkit 13.0 13.5)
     foreach(mode keep ftz)
