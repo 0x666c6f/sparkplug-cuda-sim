@@ -1,0 +1,2 @@
+variable 10 300: 256 288, error 0
+variable 100 300: 192 240, error 0
