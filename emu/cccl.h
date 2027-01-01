@@ -39,6 +39,12 @@
 #include "cuda_bf16.h"
 #include "device_names.h"  // what CUB, Thrust and libcu++ ask about the device and a kernel. Kernels with many registers have fewer blocks at once
 #include "runtime_state.h"
+// A __constant__ variable is constant memory only through the marks of tools/constant_memory.py: without them is_address_from and __isConstant would
+// answer as for global memory, which no GB10 does. So in a CCCL build without -DCUDA_EMU_MARK_CONSTANTS it does not compile (docs/CCCL.md has the steps).
+#ifndef CUDA_EMU_MARK_CONSTANTS
+#undef __constant__
+#define __constant__ _Pragma("GCC error \"__constant__ in a CCCL build: preprocess with -DCUDA_EMU_MARK_CONSTANTS and run tools/constant_memory.py, as docs/CCCL.md does\"")
+#endif
 
 namespace emu::cccl {
 inline uint32_t members(uint32_t mask = UINT32_MAX) { return mask; }

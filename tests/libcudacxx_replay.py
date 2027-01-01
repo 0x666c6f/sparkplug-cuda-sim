@@ -25,8 +25,9 @@ def answers(at, folder, source, cxx, opt, emu, library, cccl, *defines):
     """The exit status of check.py for the answers of one program, and its last line."""
     must = dict(check=True)
     run(cxx, *FLAGS, *defines, '-include', 'nvcc.h', '-include', 'cccl.h', f'-I{emu}', f'-I{emu / "include"}', '-isystem', cccl, '-x', 'c++', '-E', '-P',
-        '-DCUDA_EMULATOR_TRANSLATE_PTX', folder / source, '-o', f'{at}.in.ii', **must)
-    run(sys.executable, '-IB', ROOT / 'tools/inline_ptx.py', f'{at}.in.ii', '-o', f'{at}.ii', stdout=subprocess.DEVNULL, **must)
+        '-DCUDA_EMULATOR_TRANSLATE_PTX', '-DCUDA_EMU_MARK_CONSTANTS', folder / source, '-o', f'{at}.in.ii', **must)
+    run(sys.executable, '-IB', ROOT / 'tools/constant_memory.py', f'{at}.in.ii', '-o', f'{at}.marked.ii', **must)   # __constant__ variables, as docs/CCCL.md
+    run(sys.executable, '-IB', ROOT / 'tools/inline_ptx.py', f'{at}.marked.ii', '-o', f'{at}.ii', stdout=subprocess.DEVNULL, **must)
     run(cxx, *FLAGS, f'-I{emu}', f'-I{emu / "include"}', f'-O{opt}', '-c', f'{at}.ii', '-o', f'{at}.o', **must)
     run(cxx, '-pthread', f'{at}.o', library, '-ldl', '-latomic', '-o', at, **must)
     run(sys.executable, '-IB', folder / 'check.py', '--inputs', f'{at}.in', **must)

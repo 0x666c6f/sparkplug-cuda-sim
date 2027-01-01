@@ -1,0 +1,8 @@
+# Needs libcu++ in CUDA_EMULATOR_LIBCUDACXX: a toolkit's include/cccl, or, with CUDA_EMULATOR_FIXTURES, the archive in tests/cccl_headers, as in hosted CI.
+fixture_tests(NAMES libcudacxx_constant_space_replay libcudacxx_constant_space_faults libcudacxx_constant_space_installed libcudacxx_constant_space_unmarked NEEDS CUDA_EMULATOR_LIBCUDACXX)
+set(libcudacxx_constant_space_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_replay.py")
+add_test(NAME libcudacxx_constant_space_replay COMMAND ${libcudacxx_constant_space_check} replay "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_constant_space" space.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}")
+add_test(NAME libcudacxx_constant_space_faults COMMAND ${libcudacxx_constant_space_check} faults "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_constant_space" space.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}" FAULT_POINTER FAULT_SPACE)
+add_test(NAME libcudacxx_constant_space_installed COMMAND ${libcudacxx_constant_space_check} installed "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_constant_space" space.cu "${CMAKE_CXX_COMPILER}" 1 "${CMAKE_BINARY_DIR}" "$<CONFIG>" "${CUDA_EMULATOR_LIBCUDACXX}")
+add_test(NAME libcudacxx_constant_space_unmarked COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_constant_space/unmarked.py" "${CMAKE_CXX_COMPILER}" "${CUDA_EMULATOR_LIBCUDACXX}")
+set_tests_properties(libcudacxx_constant_space_replay libcudacxx_constant_space_faults libcudacxx_constant_space_installed libcudacxx_constant_space_unmarked PROPERTIES TIMEOUT 300 PROCESSORS 2)

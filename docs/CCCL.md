@@ -5,14 +5,15 @@ All of it is held to [captures of a GB10](../tests/cccl/README.md), sums of `flo
 
 ```sh
 flags="-std=c++17 -DCUDA_EMU_ENABLE_TEXTURES -DCUDA_EMU_ENABLE_HALF_CLASSES -U_FORTIFY_SOURCE -fno-strict-aliasing -fno-extern-tls-init -ffp-contract=off -pthread -Iemu -Iemu/include"
-g++ $flags -include nvcc.h -include cccl.h -isystem /usr/local/cuda-13.5/include/cccl -x c++ -E -DCUDA_EMULATOR_TRANSLATE_PTX program.cu -o in.ii
-python3 tools/inline_ptx.py in.ii -o out.ii
+g++ $flags -include nvcc.h -include cccl.h -isystem /usr/local/cuda-13.5/include/cccl -x c++ -E -DCUDA_EMULATOR_TRANSLATE_PTX -DCUDA_EMU_MARK_CONSTANTS program.cu -o in.ii
+python3 tools/constant_memory.py in.ii -o marked.ii
+python3 tools/inline_ptx.py marked.ii -o out.ii
 g++ $flags -w -O2 -c out.ii -o program.o
 g++ -pthread program.o $(python3 tools/shared_memory.py program.o) -lcuda_emulator_sim -ldl -o program
 ```
 
 `cccl.h` comes behind `nvcc.h` and before everything of CCCL. The [translation](INLINE_PTX.md) is needed because CUB has PTX of its own, and a statement that
-it does not know stops when a kernel comes to it. Launches of your own with `<<<…>>>` are written [as elsewhere](CUDA_SCOPE.md).
+it does not know stops when a kernel comes to it. The [marks of constant memory](../tools/constant_memory.py) let `cuda::device::is_address_from`, `__isConstant` and the conversions of `<cuda/memory>` find `__constant__` variables, as on a GB10; without `-DCUDA_EMU_MARK_CONSTANTS` a `__constant__` variable does not compile here. Launches of your own with `<<<…>>>` are written [as elsewhere](CUDA_SCOPE.md).
 
 ## How it works
 

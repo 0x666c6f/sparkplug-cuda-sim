@@ -37,8 +37,9 @@ def build(work, part, changes=(), source=HERE / 'algorithms.cu'):
             (root / file).write_text(text.replace(old, new))
     emu = [f'-I{root / "emu"}', f'-I{root / "emu/include"}']
     run(cxx, *FLAGS, *emu, '-include', 'nvcc.h', '-include', 'cccl.h', '-isystem', cccl, '-x', 'c++', '-E', '-P', '-DCUDA_EMULATOR_TRANSLATE_PTX', f'-DCCCL_PART={part}',
-        source, '-o', work / 'in.ii', check=True)
-    run(sys.executable, '-IB', root / 'tools/inline_ptx.py', work / 'in.ii', '-o', work / 'out.ii', check=True, stdout=subprocess.DEVNULL)
+        '-DCUDA_EMU_MARK_CONSTANTS', source, '-o', work / 'in.ii', check=True)
+    run(sys.executable, '-IB', root / 'tools/constant_memory.py', work / 'in.ii', '-o', work / 'marked.ii', check=True)
+    run(sys.executable, '-IB', root / 'tools/inline_ptx.py', work / 'marked.ii', '-o', work / 'out.ii', check=True, stdout=subprocess.DEVNULL)
     run(cxx, *FLAGS, *emu, f'-O{opt}', '-c', work / 'out.ii', '-o', work / 'one.o', check=True)
     names = run(sys.executable, '-IB', root / 'tools/shared_memory.py', work / 'one.o', stdout=subprocess.PIPE, text=True, check=True).stdout.split()
     run(cxx, '-pthread', *names, work / 'one.o', Path(library).resolve(), '-ldl', '-latomic', '-o', work / 'program', check=True)
