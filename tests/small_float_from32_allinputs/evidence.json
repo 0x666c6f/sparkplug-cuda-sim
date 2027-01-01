@@ -1,0 +1,948 @@
+{
+ "gb10": {
+  "jobs": [
+   3168,
+   3169
+  ],
+  "class": "gate (through gb10-probe)",
+  "compiler": "nvcc 13.5 -arch=sm_121 -O2",
+  "identical": true,
+  "row_digest_file_sha256": "a250cacf2a50d3eb4da9e07398db9c962be6ccef66b340a6849ce263709da264",
+  "row_digest_file_bytes": 134217728,
+  "kept": "row digests only: each row hashed by the GPU thread that computes it; no result matrix written"
+ },
+ "results": {
+  "e4m3": {
+   "capture_sha256_of_65536_row_digests": "5a78b88b0b2d81f2cf9756fde07e76119e973a00a41a903eadc015b7a3380294",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e4m3_sat": {
+   "capture_sha256_of_65536_row_digests": "a8ab366f5c7d6afd7cf7b3a982ce997e0c560b228a4e1897bdc29a31ebb8a47a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e5m2": {
+   "capture_sha256_of_65536_row_digests": "ed6c107666ed3adf7a66a3841d1ee0bb7aebd9463c26427a751c2c3c3c103fc4",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e5m2_sat": {
+   "capture_sha256_of_65536_row_digests": "6018ac97e63136c477e2e0b5c29e4ca42de5510e80fe8f1083de993e739842a3",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m3_rn": {
+   "capture_sha256_of_65536_row_digests": "fcd20bdc73acb80c01f3d13e659c3f55362e92412d1797640267baab6d75c2bf",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m3_rz": {
+   "capture_sha256_of_65536_row_digests": "55e031bc782d72a228e07e703528b910e680f6d791fe0ab1f5299e43921b0a20",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m3_ru": {
+   "capture_sha256_of_65536_row_digests": "fe4ea54594c785a0812f435c03898749237a911563f2a6d08d0fd3a8dc7b9fd5",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m3_rd": {
+   "capture_sha256_of_65536_row_digests": "ff23e5b757b44925cbfc3867fde2465d429cbfa26340788b4d92f3c3bd15c608",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e3m2_rn": {
+   "capture_sha256_of_65536_row_digests": "7bdc6f28daf6bcea320192ba0d2192324b046e2ecac188cd58b55bcecbf8fd4a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e3m2_rz": {
+   "capture_sha256_of_65536_row_digests": "afbecdb80eeac592b5896ab5e9c3b107a1f8b08ac2a6a98e2c35f0f61a0a0a22",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e3m2_ru": {
+   "capture_sha256_of_65536_row_digests": "7ad5e0aafef31ef406445a344dcc8aa6ab3f755d9a2da1c144babdea119e365a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e3m2_rd": {
+   "capture_sha256_of_65536_row_digests": "72dd2677f075ed68cb09109ee9787f01ce50d33d9c4fd7c42e12f16581d9a80c",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m1_rn": {
+   "capture_sha256_of_65536_row_digests": "d540c800807c865c6482e81590f93f75d931b27ae3160ceff7854fb57dc86a57",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m1_rz": {
+   "capture_sha256_of_65536_row_digests": "cbc0dd11ab222d17d9043059a72f3a0c3c5267ea9a28a477e2b3598355da1be6",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m1_ru": {
+   "capture_sha256_of_65536_row_digests": "bc4468bab2bffeb77804d8b0403942faa31f6c0fc68385a62d2e8bdfdd68de36",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e2m1_rd": {
+   "capture_sha256_of_65536_row_digests": "c5296f26f19cd708670825a7651ab827df2a013cde67f70dc295732e7276f0e7",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_rn": {
+   "capture_sha256_of_65536_row_digests": "bf71f3096f6bf5303dc0d7bfff8c2cd7390a39fb61885baec017df1d4c8dd139",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_rz": {
+   "capture_sha256_of_65536_row_digests": "57bc95cc98f0b07deabef7ddbd4cd9e81c9f6b8b2cca37b54f847003a7649a6a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_ru": {
+   "capture_sha256_of_65536_row_digests": "386553fb4a00a0840f90c25187dbefc1f3865cd3942e46a813975268c99dd71e",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_rd": {
+   "capture_sha256_of_65536_row_digests": "57bc95cc98f0b07deabef7ddbd4cd9e81c9f6b8b2cca37b54f847003a7649a6a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_sat_rn": {
+   "capture_sha256_of_65536_row_digests": "78ba4100b3d75a7ff93750c6773adf8d55ead380df282a3f9d67745443c0522a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_sat_rz": {
+   "capture_sha256_of_65536_row_digests": "2fea340692963bd0a1825e48213add5ab2bb418b972dc6ba61257c2a91c1d30d",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_sat_ru": {
+   "capture_sha256_of_65536_row_digests": "4df6524523062bc496bfff69d762acc40c156cc891ec825079cace7cec34ec72",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "e8m0_sat_rd": {
+   "capture_sha256_of_65536_row_digests": "2fea340692963bd0a1825e48213add5ab2bb418b972dc6ba61257c2a91c1d30d",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_rn": {
+   "capture_sha256_of_65536_row_digests": "4c86f63bf8a8ae1430297e2a8d7c65d00c7cc91f37371b5c4870532fdb38684f",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_rz": {
+   "capture_sha256_of_65536_row_digests": "c036f62ea505aa6e190093d22400ee8a32d846564fe3e4c4d0e98937bd80cfc8",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_ru": {
+   "capture_sha256_of_65536_row_digests": "18ab214886f1319274b5b0195fd0679c4e3b1beb524ebf5856285f9457e1eb0c",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_rd": {
+   "capture_sha256_of_65536_row_digests": "c036f62ea505aa6e190093d22400ee8a32d846564fe3e4c4d0e98937bd80cfc8",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_sat_rn": {
+   "capture_sha256_of_65536_row_digests": "aeab7aee068d93badf88be44f5f68c5fdbdcd1b86d8744fb9e24ed9fde950402",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_sat_rz": {
+   "capture_sha256_of_65536_row_digests": "f734efbd464c175b88ec181cd7f699d150941d006b737db708b0ce2b56231844",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_sat_ru": {
+   "capture_sha256_of_65536_row_digests": "100716f44e5301a678e6d64394b9c2d7379a963057d422d2927759a17d2b2f97",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ue5m3_sat_rd": {
+   "capture_sha256_of_65536_row_digests": "f734efbd464c175b88ec181cd7f699d150941d006b737db708b0ce2b56231844",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "x2_e4m3": {
+   "capture_sha256_of_65536_row_digests": "829a314a655111ca5a751afbdedb50fdde695da4c79c4265ce02687fb2b7d59e",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e4m3_sat": {
+   "capture_sha256_of_65536_row_digests": "7e936f1a84cb079c785b01dfa2310d2916c32a95cfcd5c1c8fc5ab94faa9a89b",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e5m2": {
+   "capture_sha256_of_65536_row_digests": "e8d84f6113469abe5be90518dbc58ff7c197b0a8fbbf9a373f978f1b975d9071",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e5m2_sat": {
+   "capture_sha256_of_65536_row_digests": "2d848621bf65ea2b54eb474ae50108cad7c549f5c3a2a9001ad78d44350504cf",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m3_rn": {
+   "capture_sha256_of_65536_row_digests": "660bc5a17cbea3430d9c9ec8eaf6f85bbed1ad6bf639964ad56186df20a5857e",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m3_rz": {
+   "capture_sha256_of_65536_row_digests": "fbe23200ff593127c908f103b23931c3d960d2b38eec7f1bee135ddd0399b8f1",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m3_ru": {
+   "capture_sha256_of_65536_row_digests": "d6591b9379455a0113a3294f60566be1689289198dc9c54f076c0b79eb4a3aec",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m3_rd": {
+   "capture_sha256_of_65536_row_digests": "0b6e2b0523cb5f6370367ad7cf521ea62d1e04b29f5865851163d0f284169999",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e3m2_rn": {
+   "capture_sha256_of_65536_row_digests": "5260624faf573c7be26ede9f1939a74dd8c374119cb2650b0f18a59f2235e45a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e3m2_rz": {
+   "capture_sha256_of_65536_row_digests": "8c756e31ec42026c04dba65c41ac7a78c6ea076cc17478bdaff72894d350179d",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e3m2_ru": {
+   "capture_sha256_of_65536_row_digests": "a6c54006be964678e9749cba80e0b180afe80ffefd4b7393ff7058cd34c9f1ac",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e3m2_rd": {
+   "capture_sha256_of_65536_row_digests": "3e720c832337bf69f643ac50ce052f1ac878767d6ce283d45872e2852c607681",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m1_rn": {
+   "capture_sha256_of_65536_row_digests": "c4ee607c89b79106b87ffaccdc57d92fe9ed353789a8513a1bcd32a1ce8afa7c",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m1_rz": {
+   "capture_sha256_of_65536_row_digests": "70f303bff33004e43390617ff37fde51cbf25d26620c01d048d4e2d6c6eec2b1",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m1_ru": {
+   "capture_sha256_of_65536_row_digests": "c7436015f11e421f30216369b3cba4d810e1ce79fbe9e7df1a755c313b739307",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e2m1_rd": {
+   "capture_sha256_of_65536_row_digests": "2917232ee5ad00a6b745cffacf9c5cac965388fe121f85c8fbe894b022d8a607",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_rn": {
+   "capture_sha256_of_65536_row_digests": "288a53e94c632a5d23f9b94f04c13ff9f56f13d0702d838654598bbeb59fcd0b",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_rz": {
+   "capture_sha256_of_65536_row_digests": "720d6fc6c6f95996ad382e0d0b922653caa8815d87660fb38cb3a397441207c9",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_ru": {
+   "capture_sha256_of_65536_row_digests": "b9e07444fb1861b551d0fd02b58af576f63a93c6aafff1fba9969d5e4f99c2e6",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_rd": {
+   "capture_sha256_of_65536_row_digests": "720d6fc6c6f95996ad382e0d0b922653caa8815d87660fb38cb3a397441207c9",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_sat_rn": {
+   "capture_sha256_of_65536_row_digests": "33c1615c4005e96687722e4c3ef32a9f775894ac2c142e06dacef9407a655cc3",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_sat_rz": {
+   "capture_sha256_of_65536_row_digests": "c906acb0cafc33f6d85f08e310895dc4412b7c2a06fb169b747457b169a462dd",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_sat_ru": {
+   "capture_sha256_of_65536_row_digests": "fa8f5e95a03214c12cd8913b2d2f19b8793338ca753ce79ff5ac8ccced505f50",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_e8m0_sat_rd": {
+   "capture_sha256_of_65536_row_digests": "c906acb0cafc33f6d85f08e310895dc4412b7c2a06fb169b747457b169a462dd",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_rn": {
+   "capture_sha256_of_65536_row_digests": "95eec49e02ac3099360d57f73d966daa12e1599b7762fbce495fe1de0a49349f",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_rz": {
+   "capture_sha256_of_65536_row_digests": "2894a7ec764dda9858432b6dec76048a8cd9483b030278e09476db20ea45457c",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_ru": {
+   "capture_sha256_of_65536_row_digests": "802e6977120fb66b3e3f4b685acdd381b2fdc4bdbb8723126c14c71738ae0cc4",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_rd": {
+   "capture_sha256_of_65536_row_digests": "2894a7ec764dda9858432b6dec76048a8cd9483b030278e09476db20ea45457c",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "not applicable (does not change it)",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_sat_rn": {
+   "capture_sha256_of_65536_row_digests": "b188b80e79e87d64976f0f25e35578751e1a5ab356c944a37ea7c037e72b5e9f",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_sat_rz": {
+   "capture_sha256_of_65536_row_digests": "57137ba5d08511e955b9b9b3a0b3e8975f9abcebfe545dbc9ac6441cc5d6e36a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_sat_ru": {
+   "capture_sha256_of_65536_row_digests": "061df588281b8e8a4cad6114d6de7b70e5353b814df49f2e37585cfdf1eabc0e",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "refused",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "x2_ue5m3_sat_rd": {
+   "capture_sha256_of_65536_row_digests": "57137ba5d08511e955b9b9b3a0b3e8975f9abcebfe545dbc9ac6441cc5d6e36a",
+   "gb10_jobs": [
+    3168,
+    3169
+   ],
+   "emulator_full_sweep": "equal, 4,294,967,296 words",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SAT": "refused",
+    "FAULT_ROUND": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  }
+ },
+ "opt_in_full_sweep": {
+  "command": "g++ -std=c++17 -O2 -Wall -Wextra -Werror -Iemu -Iemu/include -x c++ tests/small_float_from32_allinputs/allinputs.cu -x none -pthread -o allinputs; ./allinputs (a file with the line all) out.bin; cmp out.bin (the GB10 row digests)",
+  "equivalent_to": "python3 -IB tests/small_float_from32_allinputs/check.py full g++",
+  "results_equal": 64,
+  "row_digest_files_identical": true,
+  "exit_code": 0,
+  "seconds": 1154,
+  "host": "20 cores, aarch64, g++ 13, -O2, shared and loaded"
+ },
+ "opt_in_subset": {
+  "command": "python3 -IB tests/small_float_from32_allinputs/check.py subset g++",
+  "rows": 769,
+  "results_equal": 64,
+  "exit_code": 0,
+  "seconds": 18
+ },
+ "ctest": {
+  "test": "small_float_from32_allinputs",
+  "rows": 110,
+  "seconds_on_4_cores": {
+   "Debug": 14.9,
+   "Release": 16.7
+  },
+  "timeout": 50,
+  "controls": "FAULT_FLIP 64, FAULT_SAT 20, FAULT_ROUND 28, FAULT_LANES 32 results refused, each exactly the results it changes, on the 10 control rows"
+ },
+ "ctest_installed": {
+  "test": "small_float_from32_allinputs_installed",
+  "rows": "the 10 control rows",
+  "seconds_on_4_cores": {
+   "Debug": 14.0,
+   "Release": 8.8
+  },
+  "timeout": 45,
+  "controls": "all four, as above"
+ }
+}
