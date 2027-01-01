@@ -14,6 +14,13 @@ here before they were taken, and all were right.
 [check.py](check.py) wants all lines, and that one sample in place of several, and `normalizedCoords` 1 for 0, change as many lines as they must. [replay.cpp](replay.cpp) is the same program on the
 emulator, and [installed.py](installed.py) does it with an emulator that is installed and moved.
 
+**The boundaries of the limit**, as the 18 limits of `gb10.txt` have them: an odd limit is the even one under it, 14 and 15 are as 12, and from 16 on all are 16. Two wrong boundaries must be noticed:
+
+| Fault (`replay odd`, `replay cap`) | Lines that change, of 640 | Their limits |
+|---|---|---|
+| An odd limit under 16 is rounded up, not down | 236 | 1, 3, 5, 7, 9, 11, 15 (13 to 14 changes none) |
+| A limit from 16 on is 15 | 150 | 16, 17, 1000, 2^31, 2^32 - 1 |
+
 **Not measured**, so that they stop with "a gradient read with maxAnisotropy over 1 is not there": resource views and cubemaps without normalized coordinates.
 
 ```

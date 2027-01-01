@@ -1,8 +1,11 @@
-"""check.py REPLAY: several samples from texels of one, two and four channels give the digests of a GB10, and textures of another channel count do not."""
-import subprocess, sys
+"""check.py REPLAY: several samples from texels of one, two and four channels give the digests of a GB10, and textures of another channel count do not.
+Nor do those with a wrong boundary of maxAnisotropy: an odd limit under 16 rounded up, or a limit from 16 on taken as 15."""
+import re, subprocess, sys
 from pathlib import Path
 
 COUNTS = {'1': 320, '2': 320, '4': 160}
+# Lines that a wrong boundary of the limit changes, and their limits. The limits of the GB10 are 2, 3, 4, 6, 7, 8, 10, 12, 16 and 1000.
+BOUNDARIES = {'odd': (170, {'3', '7'}), 'cap': (131, {'16', '1000'})}
 
 
 def run(program, *args):
@@ -28,7 +31,12 @@ def main():
     # One channel for two and two for one: each such line changes, and none with four.
     if any((a != b) != (count != '4') for a, b, count in zip(other, golden, channels)):
         sys.exit('another number of channels goes unnoticed, or changes texels of four')
-    print(f'{len(golden)} lines of 512 reads like the GB10: ' + ', '.join(f'{n} of {count}' for count, n in COUNTS.items()) + ' channels')
+    limits = [re.search(r'(\d+)$', name.split('/')[5]).group(1) for name in names]
+    for way, (count, of) in BOUNDARIES.items():
+        moved = [n for n, (a, b) in enumerate(zip(run(sys.argv[1], way), golden)) if a != b]
+        if len(moved) != count or {limits[n] for n in moved} != of:
+            sys.exit(f'the wrong boundary {way} changes {len(moved)} lines, of limits ' + ' '.join(sorted({limits[n] for n in moved})))
+    print(f'{len(golden)} lines of 512 reads like the GB10: ' + ', '.join(f'{n} of {count}' for count, n in COUNTS.items()) + ' channels; an odd limit rounded up changes 170, a limit from 16 on taken as 15 131')
 
 
 if __name__ == '__main__':

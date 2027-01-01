@@ -1,5 +1,6 @@
 // texels.cu on the emulator, with the public headers of an installed one.
 //   replay normalized: normalizedCoords = 1 for 0.   replay one: one sample
+//   replay odd: an odd limit under 16 is rounded up, not down.   replay cap: a limit from 16 on is 15
 #define CUDA_EMU_ENABLE_TEXTURES
 #include <cuda_runtime.h>
 
@@ -26,7 +27,13 @@ Launch<A...> launch(void (*kernel)(A...), int n) { return {kernel, n}; }
 #define LAUNCH(call, n) launch(call, n)
 static std::string wrong;
 #define NORMALIZED(n) (wrong == "normalized" && !(n) ? 1 : n)
-#define LIMIT_OF(limit) (wrong == "one" ? 1 : limit)
+static unsigned limit_of(unsigned limit) {
+  if (wrong == "one") return 1;
+  if (wrong == "odd" && limit < 16 && limit % 2) return limit + 1;
+  if (wrong == "cap" && limit >= 16) return 15;
+  return limit;
+}
+#define LIMIT_OF(limit) limit_of(limit)
 #include "texels.cu"
 
 int main(int argc, char** argv) {
