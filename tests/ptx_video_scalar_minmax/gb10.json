@@ -1,0 +1,28 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  2863
+ ],
+ "build": "nvcc -std=c++17 -O3 -arch=sm_121a --fmad=false video_scalar_minmax.cu",
+ "runs": "two fresh processes, byte-identical",
+ "source": {
+  "video_scalar_minmax.cu": "59cc1a97e9fb8140569f2e5490b0cf620b93094c57cacd30983e1693ea0cb8cb"
+ },
+ "sha256": {
+  "video_scalar_minmax.out": "176c173b3b6ce53bc4df6195332d39b8cbeecbfeb3b88fa24cb082d6817395d7"
+ },
+ "mutants": {
+  "vmin.u32.u32.u32 as vmax.u32.u32.u32": 61342,
+  "vmin.u32.u32.u32.sat as vmin.s32.s32.s32.sat": 30715,
+  "vmin.s32.s32.s32 as vmin.u32.u32.u32": 30715,
+  "vmin.s32.s32.s32.sat as vmax.s32.s32.s32.sat": 61342,
+  "vmax.u32.u32.u32 as vmin.u32.u32.u32": 61342,
+  "vmax.u32.u32.u32.sat as vmax.s32.s32.s32.sat": 30715,
+  "vmax.s32.s32.s32 as vmax.u32.u32.u32": 30715,
+  "vmax.s32.s32.s32.sat as vmin.s32.s32.s32.sat": 61342,
+  "vshl.clamp as vshr.clamp": 2088,
+  "vshr.clamp as vshl.clamp": 2088,
+  "vmad with b and c swapped": 65360,
+  "vset.eq as vmin.u32": 65223
+ }
+}

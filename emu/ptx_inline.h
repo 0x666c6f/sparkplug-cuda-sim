@@ -45,6 +45,7 @@
 #include "ue8m0x2.h"
 #include "ptx_packed_integer.h"
 #include "ptx_tf32_narrow.h"
+#include "ptx_video_scalar_misc.h"
 #include "ptx_cvt_s2f6_scaled.h"
 #include "ptx_cvt_fp8_scaled.h"
 #include "ptx_cvt_fp6_scaled.h"

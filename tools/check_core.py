@@ -65,6 +65,7 @@ CORE |= {'emu/ptx_cvt_f64_short.h', 'emu/ptx_cvt_fp32_short.h', 'emu/ptx_cvt_sho
 CORE |= {'emu/ptx_bf16_fp8.h', 'emu/ptx_cvt_fp6_scaled.h', 'emu/ptx_cvt_fp8_scaled.h', 'emu/ptx_cvt_s2f6_expand_scale.h', 'emu/ptx_cvt_s2f6_scaled.h', 'emu/ptx_fp32_half_pair_rz.h', 'emu/ptx_fp46_half.h', 'emu/ptx_fp8_narrow.h', 'emu/ptx_fp_self.h', 'emu/ptx_packed_bf16_expand.h', 'emu/ptx_s2f6_decode.h', 'emu/ptx_tf32_narrow.h'}  # conversions from inline PTX
 CORE |= {'emu/ptx_gb10_smem.h', 'emu/ptx_packed_extrema.h', 'emu/ptx_packed_wrap.h'}  # packed integer arithmetic and special registers from inline PTX
 CORE.add('emu/ptx_mixed.h')  # add, sub and fma of FP16 or BF16 operands with an FP32 result from inline PTX
+CORE.add('emu/ptx_video_scalar_misc.h')  # scalar video min, max, clamped shifts, vmad and vset from inline PTX
 CORE.add('emu/include/mma.h')  # CUDA's warp matrix functions
 CORE |= {'emu/block_occupancy.cpp', 'emu/block_occupancy.h'}
 CORE |= {'emu/device_runtime.cpp', 'emu/include/cuda_device_runtime_api.h'}  # the device-side launch, as far as it goes

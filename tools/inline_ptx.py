@@ -1097,6 +1097,17 @@ def integer_conversions():
                 yield op, (dk + sk, fn)
 
 
+# Scalar video minimum, maximum, clamped shifts, multiply-add and compare on whole words, as a GB10 gives them
+# (tests/ptx_video_scalar_minmax).
+_VS = '::emu::ptx::video_scalar_misc::'
+for _op, _max in (('vmin', 'false'), ('vmax', 'true')):
+    for _t in ('u32', 's32'):
+        for _sat in ('', '.sat'):
+            SCALAR[f'{_op}.{_t}.{_t}.{_t}{_sat}'] = ('rrr', f'{_VS}minmax<{str(_t[0] == "s").lower()}, {_max}>')
+SCALAR.update({'vshl.u32.u32.u32.clamp': ('rrr', f'{_VS}shift_clamp<true>'), 'vshr.u32.u32.u32.clamp': ('rrr', f'{_VS}shift_clamp<false>'),
+               'vmad.u32.u32.u32': ('rrrr', f'{_VS}mad'), 'vset.u32.u32.eq': ('rrr', f'{_VS}set_eq')})
+
+
 # Byte and short integers use the low bits of the 16-bit inline register.
 for dest, reg, dtype in (('f32', 'f', 'float'), ('f64', 'd', 'double')):
     for source, stype in (('s8', '::int8_t'), ('u8', '::uint8_t'),
