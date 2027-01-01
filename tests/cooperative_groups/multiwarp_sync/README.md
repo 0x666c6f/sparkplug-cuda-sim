@@ -93,3 +93,12 @@ exercise lane divergence or the production scheduler.
   the scheduler and shared-memory race checker. Do not grant ordering to
   other tiles. Replay all 6,144 retained reads and preserve the stale-read
   and conflated-generation detections.
+
+## Installed replay
+
+Configure this directory as a standalone CMake project with
+`CMAKE_PREFIX_PATH` set to the relocated emulator install. Build the
+consumer and run CTest. The C++ replay uses the installed simulator
+for the per-tile CPU harness and its stale-read control. The sibling
+reference CTest uses the same capture and conflated-generation control
+as the in-tree test. It runs in Python independently of the package.
