@@ -2043,7 +2043,9 @@ if(BUILD_TESTING)
     # libcu++ with CCCL's FP16 and BF16 support on, behind nvcc.h: limits, classes and bit casts of __half and __nv_bfloat16, four builds at a time.
     add_test(NAME libcudacxx_extended_float COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_extended_float/check.py"
       "${CMAKE_CXX_COMPILER}" $<TARGET_FILE:cuda_emulator_sim> "${CUDA_EMULATOR_LIBCUDACXX}")
-    set_tests_properties(libcudacxx_extended_float PROPERTIES TIMEOUT 180 PROCESSORS 4)
+    add_test(NAME libcudacxx_extended_float_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_extended_float/check.py" --installed
+      "${CMAKE_CXX_COMPILER}" "${CMAKE_BINARY_DIR}" "$<CONFIG>" "${CUDA_EMULATOR_LIBCUDACXX}") # the same from the package, moved, and no header of this tree
+    set_tests_properties(libcudacxx_extended_float libcudacxx_extended_float_installed PROPERTIES TIMEOUT 180 PROCESSORS 4)
 
     set(libcudacxx_bit_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_bit/check.py")
     foreach(target libcudacxx_bit libcudacxx_bit_wrong_value)
