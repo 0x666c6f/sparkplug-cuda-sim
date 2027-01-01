@@ -1971,7 +1971,10 @@ if(BUILD_TESTING)
     add_test(NAME libcu_wait COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcu_wait/check.py" replay "${CMAKE_CXX_COMPILER}" $<TARGET_FILE:cuda_emulator_sim> "${CUDA_EMULATOR_LIBCUDACXX}")
     add_test(NAME libcu_wait_races COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcu_wait/check.py" races "${CMAKE_CXX_COMPILER}" $<TARGET_FILE:cuda_emulator_sim> $<TARGET_FILE:cuda_emulator_races>
       "${CUDA_EMULATOR_LIBCUDACXX}")
-    set_tests_properties(libcu_wait libcu_wait_races PROPERTIES TIMEOUT 420)
+    add_test(NAME libcu_wait_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcu_wait/check.py" installed
+      "${CMAKE_CXX_COMPILER}" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>" "${CUDA_EMULATOR_LIBCUDACXX}"
+      "${CMAKE_INSTALL_INCLUDEDIR}" "${CMAKE_INSTALL_LIBDIR}" "$<TARGET_FILE_NAME:cuda_emulator_sim>")
+    set_tests_properties(libcu_wait libcu_wait_races libcu_wait_installed PROPERTIES TIMEOUT 420)
 
     set(libcudacxx_pcg_discard_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_pcg_discard/check.py")
     foreach(target libcudacxx_pcg_discard libcudacxx_pcg_discard_wrong_state)

@@ -3,7 +3,9 @@
 python3 -IB check.py digests FOLDER                   their digests, for gb10.json
 python3 -IB check.py replay CXX LIBRARY LIBCUDACXX [CORE]  the emulator, whose headers are in emu or in CORE
 python3 -IB check.py races CXX LIBRARY RACES_LIBRARY LIBCUDACXX  under the race check: the launches as they are, and three mistakes
-python3 -IB check.py header CXX LIBRARY                the emulator's header with a stand-in for libcu++"""
+python3 -IB check.py header CXX LIBRARY                the emulator's header with a stand-in for libcu++
+python3 -IB check.py installed CXX BUILD CONFIG LIBCUDACXX INCLUDEDIR LIBDIR LIBRARY_NAME
+                                                       replay from a relocated installation"""
 import array, concurrent.futures, hashlib, json, os, pathlib, re, resource, shutil, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; EMU = HERE.parents[1] / "emu"; HEADER = "cuda/std/__thread/threading_support.h"; FULL = 0xFFFFFFFF
 KINDS = ["atomic", "latch", "semaphore", "barrier"]; SHAPES = [(1, 32), (3, 96), (2, 256)]; ROUNDS = 3; CASES = [(k, s) for k in range(4) for s in range(3)]
@@ -123,10 +125,23 @@ def replay(cxx, library, libcu, core=EMU):
     print(f"{len(CASES)} launches as on a GB10 in {len(ORDERS)} orders, one block at a time and 3 together, at -O0 and -O3; up to {most:.0%} of the lanes had to wait\nwithout a publisher each stops with a message; waiters that go on at once, the emulator without its header, and that header without the sleep, are noticed")
 
 
+def installed(cxx, build, config, libcu, includedir, libdir, library_name):
+    with tempfile.TemporaryDirectory(prefix="libcu-wait-install-") as directory:
+        work = pathlib.Path(directory)
+        first = work / "first"
+        moved = work / "moved"
+        subprocess.run(["cmake", "--install", build, "--config", config, "--prefix", first], check=True)
+        first.rename(moved)
+        core = moved / includedir / "cuda-emulator"
+        library = moved / libdir / library_name
+        replay(cxx, library, libcu, core)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "replay": replay(*sys.argv[2:])
     elif sys.argv[1] == "races": races(*sys.argv[2:])
     elif sys.argv[1] == "header": header(*sys.argv[2:])
+    elif sys.argv[1] == "installed": installed(*sys.argv[2:])
     else:
         data = {(k, s): (pathlib.Path(sys.argv[2]) / f"{k}.{s}").read_bytes() for k, s in CASES}
         if sys.argv[1] == "digests": print(json.dumps({f"{KINDS[k]} {s}": hashlib.sha256(d).hexdigest() for (k, s), d in data.items()}, indent=1))

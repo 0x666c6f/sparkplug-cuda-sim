@@ -9,3 +9,5 @@
 - **A publisher that releases before it writes** goes unseen in a plain run, as a lane runs until it waits. `libcu_wait_races` runs the launches under the race check: the twelve are exact, and with this mistake each stops with a data race.
 
 The work is done by [one header](../../emu/include/cuda/std/__thread/threading_support.h) in front of libcu++. `libcu_wait` needs `CUDA_EMULATOR_LIBCUDACXX`, the `include/cccl` of a toolkit. `libcu_wait_header` tries the header with a stand-in and needs nothing.
+
+`libcu_wait_installed` repeats the replay and its controls with the headers and simulator archive from a relocated package.
