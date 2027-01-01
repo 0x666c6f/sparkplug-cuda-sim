@@ -1432,6 +1432,28 @@ def atom_order_forms():
 ATOM_ORDER = atom_order_forms()
 
 
+def atom_order_spellings():
+    """The 1,284 other ptxas sm_121a-accepted spellings of the integer scalar forms of ATOM_ORDER (PTX ISA 9.5 Section 9.7.12), in global,
+    shared and shared::cta memory: .cluster scope, with or without .sem; .sem without a scope (the scope is .gpu); and a scope without .sem
+    (the order is .relaxed). Each is lowered as the form of ATOM_ORDER that it names; the emulator orders every scope alike, as one device
+    (.cluster is in it). atom: 23 operations and types x 12 x 3 spaces = 828; red: 19 x 8 x 3 = 456."""
+    table = {}
+    for (name, shape) in ATOM_ORDER.items():
+        kind, sem, scope, rest = name.split('.', 3)
+        if scope != 'gpu':
+            continue
+        sems = ('', sem) if sem == 'relaxed' else (sem,)
+        for s in sems:
+            for sc in ('', 'cta', 'cluster', 'gpu', 'sys'):
+                if s and sc in ('cta', 'gpu', 'sys') or not s and not sc:
+                    continue   # ATOM_ORDER has the first; the plain form without both is ATOM_SCALAR's
+                table['.'.join(x for x in (kind, s, sc, rest) if x)] = shape
+    return table
+
+
+ATOM_ORDER_SPELLINGS = atom_order_spellings()
+
+
 def local_ldst_forms():
     """All 156 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.8 plain/.volatile local ld/st forms."""
     table = {}
@@ -2193,7 +2215,7 @@ class Program:
         self.write(args[0], 'q', f'{fn}("{self.op}", {ptr}, {values})')
 
     def atom_order(self, args):
-        is_red, enum_name, vk, signed, shared, ord_expr = ATOM_ORDER[self.op]
+        is_red, enum_name, vk, signed, shared, ord_expr = ATOM_ORDER.get(self.op) or ATOM_ORDER_SPELLINGS[self.op]
         is_cas = enum_name == 'Cas'
         expected = 2 if is_red else (4 if is_cas else 3)
         require(len(args) == expected, f'expected {expected} operands for {self.op}')
@@ -3370,7 +3392,7 @@ class Program:
             self.bit_operation(args)
         elif op in GLOBAL_LDST and op not in CACHE:  # forms of CACHE keep their lowering
             self.global_ldst(args)
-        elif op in ATOM_ORDER:
+        elif op in ATOM_ORDER or op in ATOM_ORDER_SPELLINGS:
             self.atom_order(args)
         elif op in LOCAL_LDST:
             self.local_ldst(args)
