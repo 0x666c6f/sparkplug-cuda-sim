@@ -1589,6 +1589,12 @@ if(BUILD_TESTING)
   add_test(NAME inline_ptx_cache COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_cache/check.py"
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
   set_tests_properties(inline_ptx_cache PROPERTIES TIMEOUT 240)
+  add_test(NAME inline_ptx_relaxed_v4_store_aligned_installed COMMAND python3 -IB
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_relaxed_v4_store_aligned/check.py"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tools/inline_ptx.py" "${CMAKE_CXX_COMPILER}"
+    "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>" "${CMAKE_INSTALL_LIBDIR}" "${CMAKE_INSTALL_INCLUDEDIR}"
+    "$<TARGET_FILE_NAME:cuda_emulator_sim>")
+  set_tests_properties(inline_ptx_relaxed_v4_store_aligned_installed PROPERTIES TIMEOUT 120)
   add_test(NAME inline_ptx_generic_displacement COMMAND python3 -IB
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_generic_displacement/check.py"
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
