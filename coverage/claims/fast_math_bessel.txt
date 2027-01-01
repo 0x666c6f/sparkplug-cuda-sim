@@ -1,0 +1,10 @@
+fixture: tests/fast_math
+family: math-fp32
+state: gb10
+answers: bessel-13.5.txt
+cyl_bessel_i0f
+cyl_bessel_i1f
+j0f
+j1f
+y0f
+y1f

@@ -1,0 +1,7 @@
+# Each has two lines there, one for the sine and one for the cosine
+fixture: tests/fast_math
+family: math-fp32
+state: gb10
+answers: golden.txt
+sincosf
+sincospif

@@ -1,0 +1,30 @@
+cuGraphExecGetId	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuGraphGetId	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuGraphNodeGetContainingGraph	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuGraphNodeGetLocalId	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuGraphNodeGetToolsId	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointAddDevice	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointBindAddr	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointBindMem	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointCreate	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointDestroy	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointExport	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointGetLimits	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointIdRelease	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointIdReserve	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointImport	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointQuery	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuLogicalEndpointUnbind	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuMemGetLocationInfo	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuMemcpy3DWithAttributesAsync	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuMemcpyWithAttributesAsync	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuMulticastBindMem	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cuTensorMapSetAllocationClass	driver-13.0	cuGetProcAddress_v2(13050) gives no address on a GB10
+cudaGraphExecGetId	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver
+cudaGraphGetId	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver
+cudaGraphNodeGetContainingGraph	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver
+cudaGraphNodeGetLocalId	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver
+cudaGraphNodeGetToolsId	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver
+cudaMemGetLocationInfo	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver
+cudaMemcpy3DWithAttributesAsync	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver
+cudaMemcpyWithAttributesAsync	driver-13.0	a GB10 answers 36, cudaErrorCallRequiresNewerDriver

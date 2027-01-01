@@ -1,0 +1,78 @@
+# A call made wrong alone makes the replay of the bytes of a GB10 fail, but for barrier_arrive, which is checked with barrier_wait, and tiled_partition, which gives no data of its own
+fixture: tests/cooperative_groups
+family: groups
+state: gb10
+answers: collectives/scan-gb10.bin
+coalesced_group: all
+coalesced_group: any
+coalesced_group: ballot
+coalesced_group: match_all
+coalesced_group: match_any
+coalesced_group: meta_group_rank
+coalesced_group: meta_group_size
+coalesced_group: num_threads
+coalesced_group: shfl
+coalesced_group: shfl_down
+coalesced_group: shfl_up
+coalesced_group: size
+coalesced_group: thread_rank
+free function: binary_partition (of a coalesced group)
+free function: binary_partition (of a tile)
+free function: bit_and (operator)
+free function: bit_or (operator)
+free function: bit_xor (operator)
+free function: coalesced_threads
+free function: exclusive_scan
+free function: exclusive_scan (sum)
+free function: greater (operator)
+free function: group_size
+free function: inclusive_scan
+free function: inclusive_scan (sum)
+free function: invoke_one
+free function: invoke_one_broadcast (of a coalesced group)
+free function: invoke_one_broadcast (of a tile)
+free function: labeled_partition (of a coalesced group)
+free function: labeled_partition (of a tile)
+free function: less (operator)
+free function: plus (operator)
+free function: reduce
+free function: sync
+free function: this_thread
+free function: this_thread_block
+free function: thread_block_tile (forget the parent, 1 to 32)
+free function: thread_rank
+free function: tiled_partition (width at run time, of a block)
+free function: tiled_partition (width at run time, of a coalesced group)
+free function: tiled_partition (width at run time, of a thread_group)
+free function: tiled_partition (width in the type, 1 to 32)
+thread_block: barrier_arrive
+thread_block: barrier_wait
+thread_block: dim_threads
+thread_block: group_dim
+thread_block: group_index
+thread_block: num_threads
+thread_block: size
+thread_block: sync
+thread_block: thread_index
+thread_block: thread_rank
+thread_group: get_type
+thread_group: size
+thread_group: sync
+thread_group: thread_rank
+tile 1..32, parent erased: meta_group_rank
+tile 1..32, parent erased: meta_group_size
+tile 1..32: all
+tile 1..32: any
+tile 1..32: ballot
+tile 1..32: match_all
+tile 1..32: match_any
+tile 1..32: meta_group_rank
+tile 1..32: meta_group_size
+tile 1..32: num_threads
+tile 1..32: shfl
+tile 1..32: shfl_down
+tile 1..32: shfl_up
+tile 1..32: shfl_xor
+tile 1..32: size
+tile 1..32: sync
+tile 1..32: thread_rank

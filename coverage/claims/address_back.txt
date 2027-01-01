@@ -1,0 +1,11 @@
+fixture: tests/address_back
+family: simt
+state: gb10
+answers: golden.txt
+__cvta_generic_to_local
+__cvta_global_to_generic
+__cvta_local_to_generic
+__cvta_shared_to_generic
+syncthreads_and
+syncthreads_count
+syncthreads_or

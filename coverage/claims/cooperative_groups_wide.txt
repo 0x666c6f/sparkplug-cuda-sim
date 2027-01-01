@@ -1,0 +1,13 @@
+# sync, shfl, any and all of these tiles compile and stop when called: not listed
+fixture: tests/cooperative_groups
+family: groups
+state: gb10
+answers: multiwarp_tiles/multiwarp-gb10.bin
+free function: tiled_partition (width in the type, 64 and more)
+tile 64.., parent erased: meta_group_rank
+tile 64.., parent erased: meta_group_size
+tile 64..: meta_group_rank
+tile 64..: meta_group_size
+tile 64..: num_threads
+tile 64..: size
+tile 64..: thread_rank

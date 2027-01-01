@@ -1,0 +1,13 @@
+# One bit turned in the result of any of these gives another digest
+fixture: tests/fp6x2_e2m3_packed
+family: small-float-classes
+state: gb10
+answers: gb10.json
+__nv_fp6x2_e2m3()
+__nv_fp6x2_e2m3::operator __half2() const
+__nv_fp6x2_e2m3::operator __nv_bfloat162() const
+__nv_fp6x2_e2m3::operator float2() const
+explicit __nv_fp6x2_e2m3(__half2)
+explicit __nv_fp6x2_e2m3(__nv_bfloat162)
+explicit __nv_fp6x2_e2m3(double2)
+explicit __nv_fp6x2_e2m3(float2)

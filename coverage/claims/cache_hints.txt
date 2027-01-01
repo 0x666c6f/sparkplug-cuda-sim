@@ -1,0 +1,13 @@
+fixture: tests/cache_hints
+family: simt
+state: gb10
+answers: check.cpp
+__ldca
+__ldcg
+__ldcs
+__ldcv
+__ldlu
+__stcg
+__stcs
+__stwb
+__stwt

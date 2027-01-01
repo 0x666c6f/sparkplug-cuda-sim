@@ -1,0 +1,34 @@
+# One bit turned in the result of any of these gives another digest
+fixture: tests/fp6_e3m2_scalar
+family: small-float-classes
+state: gb10
+answers: gb10.json
+__nv_fp6_e3m2()
+__nv_fp6_e3m2::operator __half() const
+__nv_fp6_e3m2::operator __nv_bfloat16() const
+__nv_fp6_e3m2::operator bool() const
+__nv_fp6_e3m2::operator char() const
+__nv_fp6_e3m2::operator double() const
+__nv_fp6_e3m2::operator float() const
+__nv_fp6_e3m2::operator int() const
+__nv_fp6_e3m2::operator long int() const
+__nv_fp6_e3m2::operator long long int() const
+__nv_fp6_e3m2::operator short int() const
+__nv_fp6_e3m2::operator signed char() const
+__nv_fp6_e3m2::operator unsigned char() const
+__nv_fp6_e3m2::operator unsigned int() const
+__nv_fp6_e3m2::operator unsigned long int() const
+__nv_fp6_e3m2::operator unsigned long long int() const
+__nv_fp6_e3m2::operator unsigned short int() const
+explicit __nv_fp6_e3m2(__half)
+explicit __nv_fp6_e3m2(__nv_bfloat16)
+explicit __nv_fp6_e3m2(double)
+explicit __nv_fp6_e3m2(float)
+explicit __nv_fp6_e3m2(int)
+explicit __nv_fp6_e3m2(long int)
+explicit __nv_fp6_e3m2(long long int)
+explicit __nv_fp6_e3m2(short int)
+explicit __nv_fp6_e3m2(unsigned int)
+explicit __nv_fp6_e3m2(unsigned long int)
+explicit __nv_fp6_e3m2(unsigned long long int)
+explicit __nv_fp6_e3m2(unsigned short int)

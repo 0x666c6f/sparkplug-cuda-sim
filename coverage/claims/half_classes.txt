@@ -1,0 +1,99 @@
+# An -O0 build of check.cpp calls each of these
+fixture: tests/half_classes
+family: fp16-bf16-classes
+state: gb10
+answers: golden_half.txt
+__half & operator+=(__half &, const __half &)
+__half operator*(const __half &, const __half &)
+__half operator+(const __half &, const __half &)
+__half(__half_raw)
+__half(double)
+__half(float)
+__half(int)
+__half(long long)
+__half(long)
+__half(short)
+__half(unsigned int)
+__half(unsigned long long)
+__half(unsigned long)
+__half(unsigned short)
+__half2(__half, __half)
+__half2(__half2)
+__half2(__half2_raw)
+__half2::operator __half2_raw() const
+__half2::operator=(const __half2 &&)
+__half2::operator=(const __half2 &)
+__half2::operator=(const __half2_raw &)
+__half::operator __half_raw() const
+__half::operator __half_raw() const volatile
+__half::operator bool() const
+__half::operator char() const
+__half::operator float() const
+__half::operator int() const
+__half::operator long long() const
+__half::operator long() const
+__half::operator short() const
+__half::operator signed char() const
+__half::operator unsigned char() const
+__half::operator unsigned int() const
+__half::operator unsigned long long() const
+__half::operator unsigned long() const
+__half::operator unsigned short() const
+__half::operator=(const __half_raw &)
+__half::operator=(const __half_raw &) volatile
+__half::operator=(const double)
+__half::operator=(const float)
+__half::operator=(const int)
+__half::operator=(const long long)
+__half::operator=(const short)
+__half::operator=(const unsigned int)
+__half::operator=(const unsigned long long)
+__half::operator=(const unsigned short)
+__nv_bfloat16 & operator+=(__nv_bfloat16 &, const __nv_bfloat16 &)
+__nv_bfloat16 operator*(const __nv_bfloat16 &, const __nv_bfloat16 &)
+__nv_bfloat16 operator+(const __nv_bfloat16 &, const __nv_bfloat16 &)
+__nv_bfloat16(__nv_bfloat16_raw)
+__nv_bfloat16(double)
+__nv_bfloat16(float)
+__nv_bfloat16(int)
+__nv_bfloat16(long long)
+__nv_bfloat16(long)
+__nv_bfloat16(short)
+__nv_bfloat16(unsigned int)
+__nv_bfloat16(unsigned long long)
+__nv_bfloat16(unsigned long)
+__nv_bfloat16(unsigned short)
+__nv_bfloat162(__nv_bfloat16, __nv_bfloat16)
+__nv_bfloat162(__nv_bfloat162)
+__nv_bfloat162(__nv_bfloat162_raw)
+__nv_bfloat162::operator __nv_bfloat162_raw() const
+__nv_bfloat162::operator=(__nv_bfloat162 &&)
+__nv_bfloat162::operator=(const __nv_bfloat162 &)
+__nv_bfloat162::operator=(const __nv_bfloat162_raw &)
+__nv_bfloat16::operator __nv_bfloat16_raw() const
+__nv_bfloat16::operator __nv_bfloat16_raw() const volatile
+__nv_bfloat16::operator bool() const
+__nv_bfloat16::operator char() const
+__nv_bfloat16::operator float() const
+__nv_bfloat16::operator int() const
+__nv_bfloat16::operator long long() const
+__nv_bfloat16::operator long() const
+__nv_bfloat16::operator short() const
+__nv_bfloat16::operator signed char() const
+__nv_bfloat16::operator unsigned char() const
+__nv_bfloat16::operator unsigned int() const
+__nv_bfloat16::operator unsigned long long() const
+__nv_bfloat16::operator unsigned long() const
+__nv_bfloat16::operator unsigned short() const
+__nv_bfloat16::operator=(const __nv_bfloat16_raw &)
+__nv_bfloat16::operator=(const __nv_bfloat16_raw &) volatile
+__nv_bfloat16::operator=(const double)
+__nv_bfloat16::operator=(const float)
+__nv_bfloat16::operator=(int)
+__nv_bfloat16::operator=(long long)
+__nv_bfloat16::operator=(short)
+__nv_bfloat16::operator=(unsigned int)
+__nv_bfloat16::operator=(unsigned long long)
+__nv_bfloat16::operator=(unsigned short)
+explicit __half(__nv_bfloat16)
+explicit __nv_bfloat16(__half)

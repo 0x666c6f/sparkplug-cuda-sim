@@ -1,0 +1,6 @@
+# overloads.h lists each product. All overloads that compile are called: an -O0 build of check.cpp has the symbol of each
+fixture: tests/wmma
+family: wmma
+state: gb10
+answers: gb10.txt
+*

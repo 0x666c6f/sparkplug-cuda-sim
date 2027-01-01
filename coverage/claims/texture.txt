@@ -1,0 +1,6 @@
+# Case n reads with function n % 23
+fixture: tests/texture
+family: textures
+state: gb10
+answers: golden.txt
+*

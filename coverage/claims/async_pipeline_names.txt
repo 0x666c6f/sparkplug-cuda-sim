@@ -1,0 +1,15 @@
+# Those whose result is in the answers of the kernels copies80 and spaces. __nanosleep gives none
+fixture: tests/async_pipeline
+family: simt
+state: gb10
+answers: golden.txt
+__cvta_generic_to_global
+__isConstant
+__isGlobal
+__isLocal
+__isShared
+__nv_associate_access_property
+__nv_memcpy_async_shared_global_16
+__nv_memcpy_async_shared_global_4
+__nv_memcpy_async_shared_global_8
+clock64

@@ -1,0 +1,7 @@
+# A line for each type, from 4,096 calls of its make_ function
+fixture: tests/vector_types
+family: vectors
+state: gb10
+answers: golden.txt
+* make_*(*)
+dim3*

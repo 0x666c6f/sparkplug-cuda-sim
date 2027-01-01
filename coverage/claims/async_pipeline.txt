@@ -1,0 +1,36 @@
+# An -O0 build of check.cpp calls each of these
+fixture: tests/async_pipeline
+family: pipelines
+state: gb10
+answers: golden.txt
+__mbarrier_arrive
+__mbarrier_arrive_and_drop
+__mbarrier_init
+__mbarrier_inval
+__mbarrier_test_wait
+__mbarrier_test_wait_parity
+__mbarrier_token_pending_count
+__mbarrier_try_wait
+__mbarrier_try_wait_parity
+__pipeline_arrive_on
+__pipeline_commit
+__pipeline_memcpy_async
+__pipeline_wait_prior
+awbarrier::arrive
+awbarrier::arrive_and_drop
+awbarrier::arrive_and_wait
+awbarrier::timed_wait
+awbarrier::timed_wait_parity
+awbarrier::try_wait
+awbarrier::try_wait_parity
+awbarrier::wait
+init(awbarrier*, uint32_t)
+memcpy_async(T&, const T&, pipeline&)
+memcpy_async(T(*)[N], const T(*)[M], pipeline&)
+pipeline::arrive_on(awbarrier&)
+pipeline::commit
+pipeline::commit_and_wait
+pipeline::pipeline()
+pipeline::wait
+pipeline::wait_prior
+segment<N>(T*)

@@ -1,0 +1,34 @@
+# One bit turned in the result of any of these gives another digest
+fixture: tests/fp8_ue5m3_scalar
+family: small-float-classes
+state: gb10
+answers: gb10.json
+__nv_fp8_ue5m3()
+__nv_fp8_ue5m3::operator __half() const
+__nv_fp8_ue5m3::operator __nv_bfloat16() const
+__nv_fp8_ue5m3::operator bool() const
+__nv_fp8_ue5m3::operator char() const
+__nv_fp8_ue5m3::operator double() const
+__nv_fp8_ue5m3::operator float() const
+__nv_fp8_ue5m3::operator int() const
+__nv_fp8_ue5m3::operator long int() const
+__nv_fp8_ue5m3::operator long long int() const
+__nv_fp8_ue5m3::operator short int() const
+__nv_fp8_ue5m3::operator signed char() const
+__nv_fp8_ue5m3::operator unsigned char() const
+__nv_fp8_ue5m3::operator unsigned int() const
+__nv_fp8_ue5m3::operator unsigned long int() const
+__nv_fp8_ue5m3::operator unsigned long long int() const
+__nv_fp8_ue5m3::operator unsigned short int() const
+explicit __nv_fp8_ue5m3(__half)
+explicit __nv_fp8_ue5m3(__nv_bfloat16)
+explicit __nv_fp8_ue5m3(double)
+explicit __nv_fp8_ue5m3(float)
+explicit __nv_fp8_ue5m3(int)
+explicit __nv_fp8_ue5m3(long int)
+explicit __nv_fp8_ue5m3(long long int)
+explicit __nv_fp8_ue5m3(short int)
+explicit __nv_fp8_ue5m3(unsigned int)
+explicit __nv_fp8_ue5m3(unsigned long int)
+explicit __nv_fp8_ue5m3(unsigned long long int)
+explicit __nv_fp8_ue5m3(unsigned short int)

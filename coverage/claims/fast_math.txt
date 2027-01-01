@@ -1,0 +1,6 @@
+# Its two results are two lines there
+fixture: tests/fast_math
+family: fast-math
+state: gb10
+answers: golden.txt
+__sincosf

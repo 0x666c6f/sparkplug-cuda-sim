@@ -1,0 +1,13 @@
+# One bit turned in the result of any of these gives another digest
+fixture: tests/fp8x2_e8m0_packed
+family: small-float-classes
+state: gb10
+answers: gb10.json
+__nv_fp8x2_e8m0()
+__nv_fp8x2_e8m0::operator __half2() const
+__nv_fp8x2_e8m0::operator __nv_bfloat162() const
+__nv_fp8x2_e8m0::operator float2() const
+explicit __nv_fp8x2_e8m0(__half2)
+explicit __nv_fp8x2_e8m0(__nv_bfloat162)
+explicit __nv_fp8x2_e8m0(double2)
+explicit __nv_fp8x2_e8m0(float2)

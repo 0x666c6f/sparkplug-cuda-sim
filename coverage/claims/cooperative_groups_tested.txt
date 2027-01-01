@@ -1,0 +1,6 @@
+# The replay stays equal without this sync. CUDA 13.5 declares thread_group::num_threads and does not define it, so no GB10 can answer
+fixture: tests/cooperative_groups
+family: groups
+state: tested
+coalesced_group: sync
+thread_group: num_threads

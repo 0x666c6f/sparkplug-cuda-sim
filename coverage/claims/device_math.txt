@@ -1,0 +1,15 @@
+# By set: norm, order, ilogb, lround, lrint and fabs. ANSWER in cases.h has the names of each
+fixture: tests/device_math
+family: math-fp32
+state: gb10
+answers: golden.txt
+fabsf
+ilogbf
+jnf
+llrintf
+llroundf
+lrintf
+lroundf
+normf
+rnormf
+ynf

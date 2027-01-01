@@ -1,0 +1,5 @@
+fixture: tests/cluster
+family: clusters
+state: gb10
+answers: gb10.json
+__threadfence_cluster

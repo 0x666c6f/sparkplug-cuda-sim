@@ -1,0 +1,6 @@
+fixture: tests/named_barriers
+family: simt
+state: gb10
+answers: golden.h
+__barrier_sync
+__barrier_sync_count

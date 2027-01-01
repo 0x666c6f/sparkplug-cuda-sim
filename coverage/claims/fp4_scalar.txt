@@ -1,0 +1,34 @@
+# One bit turned in the result of any of these gives another digest
+fixture: tests/fp4_scalar
+family: small-float-classes
+state: gb10
+answers: gb10.json
+__nv_fp4_e2m1()
+__nv_fp4_e2m1::operator __half() const
+__nv_fp4_e2m1::operator __nv_bfloat16() const
+__nv_fp4_e2m1::operator bool() const
+__nv_fp4_e2m1::operator char() const
+__nv_fp4_e2m1::operator double() const
+__nv_fp4_e2m1::operator float() const
+__nv_fp4_e2m1::operator int() const
+__nv_fp4_e2m1::operator long int() const
+__nv_fp4_e2m1::operator long long int() const
+__nv_fp4_e2m1::operator short int() const
+__nv_fp4_e2m1::operator signed char() const
+__nv_fp4_e2m1::operator unsigned char() const
+__nv_fp4_e2m1::operator unsigned int() const
+__nv_fp4_e2m1::operator unsigned long int() const
+__nv_fp4_e2m1::operator unsigned long long int() const
+__nv_fp4_e2m1::operator unsigned short int() const
+explicit __nv_fp4_e2m1(__half)
+explicit __nv_fp4_e2m1(__nv_bfloat16)
+explicit __nv_fp4_e2m1(double)
+explicit __nv_fp4_e2m1(float)
+explicit __nv_fp4_e2m1(int)
+explicit __nv_fp4_e2m1(long int)
+explicit __nv_fp4_e2m1(long long int)
+explicit __nv_fp4_e2m1(short int)
+explicit __nv_fp4_e2m1(unsigned int)
+explicit __nv_fp4_e2m1(unsigned long int)
+explicit __nv_fp4_e2m1(unsigned long long int)
+explicit __nv_fp4_e2m1(unsigned short int)
