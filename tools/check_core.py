@@ -81,6 +81,7 @@ CORE.add('emu/include/cuda/ptx')  # the functions of <cuda/ptx>, from CUDA's own
 SYSTEM |= {'concepts', 'limits', 'tuple'}  # of cuda_tile.h
 CORE |= {'emu/ptx_wmma.h', 'emu/wmma_tile.h'}  # wmma.load, wmma.store and wmma.mma from inline PTX
 SYSTEM.add('time.h')  # clock_t, for clock()
+CORE.add('emu/include/cuda/std/__cmath/lerp.h')  # cuda::std::lerp with the GB10's fused steps
 CORE |= {'emu/include/cuda/__ptx/instructions/get_sreg.h', 'emu/include/cuda/__warp/lane_mask.h'}  # cuda::device::lane_mask
 SYSTEM.add('unwind.h')  # _Unwind_Backtrace, for lane_mask::all_active() call-site grouping
 SYSTEM.add('dlfcn.h')  # dlopen and dlsym, before driver_api.h of libcu++ gets the emulator's
