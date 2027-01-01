@@ -1,0 +1,22 @@
+malloc before: error 0, peek 0
+passing launch with arguments: error 0, peek 0
+sync before: error 0, peek 0
+failing launch: error 0, peek 0
+stream sync: error 710, peek 710
+device sync: error 710, peek 710
+get last error: error 710, peek 0
+get last error again: error 0, peek 0
+passing launch after: error 710, peek 710
+sync after: error 710, peek 710
+malloc after: error 710, peek 710
+memcpy after: error 710, peek 710
+stream create after: error 710, peek 710
+device count after: error 0, peek 710
+count 1
+reset: error 0, peek 710
+get last error after reset: error 710, peek 0
+malloc after reset: error 46, peek 46
+passing launch after reset: error 46, peek 46
+passing launch after reset with arguments: error 46, peek 46
+sync after reset: error 46, peek 46
+exit 0

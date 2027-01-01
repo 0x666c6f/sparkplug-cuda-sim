@@ -7,8 +7,10 @@
 #include "mma_gb10.h"
 #include "mma_int.h"
 #include "mxf4_emu.h"
+#include "runtime_state.h"
 
 #include <algorithm>
+#include <atomic>
 #include <condition_variable>
 #include <link.h>
 #include <map>
@@ -17,12 +19,50 @@
 #include <thread>
 #include <unordered_set>
 
+extern "C" [[noreturn]] void __assert_fail(const char*, const char*, unsigned int, const char*) noexcept;
+
 namespace emu {
+namespace rt {
+// Standalone scheduler clients link this file without the host runtime.
+extern cudaError_t record_error(cudaError_t) __attribute__((weak));
+
+static int device_asserted = 0;  // for all host threads, as a failed assert breaks the device
+void note_device_assert() { __atomic_store_n(&device_asserted, 1, __ATOMIC_RELEASE); }
+void clear_device_assert() { __atomic_store_n(&device_asserted, 0, __ATOMIC_RELEASE); }
+cudaError_t device_assert_error() { return __atomic_load_n(&device_asserted, __ATOMIC_ACQUIRE) ? cudaErrorAssert : cudaSuccess; }
+}  // namespace rt
+
 
 thread_local Block B;
 static thread_local std::vector<std::unique_ptr<Fiber>> fibers;
 static thread_local std::function<void()> kernel;
 static thread_local uint64_t launches = 0;
+static thread_local bool local_assertion_failed = false;
+
+/* A grid has one assertion state, including the host threads that run its blocks.
+ * The launching thread records the sticky runtime error after those threads join. */
+struct AssertionState {
+  std::atomic<bool> failed{false};
+  std::function<void()> cancel;
+};
+static thread_local AssertionState* assertion_state = nullptr;
+
+static bool assertion_failed() {
+  return assertion_state ? assertion_state->failed.load(std::memory_order_acquire) : local_assertion_failed;
+}
+
+struct AssertionGuard {
+  AssertionState state;
+  AssertionState* previous;
+  AssertionGuard() : previous(assertion_state) {
+    local_assertion_failed = false;
+    assertion_state = &state;
+  }
+  ~AssertionGuard() {
+    assertion_state = previous;
+    if (state.failed.load(std::memory_order_acquire)) rt::note_device_assert();
+  }
+};
 
 /* A grid of this host thread runs. B.cur does not tell it: the scheduler has no current lane when it lets go of the body of the launch before, whose
  * captures can have a destructor. */
@@ -48,6 +88,33 @@ constexpr size_t kGuard = 4096;
           f ? thread_number(*f) % 32u : 0u);
   fflush(stderr);
   abort();
+}
+
+extern "C" [[noreturn]] void device_assert(const char* assertion, const char* file, unsigned int line, const char* function) noexcept {
+  Fiber* const current = B.cur;
+  if (!current || current->state != RUN) __assert_fail(assertion, file, line, function);
+  /* Keep every runtime result in a local before calling printf: argument evaluation
+   * order is not a source of assertion metadata on x86. */
+  const char* const expression = assertion;
+  const char* const source = file;
+  const char* const where = function;
+  const unsigned int source_line = line;
+  const uint3 block = B.idx;
+  const uint3 thread = current->tid;
+  fprintf(stderr, "%s:%u: %s: block: [%u,%u,%u], thread: [%u,%u,%u] Assertion `%s` failed.\n",
+          source, source_line, where, block.x, block.y, block.z, thread.x, thread.y, thread.z, expression);
+  fflush(stderr);
+  if (assertion_state) {
+    assertion_state->failed.store(true, std::memory_order_release);
+    if (assertion_state->cancel) assertion_state->cancel();
+  } else {
+    local_assertion_failed = true;
+    rt::note_device_assert();
+  }
+  /* CCCL redeclares __assert_fail as noexcept.  Leave the fiber through the
+   * scheduler's existing jump buffer rather than throwing through that ABI. */
+  current->state = DONE;
+  _longjmp(B.scheduler, 1);
 }
 
 static bool untied_copies();
@@ -166,30 +233,38 @@ struct Turns {
     if (i >= n) stop("the function of emu::choose_turns chose a block that is not there");
     return live[i];
   }
-  void wait(uint32_t me) {
+  bool wait(uint32_t me) {
     std::unique_lock<std::mutex> held(lock);
-    wake[me].wait(held, [&] { return now == me; });
+    wake[me].wait(held, [&] { return now == me || assertion_failed(); });
+    return !assertion_failed();
   }
   void give(uint32_t to) {
     std::lock_guard<std::mutex> held(lock);
     now = to;
     wake[to].notify_one();
   }
+  void cancel() {
+    std::lock_guard<std::mutex> held(lock);
+    for (auto& cv : wake) cv.notify_all();
+  }
   /* Only the worker whose turn it is calls these, so what they change needs no lock but `now`. */
   void pass(uint32_t me) {
+    if (assertion_failed()) return;
     if (++since > limit)
       stop("no block of the launch ended within the limit of turns: blocks wait for each other in a cycle, or for one that has not started, or the limit of emu::blocks_together is too low");
     const uint32_t to = next();
-    if (to == me) return;
+    if (assertion_failed() || to == me) return;
     give(to);
     wait(me);
   }
   void leave(uint32_t me) {
+    if (assertion_failed()) return;
     live.erase(std::find(live.begin(), live.end(), me));
     if (!live.empty()) give(next());
   }
   /* A block of a cluster that can do nothing until another one does something. That one calls back(). */
   void park(uint32_t me) {
+    if (assertion_failed()) return;
     if (live.size() < 2) stop("no block of the launch can go on");
     leave(me);
     wait(me);
@@ -1708,13 +1783,17 @@ static bool active_groups(Fiber* const f[32]) {
 /* ENDS: all lanes are at a block barrier or have left. LOOKS: some wait and look again, and nothing else can go on. MEETS: all are at a barrier of the cluster or one with a number, which waits for other warps. */
 enum Step { ENDS, GOES, LOOKS, MEETS };
 static Step step_warp(uint32_t w) {
+  if (assertion_failed()) return ENDS;
   lanes_here = std::min(32u, block_threads() - 32u * w);
   Fiber* f[32];
   for (uint32_t i = 0; i < 32; i++) f[i] = fibers[w * 32 + i].get();
   const uint32_t first = draw(32), step = 2u * draw(16) + 1u;
   for (uint32_t i = 0; i < 32; i++) {
     Fiber* g = f[(first + i * step) & 31u];
-    if (g->state == RUN || g->state == LOOK) resume(g);
+    if (g->state == RUN || g->state == LOOK) {
+      resume(g);
+      if (assertion_failed()) return ENDS;
+    }
   }
 
   /* Finish every complete masked group. Distinct groups can be disjoint;
@@ -2238,6 +2317,29 @@ void atomic_put(void* word, const void* value, size_t bytes, uint32_t scope, int
 }
 
 namespace {
+/* An assertion abandons the other lanes as well as the failed one. Their saved
+ * contexts belong to the old kernel, so the next launch gets fresh contexts. */
+void reset_asserted_fibers() {
+  for (auto& fiber : fibers) {
+    fiber->started = false;
+    fiber->state = DONE;
+    fiber->fn = nullptr;
+    fiber->barrier = nullptr;
+    fiber->group = 0;
+    fiber->copies.clear();
+    fiber->lane = Lane{};
+    fiber->stack.reset();
+  }
+  stacks.clear();
+}
+
+bool abandon_asserted_block() {
+  if (!assertion_failed()) return false;
+  B.cur = nullptr;
+  reset_asserted_fibers();
+  return true;
+}
+
 /* One block from its start to its end, on this host thread. */
 void run_block(uint3 idx, uint32_t threads, WarpOrder& warp_order, std::vector<uint32_t>& order) {
   const uint32_t warps = warps_of(threads);
@@ -2267,6 +2369,7 @@ void run_block(uint3 idx, uint32_t threads, WarpOrder& warp_order, std::vector<u
   for (;;) {
     revived = false;
     warp_order.run(order);
+    if (abandon_asserted_block()) return;
     if (named_goes_on(threads) || cluster_waits(warps)) continue;
     named_stuck(threads);
     uint32_t waiting = 0, done = 0;
@@ -2334,6 +2437,8 @@ void run_together(uint32_t workers, BlockOrder& blocks, dim3 clusters, const dim
   const uint64_t count = launches;
   void* const races = races_launch ? races_shared() : nullptr;  // one for the launch: a race can be between two of its blocks
   Turns shared(workers, (launch.rng ^ 0xD1B54A32D192ED03ull) | 1u, together.limit);
+  AssertionState* const assertions = assertion_state;
+  if (assertions) assertions->cancel = [&shared] { shared.cancel(); };
   shared.choose = chooser;
   const std::function<bool(uint3)> preferred = which;  // the workers have a `which` of their own
   draw(1);  // the next launch gets other turns
@@ -2380,6 +2485,7 @@ void run_together(uint32_t workers, BlockOrder& blocks, dim3 clusters, const dim
   Grid* const grid = grid_of_launch;
   std::vector<std::pair<uintptr_t, size_t>> regions(workers);
   const auto work = [&, ready = &together.ready](uint32_t me) {
+    assertion_state = assertions;
     Region& mine = groups[me / size];
     const auto enter = [&]() -> uint3 {  // the block that this worker has in its region
       shape = mine.shape;
@@ -2429,13 +2535,18 @@ void run_together(uint32_t workers, BlockOrder& blocks, dim3 clusters, const dim
     worker = me;
     // The workers get ready one after the other. The last one starts the turns.
     shared.give(me + 1u < workers ? me + 1u : shared.next());
-    shared.wait(me);
+    if (!shared.wait(me)) {
+      abandon_asserted_block();
+      return;
+    }
     const auto others = [&] {
       for (uint32_t i = me - me % size, end = i + size; i < end; ++i)
         if (i != me) shared.back(i);
     };
     for (;;) {
+      if (abandon_asserted_block()) return;
       run_block(enter(), threads, warp_order, order);
+      if (abandon_asserted_block()) return;
       shared.since = 0;
       if (several_blocks) cluster_block_ended(*several_blocks);
       if (--mine.left) {
@@ -2459,14 +2570,16 @@ void run_together(uint32_t workers, BlockOrder& blocks, dim3 clusters, const dim
   try {
     for (uint32_t i = 0; i < workers; ++i)
       hosts.emplace_back([&, i] {
-        shared.wait(i);
-        work(i);
+        assertion_state = assertions;
+        if (shared.wait(i)) work(i);
+        else abandon_asserted_block();
       });
   } catch (const std::system_error&) {
     stop("no host thread for a block of emu::blocks_together");
   }
   shared.give(0);
   for (std::thread& host : hosts) host.join();
+  if (assertions) assertions->cancel = {};
   take_cluster = nullptr;
 }
 }  // namespace
@@ -2481,6 +2594,11 @@ void blocks_together(uint32_t blocks, std::function<void()> ready, uint64_t limi
 
 static void launch_grid(dim3 grid, dim3 dims, dim3 cluster_dims, size_t smem, std::function<void()> body, bool non_portable, dim3 preferred, bool meets = false) {
   const InGrid whole_launch;  // refuses a launch inside another one, before anything here changes
+  if (rt::device_assert_error() != cudaSuccess) {  // after a failed assert nothing runs (GPU gate 2659)
+    if (rt::record_error) (void)rt::record_error(cudaErrorAssert);
+    return;
+  }
+  AssertionGuard assertions;
   __atomic_store_n(&active_grid_id, __atomic_fetch_add(&next_grid_id, 1ULL, __ATOMIC_RELAXED), __ATOMIC_RELAXED);
   B.cur = nullptr;
   B.idx = {0, 0, 0};
@@ -2548,7 +2666,7 @@ static void launch_grid(dim3 grid, dim3 dims, dim3 cluster_dims, size_t smem, st
     if (more) return first = next(), true;
     return false;
   };
-  while (more) run_block(next(), threads, warp_order, order);
+  while (more && !assertion_failed()) run_block(next(), threads, warp_order, order);
   take_cluster = nullptr;
   B.idx = {grid.x, grid.y, grid.z};
 }

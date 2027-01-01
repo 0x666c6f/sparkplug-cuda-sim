@@ -236,6 +236,7 @@ template <class... K, class... A>
 inline int cudaLaunchKernelEx(const cudaLaunchConfig_t* config, void (*kernel)(K...), A&&... args) {
   static_assert(sizeof...(K) == sizeof...(A), "a launch passes one argument for each parameter");
   static_assert((std::is_trivially_copyable<K>::value && ...), "a kernel's parameters are plain values");
+  if (const cudaError_t broken = emu::rt::device_assert_error()) return int(emu::rt::record_error(broken));  // after a failed assert
   [&](K... given) {
     emu::launch_config(config, reinterpret_cast<const void*>(kernel), [&] { kernel(given...); });
   }(std::forward<A>(args)...);

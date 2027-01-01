@@ -1,0 +1,1 @@
+program.cu:8: void fails(int): block: [3,0,0], thread: [5,0,0] Assertion `threadIdx.x + blockIdx.x * 1000 != unsigned(n)` failed.

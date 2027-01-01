@@ -36,7 +36,7 @@ CORE = set("""
 """.split())  # a new file of the core is added here
 LICENSES = {'LICENSE', 'NOTICE', 'BSD-3-Clause-CUTLASS.txt'}
 SYSTEM.add('string_view')
-SYSTEM.update({'cerrno', 'cfenv', 'charconv'})  # PTX initializer parsing and rounding
+SYSTEM.update({'atomic', 'cerrno', 'cfenv', 'charconv', 'cassert'})  # launch assertion state, PTX parsing, rounding, and device assertions
 CORE |= {'emu/mma_forms.h', 'emu/mma_sync.cpp', 'emu/mma_sync.h'}  # matrix products by their PTX names
 CORE |= {'emu/function_parameters.cpp'}  # cudaFuncGetParamInfo for kernels of a loaded library
 CORE.add('emu/include/cooperative_groups/details/atomic_update.h')  # group reductions into cuda::atomic and cuda::atomic_ref

@@ -85,4 +85,22 @@ CUDA_EMU_SHUFFLES(unsigned long long)
 CUDA_EMU_SHUFFLES(float)
 CUDA_EMU_SHUFFLES(double)
 
+// Keep the libc declaration visible before redirecting later assert calls.
+extern "C" [[noreturn]] void __assert_fail(const char*, const char*, unsigned int, const char*) noexcept;
+
+namespace emu {
+extern "C" [[gnu::weak, noreturn]] void device_assert(const char*, const char*, unsigned int, const char*) noexcept;
+
+extern "C" [[noreturn]] inline void dispatch_assert(const char* assertion, const char* file, unsigned int line,
+                                                    const char* function) noexcept {
+  // Header-only users may link without the emulator runtime.
+  if (device_assert) device_assert(assertion, file, line, function);
+  ::__assert_fail(assertion, file, line, function);
+}
+}
+
+// CCCL can redeclare __assert_fail under NDEBUG, so redirect the name itself.
+#undef __assert_fail
+#define __assert_fail emu::dispatch_assert
+
 #endif

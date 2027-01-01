@@ -27,6 +27,12 @@ cudaError_t peek_last_error();
 cudaError_t take_last_error();
 void set_last_error(cudaError_t err);
 
+/* A failed assert in a kernel breaks the device for the process, as on a GB10: from then on launches and synchronizations give
+ * cudaErrorAssert, until cudaDeviceReset. The launch that failed still returns cudaSuccess; the error comes at the next synchronization. */
+void note_device_assert();
+cudaError_t device_assert_error();  // cudaErrorAssert after a failed assert, else cudaSuccess
+void clear_device_assert();         // cudaDeviceReset
+
 /* Ensures the emulated GB10 device and primary context are initialized on the calling thread. */
 cudaError_t ensure_initialized();
 int current_device();

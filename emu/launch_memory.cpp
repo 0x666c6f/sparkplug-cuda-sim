@@ -118,6 +118,7 @@ cudaError_t launch_basic(const void* func, dim3 grid, dim3 block, void** args,
     const auto status = emu::rt::validate_stream(stream);
     return record_error(status == cudaSuccess ? cudaErrorNotSupported : status);
   }
+  if (const cudaError_t broken = emu::rt::device_assert_error()) return record_error(broken);  // after a failed assert (GPU gate 2659)
   const auto invoke = func ? emu::BasicLaunchBinding::find(func) : nullptr;
   if (!invoke) return record_error(cudaErrorInvalidDeviceFunction);
   // The compiler's shared-memory adapter supplies this region when present.
