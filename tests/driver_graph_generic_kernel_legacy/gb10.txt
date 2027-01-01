@@ -1,0 +1,10 @@
+add: 0 1
+original: 0 1 32 0 1
+set: 0
+updated: 0 2 64 128 1
+bad geometry update: 1
+after refused update: 0 2 64 128 1
+wrong node type update: 1
+missing kernel add: 400 0
+duplicate edge add: 1 0
+node count: 0 2

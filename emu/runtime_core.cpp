@@ -10797,14 +10797,58 @@ CUresult CUDAAPI cuGraphMemFreeNodeGetParams(CUgraphNode hNode, CUdeviceptr* dpt
   return rt_to_cu(r);
 }
 
+static CUDA_KERNEL_NODE_PARAMS legacy_graph_kernel_params(const CUgraphNodeParams& node) {
+  // The legacy generic entry points use the same kernel payload layout as the
+  // typed v2 entry points. Read the union's object representation.
+  CUDA_KERNEL_NODE_PARAMS params{};
+  static_assert(sizeof(params) <= sizeof(node.asBytes));
+  const auto* bytes = reinterpret_cast<const unsigned char*>(&node);
+  memcpy(&params, bytes + offsetof(CUgraphNodeParams, asBytes), sizeof(params));
+  return params;
+}
+
+static bool driver_graph_kernel_geometry_valid(const CUDA_KERNEL_NODE_PARAMS& params) {
+  return params.gridDimX && params.gridDimY && params.gridDimZ &&
+         params.blockDimX && params.blockDimY && params.blockDimZ;
+}
+
+static CUresult validate_generic_graph_kernel_params(const CUgraphNodeParams& node,
+                                                      const CUDA_KERNEL_NODE_PARAMS& params) {
+  if (node.reserved0[0] || node.reserved0[1] || node.reserved0[2] || node.reserved2) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  if (!params.func && !params.kern) return CUDA_ERROR_INVALID_HANDLE;
+  if (!driver_graph_kernel_geometry_valid(params) || params.blockDimX > 1024 ||
+      params.blockDimY > 1024 || params.blockDimZ > 64) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  const uint64_t threads = uint64_t{params.blockDimX} * params.blockDimY * params.blockDimZ;
+  return threads <= 1024 ? CUDA_SUCCESS : CUDA_ERROR_INVALID_VALUE;
+}
+
 CUresult CUDAAPI cuGraphAddNode_v2(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
                                    const CUgraphEdgeData* dependencyData, size_t numDependencies,
                                    CUgraphNodeParams* nodeParams) {
-  (void)dependencyData;
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
   if (!phGraphNode || !nodeParams) return CUDA_ERROR_INVALID_VALUE;
   switch (nodeParams->type) {
+    case CU_GRAPH_NODE_TYPE_KERNEL: {
+      const auto params = legacy_graph_kernel_params(*nodeParams);
+      const auto status = validate_generic_graph_kernel_params(*nodeParams, params);
+      if (status != CUDA_SUCCESS) return status;
+      if (!dependencies && numDependencies != 0) return CUDA_ERROR_INVALID_VALUE;
+      if (dependencyData) {
+        const CUgraphEdgeData default_edge{};
+        for (size_t i = 0; i < numDependencies; ++i) {
+          if (memcmp(&dependencyData[i], &default_edge, sizeof(default_edge)) != 0) {
+            std::fprintf(stderr, "cuGraphAddNode: non-default kernel dependency data is unsupported\n");
+            return CUDA_ERROR_NOT_SUPPORTED;
+          }
+        }
+      }
+      return cuGraphAddKernelNode_v2(phGraphNode, hGraph, dependencies, numDependencies, &params);
+    }
     case CU_GRAPH_NODE_TYPE_EMPTY: return cuGraphAddEmptyNode(phGraphNode, hGraph, dependencies, numDependencies);
     case CU_GRAPH_NODE_TYPE_MEMCPY:
       return cuGraphAddMemcpyNode(phGraphNode, hGraph, dependencies, numDependencies, &nodeParams->memcpy.copyParams,
@@ -10907,6 +10951,12 @@ CUresult CUDAAPI cuGraphNodeSetParams(CUgraphNode hNode, CUgraphNodeParams* node
   if (ic != CUDA_SUCCESS) return ic;
   if (!hNode || !nodeParams) return CUDA_ERROR_INVALID_VALUE;
   switch (nodeParams->type) {
+    case CU_GRAPH_NODE_TYPE_KERNEL: {
+      const auto params = legacy_graph_kernel_params(*nodeParams);
+      const auto status = validate_generic_graph_kernel_params(*nodeParams, params);
+      if (status != CUDA_SUCCESS) return status;
+      return cuGraphKernelNodeSetParams_v2(hNode, &params);
+    }
     case CU_GRAPH_NODE_TYPE_MEMCPY: return cuGraphMemcpyNodeSetParams(hNode, &nodeParams->memcpy.copyParams);
     case CU_GRAPH_NODE_TYPE_MEMSET: {
       CUDA_MEMSET_NODE_PARAMS mp = {nodeParams->memset.dst, nodeParams->memset.pitch, nodeParams->memset.value,
@@ -16002,10 +16052,7 @@ CUresult CUDAAPI cuGraphAddKernelNode_v2(CUgraphNode* phGraphNode, CUgraph hGrap
   CUresult err = CUDA_SUCCESS;
   if (!cu_require_init_and_ctx(s, &ctx, &err)) return err;
   if (!phGraphNode || !nodeParams || (!nodeParams->func && !nodeParams->kern)) return CUDA_ERROR_INVALID_VALUE;
-  if (nodeParams->gridDimX == 0 || nodeParams->gridDimY == 0 || nodeParams->gridDimZ == 0 ||
-      nodeParams->blockDimX == 0 || nodeParams->blockDimY == 0 || nodeParams->blockDimZ == 0) {
-    return CUDA_ERROR_INVALID_VALUE;
-  }
+  if (!driver_graph_kernel_geometry_valid(*nodeParams)) return CUDA_ERROR_INVALID_VALUE;
   GraphNodeRecord* nr = nullptr;
   const cudaError_t r = graph_create_node_locked(s, hGraph, dependencies, nullptr, numDependencies,
                                                  CU_GRAPH_NODE_TYPE_KERNEL, &nr);
