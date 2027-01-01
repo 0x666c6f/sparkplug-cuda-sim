@@ -903,6 +903,27 @@ Texel whole_texel(const Texture& t, const TextureRead& r) {
 }
 } // namespace
 
+uint32_t texture_size(cudaTextureObject_t object, int axis, uint32_t level) {
+  const std::shared_ptr<const Texture> found = find(object);
+  if (!found) stop("a txq of a texture object that does not live");
+  const Texture& t = *found;
+  if (t.view.format) stop("a txq through a resource view is not there");
+  if (axis < 0 || axis > 2) stop("a txq of another side than width, height and depth");
+  const cudaResourceDesc& r = t.resource;
+  if (r.resType == cudaResourceTypeLinear) return level || axis ? 0 : uint32_t(r.res.linear.sizeInBytes / (t.format.channels * (t.format.bits / 8)));
+  if (r.resType == cudaResourceTypePitch2D) return level || axis == 2 ? 0 : uint32_t(axis ? r.res.pitch2D.height : r.res.pitch2D.width);
+  const cudaArray* a = nullptr;
+  if (r.resType == cudaResourceTypeArray) a = level ? nullptr : r.res.array.array;
+  else if (level < r.res.mipmap.mipmap->levels.size()) a = r.res.mipmap.mipmap->levels[level].get();
+  if (!a) return 0;
+  const cudaExtent& e = a->extent;
+  const bool layered = a->flags & cudaArrayLayered, cube = a->flags & cudaArrayCubemap;
+  if (axis == 0) return uint32_t(e.width);
+  if (axis == 1) return uint32_t(e.height ? e.height : layered ? e.depth : 1);
+  if (cube) return uint32_t(layered ? e.depth / 6 : 0);
+  return uint32_t(e.height ? e.depth : 0); // a layered 1D array has its layers as its height
+}
+
 Texel read_texture(cudaTextureObject_t object, const TextureRead& r) {
   const std::shared_ptr<const Texture> found = find(object);
   if (!found) stop("a read of a texture object that does not live");

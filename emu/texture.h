@@ -32,6 +32,12 @@ struct Texel {
 };
 /* The four registers of the instruction. A name that does not live stops the process. */
 Texel read_texture(cudaTextureObject_t object, const TextureRead& read);
+/* What txq.width, .height and .depth of PTX give (axis 0, 1, 2), and txq.level.* with `level`: the sides of that level of the array, as a GB10
+ * has them (tests/texture_queries). A 1D array is 1 high; the layers of a layered 1D array are its height and those of a layered 2D array its
+ * depth; a cubemap is 0 deep and a layered one as deep as its cubes; linear memory is its texels wide; a level that is not there is 0. */
+uint32_t texture_size(cudaTextureObject_t object, int axis, uint32_t level);
+/* istypep of PTX, which looks at the value alone: .texref is bit 61, .samplerref bit 62 and .surfref bit 63 (tests/texture_queries). */
+inline bool handle_is(uint64_t value, int kind) { return (value >> (61 + kind)) & 1; } // kind 0 texref, 1 samplerref, 2 surfref
 /* cudaMemcpy3D where one side or both are CUDA arrays. The runtime has checked the direction, and records the error. */
 cudaError_t copy_with_arrays(const cudaMemcpy3DParms* p);
 

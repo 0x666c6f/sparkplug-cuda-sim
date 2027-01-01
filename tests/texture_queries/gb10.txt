@@ -1,0 +1,87 @@
+0 2d/u8/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+1 2d/u8/normalized 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+2 2d/s8x2/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+3 2d/s8x2/normalized 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+4 2d/u8x4/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+5 2d/u8x4/normalized 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+6 2d/u16/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+7 2d/u16/normalized 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+8 2d/s16x4/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+9 2d/s16x4/normalized 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+10 2d/u32x2/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+11 2d/s32/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+12 2d/f16/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+13 2d/f16x4/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+14 2d/f32/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+15 2d/f32x2/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+16 2d/f32x4/element 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 modes/filter0/norm0/mode0 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+18 modes/filter0/norm0/mode1 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+19 modes/filter0/norm0/mode2 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+20 modes/filter0/norm0/mode3 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+21 modes/filter0/norm1/mode0 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+22 modes/filter0/norm1/mode1 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+23 modes/filter0/norm1/mode2 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+24 modes/filter0/norm1/mode3 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+25 modes/filter1/norm0/mode0 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+26 modes/filter1/norm0/mode1 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+27 modes/filter1/norm0/mode2 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+28 modes/filter1/norm0/mode3 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+29 modes/filter1/norm1/mode0 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+30 modes/filter1/norm1/mode1 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+31 modes/filter1/norm1/mode2 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+32 modes/filter1/norm1/mode3 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+33 shape/1d/norm0 64 1 0 64 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+34 shape/1d/norm1 64 1 0 64 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+35 shape/2d/norm0 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+36 shape/2d/norm1 25 b 0 25 b 0 0 0 0 0 0 0 0 0 0 0 0 0
+37 shape/3d/norm0 9 7 5 9 7 5 0 0 0 0 0 0 0 0 0 0 0 0
+38 shape/3d/norm1 9 7 5 9 7 5 0 0 0 0 0 0 0 0 0 0 0 0
+39 shape/layered1d/norm0 64 6 0 64 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+40 shape/layered1d/norm1 64 6 0 64 6 0 0 0 0 0 0 0 0 0 0 0 0 0
+41 shape/layered2d/norm0 10 8 5 10 8 5 0 0 0 0 0 0 0 0 0 0 0 0
+42 shape/layered2d/norm1 10 8 5 10 8 5 0 0 0 0 0 0 0 0 0 0 0 0
+43 shape/cubemap/norm0 8 8 0 8 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+44 shape/cubemap/norm1 8 8 0 8 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+45 shape/cubemap_layered/norm0 8 8 3 8 8 3 0 0 0 0 0 0 0 0 0 0 0 0
+46 shape/cubemap_layered/norm1 8 8 3 8 8 3 0 0 0 0 0 0 0 0 0 0 0 0
+47 shape/gather/norm0 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+48 shape/gather/norm1 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+49 shape/surface/norm0 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+50 shape/surface/norm1 10 8 0 10 8 0 0 0 0 0 0 0 0 0 0 0 0 0
+51 mipmap/2d_l3 40 20 0 40 20 0 20 10 0 10 8 0 0 0 0 0 0 0
+52 mipmap/2d_full 40 20 0 40 20 0 20 10 0 10 8 0 8 4 0 4 2 0
+53 mipmap/1d_l4 64 1 0 64 1 0 32 1 0 19 1 0 c 1 0 0 0 0
+54 mipmap/3d_l3 10 8 4 10 8 4 8 4 2 4 2 1 0 0 0 0 0 0
+55 mipmap/layered2d_l2 10 10 3 10 10 3 8 8 3 0 0 0 0 0 0 0 0 0
+56 mipmap/cube_l3 10 10 0 10 10 0 8 8 0 4 4 0 0 0 0 0 0 0
+57 mipmap/2d_odd 25 b 0 25 b 0 12 5 0 9 2 0 4 1 0 2 1 0
+58 linear/u8 fa0 0 0 fa0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+59 istypep/linear/u8 0 0 0
+60 linear/f32x4 fa 0 0 fa 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+61 istypep/linear/f32x4 0 0 0
+62 pitch2d/u8 14 9 0 14 9 0 0 0 0 0 0 0 0 0 0 0 0 0
+63 istypep/pitch2d/u8 0 0 0
+64 pitch2d/f32x4 14 9 0 14 9 0 0 0 0 0 0 0 0 0 0 0 0 0
+65 istypep/pitch2d/f32x4 0 0 0
+66 istypep/texture_object 0 0 0
+67 istypep/value/0000000000000000 0 0 0
+68 istypep/value/0000000000000001 0 0 0
+69 istypep/value/0000000000000002 0 0 0
+70 istypep/value/00000000000000ff 0 0 0
+71 istypep/value/0000000000000100 0 0 0
+72 istypep/value/00000000ffffffff 0 0 0
+73 istypep/value/0000000100000000 0 0 0
+74 istypep/value/1000000000000000 0 0 0
+75 istypep/value/2000000000000000 1 0 0
+76 istypep/value/4000000000000000 0 1 0
+77 istypep/value/8000000000000000 0 0 1
+78 istypep/value/6000000000000000 1 1 0
+79 istypep/value/a000000000000000 1 0 1
+80 istypep/value/7fffffffffffffff 1 1 0
+81 istypep/value/ffffffffffffffff 1 1 1
+82 istypep/value/fffffffffffffffe 1 1 1
+83 istypep/value/dfffffffffffffff 0 1 1
+84 istypep/value/bfffffffffffffff 1 0 1
+85 istypep/texture_object_with_bit_61 1 0 0
+86 end

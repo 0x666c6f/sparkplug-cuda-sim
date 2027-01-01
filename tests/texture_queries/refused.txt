@@ -1,0 +1,16 @@
+make 0
+width launch 0 sync 0 value 25
+height launch 0 sync 0 value b
+depth launch 0 sync 0 value 0
+channel_data_type launch 500 sync 0 value 5a5a5a5a
+channel_order launch 500 sync 0 value 5a5a5a5a
+normalized_coords launch 500 sync 0 value 5a5a5a5a
+array_size launch 500 sync 0 value 5a5a5a5a
+num_mipmap_levels launch 500 sync 0 value 5a5a5a5a
+num_samples launch 500 sync 0 value 5a5a5a5a
+force_unnormalized_coords launch 500 sync 0 value 5a5a5a5a
+filter_mode launch 500 sync 0 value 5a5a5a5a
+addr_mode_0 launch 500 sync 0 value 5a5a5a5a
+addr_mode_1 launch 500 sync 0 value 5a5a5a5a
+addr_mode_2 launch 500 sync 0 value 5a5a5a5a
+level.width launch 0 sync 0 value 0
