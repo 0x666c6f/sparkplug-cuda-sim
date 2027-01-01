@@ -33,7 +33,7 @@ struct LaunchConfiguration {
   cudaStream_t stream;
 };
 
-thread_local std::vector<LaunchConfiguration> launch_configurations;
+CUDA_EMU_OWN thread_local std::vector<LaunchConfiguration> launch_configurations;
 
 }  // namespace
 
@@ -63,7 +63,7 @@ extern "C" cudaError_t CUDARTAPI __cudaPopCallConfiguration(
 
 namespace emu {
 
-thread_local BasicLaunchBinding* BasicLaunchBinding::current_ = nullptr;
+CUDA_EMU_OWN thread_local BasicLaunchBinding* BasicLaunchBinding::current_ = nullptr;
 
 BasicLaunchBinding::BasicLaunchBinding(const void* kernel, Invoke invoke)
     : kernel_(kernel), invoke_(invoke), previous_(current_) {

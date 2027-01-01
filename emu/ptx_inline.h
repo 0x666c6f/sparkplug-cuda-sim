@@ -1019,7 +1019,7 @@ class Region {
  public:
   // Lifetime must enclose the PTX access. Regions from other suspended lanes
   // are intentionally invisible, even when those lanes use the same address.
-  Region(Space s, const void* p, uint64_t n, uint64_t offset = 0)
+  CUDA_EMU_UNSEEN Region(Space s, const void* p, uint64_t n, uint64_t offset = 0)
       : next(list), space(s), start(uintptr_t(p)), size(n), base(s == Space::global ? start : offset) {
     if (!lane || lane->state != RUN || !p || !n || n - 1 > UINT64_MAX - start ||
         n - 1 > UINT64_MAX - base || (s == Space::global && offset) ||
@@ -1037,7 +1037,7 @@ class Region {
   }
   Region(const Region&) = delete;
   Region& operator=(const Region&) = delete;
-  ~Region() {
+  CUDA_EMU_UNSEEN ~Region() {
     Region** at = &list;
     while (*at && *at != this) at = &(*at)->next;
     if (!*at || lane != B.cur) stop("inline PTX: binding left its lane");
@@ -1047,7 +1047,7 @@ class Region {
   // Ordinary globals can still be passed without bindings. Once bound,
   // both space and extent are known. An entry parameter is readable as a
   // global but is never a writable allocation.
-  static bool can_access(uint64_t a, unsigned bytes, bool write) {
+  CUDA_EMU_UNSEEN static bool can_access(uint64_t a, unsigned bytes, bool write) {
     if (!bytes) return true;
     if (!a || bytes - 1 > UINT64_MAX - a) return false;
     for (auto* r = list; r; r = r->next) {
@@ -1079,7 +1079,7 @@ class Region {
   // Generic/global atom and red may only target global memory (or CTA shared
   // memory when allow_shared is true). Local, constant, parameter, shared-guard,
   // and out-of-bounds Region accesses fail closed.
-  static bool can_atomic_access(uint64_t a, unsigned bytes, bool allow_shared) {
+  CUDA_EMU_UNSEEN static bool can_atomic_access(uint64_t a, unsigned bytes, bool allow_shared) {
     if (!bytes) return true;
     if (!a || bytes - 1 > UINT64_MAX - a) return false;
     for (auto* r = list; r; r = r->next) {
@@ -1093,7 +1093,7 @@ class Region {
     }
     return true;
   }
-  static const Region* find(uint64_t addr) {
+  CUDA_EMU_UNSEEN static const Region* find(uint64_t addr) {
     for (auto* r = list; r; r = r->next)
       if (r->lane == B.cur && addr - r->start < r->size) return r;
     return nullptr;
@@ -1108,7 +1108,7 @@ class Region {
     if (!has(s)) stop(invalid);
     return s == Space::global ? addr : base + (addr - start);
   }
-  static uint64_t generic(Space s, uint64_t addr, const char* invalid, unsigned bytes = 1) {
+  CUDA_EMU_UNSEEN static uint64_t generic(Space s, uint64_t addr, const char* invalid, unsigned bytes = 1) {
     for (auto* r = list; r; r = r->next) {
       if (r->lane != B.cur || !r->has(s)) continue;
       const uint64_t delta = addr - (s == Space::global ? r->start : r->base);
@@ -1385,7 +1385,8 @@ inline Vector<Reg, N> load_displaced_constant(uint64_t addr) {
 static inline uint8_t* shared(uint32_t addr, uint32_t size,
                               const char* invalid = "cp.async/ldmatrix: address outside the launch's shared memory") {
   const auto variable = [&] {
-    uint8_t* const p = variable_at(addr, size);
+    uint8_t* p = device_shared() ? nullptr : in_variable(addr, size, true);  // first one with a size of its own, which the race check knows
+    if (!p) p = variable_at(addr, size);
     if (!p) stop(invalid);
     return p;
   };
@@ -1578,7 +1579,10 @@ inline uint64_t direct_offset(SharedInput addr, uint64_t base, uint64_t size, ui
 }
 inline uint8_t* direct(SharedInput addr, uint32_t n, const char* invalid) {
   auto* const p = reinterpret_cast<uint8_t*>(uintptr_t(addr.host));
-  if (!in_shared(p) && uint32_t(addr.host) == addr.word && in_variables(p, n)) return p;
+  if (!in_shared(p) && uint32_t(addr.host) == addr.word) {
+    if (uint8_t* const variable = in_variable(addr.host, n)) return variable;  // with a size of its own, which the race check knows
+    if (in_variables(p, n)) return p;
+  }
   return B.sm + direct_offset(addr, uintptr_t(B.sm), B.sm_size, n, invalid);
 }
 // With emu::device_shared_addresses the full number is that of a device.
@@ -1598,13 +1602,13 @@ inline uint8_t* copy_dst(SharedInput addr, uint32_t n) {
 inline uint64_t* mbar_word(uint32_t addr, const char* op) {
   running_lane();
   auto* p = shared(addr, 8, op);
-  check_shared(p, 8, 8, op);
+  check_block(p, 8, 8, op);
   return reinterpret_cast<uint64_t*>(p);
 }
 inline uint64_t* mbar_place(SharedInput addr, const char* op) {
   running_lane();
   uint8_t* const p = direct(addr, 8, op);
-  check_shared(p, 8, 8, op);
+  check_block(p, 8, 8, op);
   return reinterpret_cast<uint64_t*>(p);
 }
 inline uint64_t* mbar_word(SharedInput addr, const char* op) { return mbar_place(on_host(addr), op); }
@@ -1751,7 +1755,7 @@ struct BlockReduction {
   uint32_t arrived, id, pending, result;
 };
 
-inline uint32_t rendezvous(BlockReduction& state, uint32_t id, uint32_t count,
+CUDA_EMU_UNSEEN inline uint32_t rendezvous(BlockReduction& state, uint32_t id, uint32_t count,
                            bool predicate, const char* error) {
   running_lane();
   if (id > 15 || count != block_threads() || (state.arrived && state.id != id)) stop(error);

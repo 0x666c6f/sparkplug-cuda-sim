@@ -44,7 +44,7 @@ class pipeline {
 namespace __pipeline_internal {
 /* `bytes` of which the first `given` come from the source, and the others are 0. By cp.async if it goes from global to shared memory. */
 __device__ inline void copy_unit(void* dst, const void* src, uint32_t bytes, uint32_t given) {
-  if (emu::in_shared(dst) && !emu::in_shared(src) && !emu::in_local(src)) return emu::copy_async_filled(dst, src, bytes, given);
+  if (emu::in_block(dst) && !emu::in_block(src) && !emu::in_local(src)) return emu::copy_async_filled(dst, src, bytes, given);
   if (((uintptr_t)dst | (uintptr_t)src) & (bytes - 1)) emu::stop("memcpy_async: an address is not aligned to the size of the copy");
   memcpy(dst, src, given);
   memset((char*)dst + given, 0, bytes - given);

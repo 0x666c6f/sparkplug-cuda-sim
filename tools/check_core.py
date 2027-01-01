@@ -85,6 +85,7 @@ CORE |= {'emu/include/cuda/__ptx/instructions/get_sreg.h', 'emu/include/cuda/__w
 SYSTEM.add('unwind.h')  # _Unwind_Backtrace, for lane_mask::all_active() call-site grouping
 SYSTEM.add('dlfcn.h')  # dlopen and dlsym, before driver_api.h of libcu++ gets the emulator's
 SYSTEM.add('new')  # std::bad_alloc when storing compiler launch configurations
+SYSTEM.update({'cxxabi.h', 'fcntl.h'})  # the names and sizes of `__shared__` variables, from the program's symbol table
 SYSTEM.update({'pthread.h', 'sched.h', 'semaphore.h'})  # those of libcu++'s threading_support.h, before the emulator gives sched_yield another meaning
 
 

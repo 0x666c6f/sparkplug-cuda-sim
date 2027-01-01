@@ -35,7 +35,7 @@ inline bool gives_a_row(const Rows& f, Rows::What what, const void* p) {
   if (f.refused) stop(f.refused);
   if (f.what != what) stop("ldmatrix, stmatrix and movmatrix by the name of another instruction");
   if (lane_number() >= uint32_t(f.addresses())) return false;
-  check_shared(p, size_t(f.bytes()), size_t(f.bytes()), what == Rows::load ? "ldmatrix: a row is outside shared memory or not aligned" : "stmatrix: a row is outside shared memory or not aligned");
+  check_block(p, size_t(f.bytes()), size_t(f.bytes()), what == Rows::load ? "ldmatrix: a row is outside shared memory or not aligned" : "stmatrix: a row is outside shared memory or not aligned");
   return true;
 }
 }  // namespace rows_detail

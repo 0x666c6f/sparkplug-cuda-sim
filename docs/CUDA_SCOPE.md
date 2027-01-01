@@ -980,13 +980,19 @@ completed block barriers, and actual participants of `__syncwarp(mask)` establis
 overlapping masks. A relaxed atomic operation does not order other memory, but [with fences](#fences-in-the-race-check) it does, and so do [release and acquire](#release-and-acquire-in-the-race-check). Two stores of the same value are a race too.
 `addr2line -i -e PROGRAM CODE` gives the reported code locations' lines if the file was compiled with `-g`.
 
+`cp.async`, `ldmatrix`, `stmatrix` and mbarriers take such a variable as well as the memory of the launch, and the check follows a copy into it until the wait ([test](../tests/fixed_array_copies/README.md)). All bytes must be in the variable. Where it ends is in the symbol table, so in a stripped program they stop ([test](../tests/copy_neighbors/README.md)). Bulk copies, multicasts and inline PTX atomics still take only the memory of the launch, and so does inline PTX with
+`emu::device_shared_addresses(true)` when it has 32 bits of an address.
+
+For a `__shared__` variable the message says `a data race in a __shared__ variable at byte N`, and `nm -C PROGRAM` lists the variable at or below N, among the thread-local ones. To the check every `thread_local` of the program that a lane uses is such a variable, as `__shared__` is
+that word here. So a lane must not write to a `thread_local` that only the host has a use for, such as a counter of a test.
+
 The check adds no wait, changes no value and leaves the order of the lanes as it is. On the path that a run takes, whether
 there is a race does not depend on the seed. Which pair of accesses is named first can. So can the message for a store to
 the source of another lane's `cp.async`: it is the one for a copy in flight, or a data race once that lane has waited.
 
 | Checked | Not checked |
 |---|---|
-| Loads, stores and copies in dynamic shared memory and explicitly registered global ranges | Unregistered global memory, and `__shared__` arrays with a size of their own |
+| Loads, stores and copies in dynamic shared memory, in `__shared__` variables with a size of their own, and in explicitly registered global ranges | Unregistered global memory, and such variables of a shared library |
 | `memcpy`, `memmove` and `memset`, also of a fixed size | Other library functions, such as `memcmp`. `__builtin_memcpy` and its like by that name, inline assembly, and functions marked `no_sanitize` |
 | The rows of `emu::ldmatrix_x4`, and the 16 of `emu::ldmatrix_x2`, each as a load by the lane that gives its address | What another function given to `emu::warp_op` loads |
 | `cp.async`, as a store where it is issued and one where the thread waits for it or has a barrier track it, in every build type | An ordered plain store between the two, which the wait overwrites |

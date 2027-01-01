@@ -21,6 +21,7 @@ inline void* row(const mma::Rows& f, uint32_t address) {
   if (lane_number() >= uint32_t(f.addresses())) return nullptr;
   const uint32_t offset = address - uint32_t(uintptr_t(B.sm));
   if (B.sm && offset < B.sm_size) return B.sm + offset;
+  if (uint8_t* const variable = in_variable(address, 1, true)) return variable;  // one with a size of its own, known to the race check
   void* const p = variable_at(address, 1);
   if (!p) stop("ldmatrix or stmatrix: an address outside the launch's shared memory");
   return p;

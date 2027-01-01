@@ -25,7 +25,7 @@
 // One site per expansion, one block at a time per host thread. Only the last
 // arrival publishes. It cannot publish again until every fiber read this vote.
 #define __syncthreads_or(predicate)                                        \
-  ([](int p) -> int {                                                      \
+  ([](int p) CUDA_EMU_UNSEEN -> int {                                      \
     static thread_local uint32_t arrived = 0;                              \
     static thread_local int pending = 0, result = 0;                       \
     if (!emu::B.cur || emu::B.cur->state != emu::RUN)                      \
@@ -45,7 +45,7 @@
 // the number of threads so far whose predicate is not zero. The last arrival publishes and
 // clears. The scheduler refuses other sites, missing threads and other generations.
 #define CUDA_EMU_BLOCK_VOTE(name, predicate, published)                    \
-  ([](int p) -> int {                                                      \
+  ([](int p) CUDA_EMU_UNSEEN -> int {                                      \
     static thread_local uint32_t arrived = 0;                              \
     static thread_local int pending = 0, result = 0;                       \
     if (!emu::B.cur || emu::B.cur->state != emu::RUN)                      \

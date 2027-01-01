@@ -63,9 +63,16 @@
 #undef gridDim
 #undef blockDim
 #undef blockIdx
-[[maybe_unused]] static thread_local const auto& gridDim = emu::B.grid;
-[[maybe_unused]] static thread_local const auto& blockDim = emu::B.dims;
-[[maybe_unused]] static thread_local const auto& blockIdx = emu::B.idx;
+[[maybe_unused]] CUDA_EMU_OWN static thread_local const auto& gridDim = emu::B.grid;
+[[maybe_unused]] CUDA_EMU_OWN static thread_local const auto& blockDim = emu::B.dims;
+[[maybe_unused]] CUDA_EMU_OWN static thread_local const auto& blockIdx = emu::B.idx;
+#ifdef CUDA_EMU_SHARED_RACES
+// The first use on a host thread makes them. The race check does that before a lane runs, or it would see the first lane write what all others read.
+[[gnu::used, gnu::section("emu_names")]] static void (*races_names)() = [] {
+  const volatile void* volatile made = &blockIdx;
+  (void)made;
+};
+#endif
 
 // The shuffles as functions with CUDA's own types and its default width, and not as the macros of cuda_builtins.h: a value of 8 or 16 bits becomes an int.
 // A value of 64 bits goes in two shuffles, as on a device. Those for FP16 and BF16 come with cuda_fp16.h and cuda_bf16.h, from fp16_family.h.

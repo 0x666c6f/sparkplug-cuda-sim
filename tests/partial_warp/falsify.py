@@ -27,7 +27,7 @@ FAULTS = {
     "the race check sees no rows of two matrices": (CORE, "races_rows(f, 16);", "(void)0;", {"a row stored by another lane, then read", "a row read, then stored by another lane"}),
     "it sees the rows of all lanes": (CORE, "races_rows(f, 16);", "races_rows(f, 32);", {"the row of a lane that gives none, stored"}),
     "the address of every lane is checked": ("cuda_emu.h", "  if (B.cur->tid.x % 32u < 16u) check_shared", "  check_shared", {"addresses of the other lanes that are none"}),
-    "no address is checked": ("cuda_emu.h", '  if (B.cur->tid.x % 32u < 16u) check_shared(p, 16, 16, "ldmatrix: a row is outside shared memory or not aligned");\n', "", {"a row that is not aligned", "a row outside"}),
+    "no address is checked": ("cuda_emu.h", '  if (B.cur->tid.x % 32u < 16u) check_block(p, 16, 16, "ldmatrix: a row is outside shared memory or not aligned");\n', "", {"a row that is not aligned", "a row outside"}),
 }
 
 

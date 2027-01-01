@@ -159,6 +159,10 @@ struct Copy {
   uint32_t bytes, group;
 };
 
+/* A function of these headers that uses a thread-local variable of its own. To the race check any other one is a `__shared__` variable of the kernel. */
+#define CUDA_EMU_UNSEEN __attribute__((no_sanitize("thread")))
+/* The same for a thread-local variable of the emulator: the race check leaves this section out. */
+#define CUDA_EMU_OWN __attribute__((section("emu_own")))
 enum State { RUN, WARP, BLOCK, DONE, LOOK }; /* LOOK: it saw that it has to wait, and looks again when others had a turn */
 
 struct Fiber {
@@ -292,6 +296,14 @@ inline void check_shared(const void* p, size_t n, size_t align, const char* what
   } else if ((uintptr_t)(q - B.sm) & (align - 1)) stop(what);
 }
 
+/* The bytes from here on in a `__shared__` variable of this block with a size of its own, or null. If they begin in one and end behind it, it stops. LOW: by the low 32 bits of the address. */
+uint8_t* in_variable(uint64_t address, size_t n, bool low = false);
+/* For instructions that take such a variable as well as the memory of the launch. */
+inline void check_block(const void* p, size_t n, size_t align, const char* what) {
+  const uintptr_t at = uintptr_t(p) - uintptr_t(B.sm);
+  if (at < B.sm_cap || !in_variable(uintptr_t(p), n) || (uintptr_t(p) & (align - 1))) check_shared(p, n, align, what);
+}
+
 /* In which memory an address is: that of the block, that of a lane, whose variables are on its stack, or else global memory. */
 inline bool in_shared(const void* p) { return uintptr_t(p) - uintptr_t(B.sm) < B.sm_cap; }
 bool in_local(const void* p);   // of any lane of this host thread, as a device answers: a pointer that another lane handed over is local too
@@ -396,7 +408,7 @@ void races_arrived();
 __attribute__((weak)) void races_store(const void* p, size_t n);
 
 inline void copy_async(void* dst, const void* src, uint32_t bytes) {
-  check_shared(dst, bytes, bytes, "cp.async: the destination is outside shared memory or not aligned");
+  check_block(dst, bytes, bytes, "cp.async: the destination is outside shared memory or not aligned");
   if ((uintptr_t)src & (bytes - 1)) stop("cp.async: the source is not aligned");
   if (races_store) races_store(dst, bytes);
   memset(dst, 0xA5, bytes);
@@ -532,7 +544,7 @@ inline T shuffle_down(uint32_t mask, T v, uint32_t o, int width) {
  * 16-byte rows of matrix r; quad g gets of each matrix word t of row g. */
 inline void ldmatrix_x4(uint32_t r[4], const void* p) {
   /* Check before yielding, while the current fiber is the lane supplying this row. */
-  check_shared(p, 16, 16, "ldmatrix: a row is outside shared memory or not aligned");
+  check_block(p, 16, 16, "ldmatrix: a row is outside shared memory or not aligned");
   const uint64_t a = (uint64_t)(uintptr_t)p;
   uint32_t in[2];
   memcpy(in, &a, 8);
@@ -541,7 +553,7 @@ inline void ldmatrix_x4(uint32_t r[4], const void* p) {
 /* The same with .x2: two matrices, whose rows lanes 0 to 15 give. The address of another lane is not looked at. */
 inline void ldmatrix_x2(uint32_t r[2], const void* p) {
   running_lane();
-  if (lane_number() < 16u) check_shared(p, 16, 16, "ldmatrix: a row is outside shared memory or not aligned");
+  if (lane_number() < 16u) check_block(p, 16, 16, "ldmatrix: a row is outside shared memory or not aligned");
   const uint64_t a = (uint64_t)(uintptr_t)p;
   uint32_t in[2];
   memcpy(in, &a, 8);
