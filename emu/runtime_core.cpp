@@ -764,6 +764,12 @@ struct VmmMappingRecord {
   uint64_t buffer_id = next_vmm_buffer_id();
 };
 
+// The access of the CPU to a mapping in host memory.
+struct VmmHostAccess {
+  CUmemAccess_flags flags = CU_MEM_ACCESS_FLAGS_PROT_NONE;
+  bool newest = false;  // it changed after the access of the device did
+};
+
 static constexpr size_t kVmmGranularity = 2u * 1024u * 1024u; /* GB10 measured: 2 MiB */
 static constexpr uintptr_t kDefaultMemPoolHandle = 0x40000u;
 
@@ -958,6 +964,7 @@ struct RuntimeState {
   std::map<std::pair<uint64_t, uint64_t>, CUmemGenericAllocationHandle> vmm_inodes;
   std::map<uintptr_t, VmmReservationRecord> vmm_reservations;
   std::map<uintptr_t, VmmMappingRecord> vmm_mappings;
+  std::map<uintptr_t, VmmHostAccess> vmm_host_access;  // by base, for mappings in host memory only
   std::map<CUgraph, GraphRecord> graphs;
   std::map<CUgraphNode, GraphNodeRecord> graph_nodes;
   std::map<CUgraphExec, GraphExecRecord> graph_execs;
@@ -1151,6 +1158,13 @@ struct RuntimeState {
     return nullptr;
   }
 
+  // The access of the CPU, if addr is in a mapping of host memory.
+  const VmmHostAccess* find_vmm_host_access_locked(uintptr_t addr) const {
+    const VmmMappingRecord* vm = find_vmm_mapping_locked(addr);
+    const auto it = vm ? vmm_host_access.find(vm->base) : vmm_host_access.end();
+    return it == vmm_host_access.end() ? nullptr : &it->second;
+  }
+
   VmmMappingRecord* find_vmm_mapping_mut_locked(uintptr_t addr) {
     if (addr == 0 || vmm_mappings.empty()) return nullptr;
     auto it = vmm_mappings.upper_bound(addr);
@@ -1321,6 +1335,7 @@ struct RuntimeState {
       if (kv.second.base && kv.second.size) munmap(reinterpret_cast<void*>(kv.second.base), kv.second.size);
     }
     vmm_mappings.clear();
+    vmm_host_access.clear();
     vmm_reservations.clear();
     for (auto& kv : vmm_handles) {
       if (kv.second.fd >= 0) close(kv.second.fd);
@@ -2872,6 +2887,13 @@ cudaError_t CUDARTAPI cudaPointerGetAttributes(struct cudaPointerAttributes* att
     }
     return cudaSuccess;
   }
+  if (const VmmHostAccess* host = s.find_vmm_host_access_locked(addr)) {
+    attributes->type = cudaMemoryTypeHost;
+    attributes->device = 0;
+    attributes->devicePointer = s.find_vmm_mapping_locked(addr)->access ? mut : nullptr;
+    attributes->hostPointer = host->flags ? mut : nullptr;
+    return cudaSuccess;
+  }
   if (s.find_host_reg_locked(addr) != nullptr) {
     attributes->type = cudaMemoryTypeHost;
     attributes->device = g_tls.current_device;
@@ -4396,6 +4418,16 @@ static CUresult query_vmm_ptr_attr_locked(const RuntimeState& s, const VmmReserv
 static CUresult query_ptr_attr_locked(const RuntimeState& s, void* data, CUpointer_attribute attr, CUdeviceptr ptr,
                                       bool allow_unregistered) {
   if (!data) return CUDA_ERROR_INVALID_VALUE;
+  if (const VmmHostAccess* host = s.find_vmm_host_access_locked(static_cast<uintptr_t>(ptr))) {
+    if (attr == CU_POINTER_ATTRIBUTE_MEMORY_TYPE) {
+      *static_cast<unsigned int*>(data) = CU_MEMORYTYPE_HOST;
+      return CUDA_SUCCESS;
+    }
+    if (attr == CU_POINTER_ATTRIBUTE_HOST_POINTER) {
+      *static_cast<CUdeviceptr*>(data) = host->flags ? ptr : 0;
+      return host->flags || allow_unregistered ? CUDA_SUCCESS : CUDA_ERROR_INVALID_VALUE;
+    }
+  }
   const uintptr_t addr = static_cast<uintptr_t>(ptr);
   const AllocRecord* rec = s.find_alloc_locked(addr);
   const HostRegRecord* reg = rec ? nullptr : s.find_host_reg_locked(addr);
@@ -6089,9 +6121,89 @@ CUresult CUDAAPI cuMemAddressFree(CUdeviceptr ptr, size_t size) {
   return CUDA_SUCCESS;
 }
 
+static bool vmm_host_location(const CUmemLocation& loc) {
+  return loc.type == CU_MEM_LOCATION_TYPE_HOST || loc.type == CU_MEM_LOCATION_TYPE_HOST_NUMA;
+}
+
+// Memory in the host. A GB10 has one NUMA node, and says so also for memory that was asked for with HOST.
+static CUresult vmm_create_in_host(CUmemGenericAllocationHandle* handle, size_t size, const CUmemAllocationProp& prop,
+                                   unsigned long long flags) {
+  const bool any_node = prop.location.type == CU_MEM_LOCATION_TYPE_HOST;
+  const unsigned int refused =
+      any_node ? ~0u : CU_MEM_HANDLE_TYPE_WIN32 | CU_MEM_HANDLE_TYPE_WIN32_KMT | CU_MEM_HANDLE_TYPE_FABRIC;
+  if ((!any_node && prop.location.id != 0) || (prop.requestedHandleTypes & refused) != 0) return CUDA_ERROR_INVALID_VALUE;
+  CUmemAllocationProp on_device = prop;  // all else is as for the device
+  on_device.requestedHandleTypes =
+      static_cast<CUmemAllocationHandleType>(prop.requestedHandleTypes & CU_MEM_HANDLE_TYPE_POSIX_FILE_DESCRIPTOR);
+  on_device.location.type = CU_MEM_LOCATION_TYPE_DEVICE;
+  on_device.location.id = 0;
+  const CUresult r = cuMemCreate(handle, size, &on_device, flags);
+  if (r != CUDA_SUCCESS) return r;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  CUmemLocation& loc = s.vmm_handles.at(*handle).prop.location;
+  loc.type = CU_MEM_LOCATION_TYPE_HOST_NUMA;
+  loc.id = 0;
+  return CUDA_SUCCESS;
+}
+
+static bool vmm_range_has_host_locked(const RuntimeState& s, uintptr_t base, size_t size) {
+  if (s.find_vmm_host_access_locked(base)) return true;
+  for (auto it = s.vmm_mappings.lower_bound(base); it != s.vmm_mappings.end() && it->first - base < size; ++it) {
+    if (s.vmm_host_access.count(it->first) != 0) return true;
+  }
+  return false;
+}
+
+// Mappings of host memory have one access for the device and one for the CPU, and each entry sets one of them. The
+// mappings get the whole list one after the other. Device memory has no access for the CPU, and ends the call.
+static CUresult vmm_set_access_with_host_locked(RuntimeState& s, uintptr_t base, size_t size, const CUmemAccessDesc* desc,
+                                                size_t count) {
+  if (!desc || count == 0 || (base % kVmmGranularity) != 0 || size == 0 || (size % kVmmGranularity) != 0 ||
+      size > UINTPTR_MAX - base) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  for (size_t i = 0; i < count; ++i) {
+    if (!vmm_host_location(desc[i].location) && !valid_device_location_cu(&desc[i].location)) return CUDA_ERROR_INVALID_VALUE;
+    if (desc[i].flags != CU_MEM_ACCESS_FLAGS_PROT_NONE && desc[i].flags != CU_MEM_ACCESS_FLAGS_PROT_READ &&
+        desc[i].flags != CU_MEM_ACCESS_FLAGS_PROT_READWRITE) {
+      return CUDA_ERROR_INVALID_VALUE;
+    }
+  }
+  const uintptr_t end = base + size;
+  std::vector<VmmMappingRecord*> range;
+  for (uintptr_t cur = base; cur < end; cur += range.back()->size) {
+    VmmMappingRecord* vm = s.find_vmm_mapping_mut_locked(cur);
+    if (!vm || vm->base != cur || vm->size > end - cur) return CUDA_ERROR_INVALID_VALUE;
+    range.push_back(vm);
+  }
+  for (VmmMappingRecord* vm : range) {
+    const auto it = s.vmm_host_access.find(vm->base);
+    VmmHostAccess* host = it == s.vmm_host_access.end() ? nullptr : &it->second;
+    for (size_t i = 0; i < count; ++i) {
+      const CUmemAccess_flags flags = desc[i].flags;
+      const bool for_host = vmm_host_location(desc[i].location);
+      if (for_host && !host) {
+        if (flags != CU_MEM_ACCESS_FLAGS_PROT_NONE) return CUDA_ERROR_NOT_SUPPORTED;
+        continue;
+      }
+      CUmemAccess_flags& access = for_host ? host->flags : vm->access;
+      if (access == flags) continue;
+      // The kernels and the CPU use the same address here, so it allows what either may do.
+      const unsigned other = for_host ? vm->access : host ? host->flags : 0u;
+      const auto both = static_cast<CUmemAccess_flags>(static_cast<unsigned>(flags) | other);
+      if (mprotect(reinterpret_cast<void*>(vm->base), vm->size, access_flags_to_prot(both)) != 0) return CUDA_ERROR_OPERATING_SYSTEM;
+      access = flags;
+      if (host) host->newest = for_host;
+    }
+  }
+  return CUDA_SUCCESS;
+}
+
 CUresult CUDAAPI cuMemCreate(CUmemGenericAllocationHandle* handle, size_t size, const CUmemAllocationProp* prop,
                              unsigned long long flags) {
   if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
+  if (handle && prop && vmm_host_location(prop->location)) return vmm_create_in_host(handle, size, *prop, flags);
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
@@ -6173,6 +6285,8 @@ CUresult CUDAAPI cuMemMap(CUdeviceptr ptr, size_t size, size_t offset, CUmemGene
   // GB10 supports mapping complete physical allocations at offset zero.
   if (offset != 0 || size != hit->second.size) return CUDA_ERROR_NOT_SUPPORTED;
 
+  s.vmm_host_access.erase(base);  // of a mapping that is gone
+  if (vmm_host_location(hit->second.prop.location)) s.vmm_host_access[base] = VmmHostAccess{};
   void* mapped = mmap(reinterpret_cast<void*>(base), size, PROT_NONE, MAP_SHARED | MAP_FIXED, hit->second.fd,
                       static_cast<off_t>(offset));
   if (mapped == MAP_FAILED) return CUDA_ERROR_OPERATING_SYSTEM;
@@ -6214,6 +6328,8 @@ CUresult CUDAAPI cuMemSetAccess(CUdeviceptr ptr, size_t size, const CUmemAccessD
   if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
+  const uintptr_t first = static_cast<uintptr_t>(ptr);
+  if (vmm_range_has_host_locked(s, first, size)) return vmm_set_access_with_host_locked(s, first, size, desc, count);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   const uintptr_t base = static_cast<uintptr_t>(ptr);
   if (base == 0 || size == 0 || (base % kVmmGranularity) != 0 || (size % kVmmGranularity) != 0 || !desc || count == 0) {
@@ -6263,6 +6379,15 @@ CUresult CUDAAPI cuMemGetAccess(unsigned long long* flags, const CUmemLocation* 
   if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
+  if (flags && location && vmm_host_location(*location)) {
+    if (const VmmHostAccess* host = s.find_vmm_host_access_locked(static_cast<uintptr_t>(ptr))) {
+      // A NUMA node has the access of the CPU. HOST has the one that changed last, or the other one if that is none.
+      const CUmemAccess_flags device = s.find_vmm_mapping_locked(static_cast<uintptr_t>(ptr))->access;
+      const bool cpu = location->type == CU_MEM_LOCATION_TYPE_HOST_NUMA || !device || (host->newest && host->flags);
+      *flags = static_cast<unsigned long long>(cpu ? host->flags : device);
+      return CUDA_SUCCESS;
+    }
+  }
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   // Outside of a reservation there are no flags. Memory of CUDA succeeds, other memory does not.
   const uintptr_t addr = static_cast<uintptr_t>(ptr);
