@@ -176,10 +176,12 @@ The words are [those of a GB10](../tests/ptx_texture/README.md), as in [C++](CUD
 
 ### Surface reads and writes
 
+A cache operator (`.ca`, `.cg`, `.cs`, `.cv` of a load, `.wb`, `.cg`, `.cs`, `.wt` of a store) changes no byte on a GB10. The translator takes these operators and any order of the modifiers, as ptxas does. See [the cache-operator tests](../tests/ptx_surface_cache/README.md).
+
 `suld.b` and `sust.b` work on the objects of [`emu::Surface`](CUDA_SCOPE.md#surface-object-access), without a switch: `.1d`, `.2d`, `.3d`, `.a1d` and `.a2d`, one, two or four numbers of 8 to 64 bits up to 16 bytes, with `.trap`, `.clamp` and `.zero`. Those are 330 names, and each
 moves [the bytes that a GB10 moves](../tests/ptx_surface/README.md). x counts bytes. A number of 8 bits may be in a register of 16 or 32 bits, and a read leaves 0 above it.
 
-These stop: `.a2d` on a cubemap, which `emu::Surface` has as a type of its own, and a name with another number of bytes than an element of the surface has. Refused by name: cache operators (`suld.b.2d.ca`), `sust.p`, `sured.p`, and `suq`. `emu::Surface` keeps no format.
+These stop: `.a2d` on a cubemap, which `emu::Surface` has as a type of its own, and a name with another number of bytes than an element of the surface has. Refused by name: `sust.p` and `sured.p`. `emu::Surface` keeps no format.
 
 `sured.b` works too, all 117 spellings that `ptxas` takes: `.add` of `.u32`, `.s32` and `.u64`, `.min` and `.max` of `.u32`, `.s32`, `.u64` and `.s64`, `.and` and `.or` of `.b32`, on
 `.1d`, `.2d` and `.3d`, with `.trap`, `.clamp` and `.zero`. Each is one atomic step on the element at byte x, with [the bytes that a GB10 has after it](../tests/ptx_surface_reduce/README.md):

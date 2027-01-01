@@ -560,10 +560,10 @@
 - Rl suq.channel_order.b32 %0, [%1];
 - Rl suq.array_size.b32 %0, [%1];
 - Rl suq.memory_layout.b32 %0, [%1];
-- Rlrr suld.b.2d.cg.b32.trap %0, [%1, {%2, %3}];
-- Rlrr suld.b.2d.ca.b32.trap %0, [%1, {%2, %3}];
-- lrrr sust.b.2d.cg.b32.trap [%0, {%1, %2}], %3;
-- lrrr sust.b.2d.wt.b32.trap [%0, {%1, %2}], %3;
++ Rlrr suld.b.2d.cg.b32.trap %0, [%1, {%2, %3}];
++ Rlrr suld.b.2d.ca.b32.trap %0, [%1, {%2, %3}];
++ lrrr sust.b.2d.cg.b32.trap [%0, {%1, %2}], %3;
++ lrrr sust.b.2d.wt.b32.trap [%0, {%1, %2}], %3;
 + Rlr suld.b.1d.b32.trap %0, [%1, %2];
 + Rlr suld.b.1d.b32.trap {%0}, [%1, {%2}];
 + Flrr suld.b.2d.b32.trap %0, [%1, {%2, %3}];

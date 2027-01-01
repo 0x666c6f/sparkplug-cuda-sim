@@ -3092,10 +3092,25 @@ class Program:
         """suld.b and sust.b with a surface object: bytes as they are, and sured.b. False for another instruction."""
         if self.op.startswith('sured.b.'):
             return self.reduction(args)
-        m = re.fullmatch(r'su(ld|st)\.b\.(1d|2d|3d|a1d|a2d)(?:\.v([24]))?\.b(8|16|32|64)\.(trap|clamp|zero)', self.op)
+        m = re.fullmatch(r'su(ld|st)\.b((?:\.\w+)+)', self.op)
         if not m:
             return False
-        load, geometry, count, width, mode = m[1] == 'ld', m[2], int(m[3] or 1), int(m[4]), m[5]
+        # ptxas 13.5 takes the modifiers after su{ld,st}.b in any order, each kind once, and wants the mode (tests/ptx_surface_cache)
+        kinds = {'geometry': ('1d', '2d', '3d', 'a1d', 'a2d'), 'cache': ('ca', 'cg', 'cs', 'cv', 'wb', 'wt'), 'count': ('v2', 'v4'), 'width': ('b8', 'b16', 'b32', 'b64'),
+                 'mode': ('trap', 'clamp', 'zero')}
+        found = {}
+        for part in m[2][1:].split('.'):
+            kind = next((k for k, names in kinds.items() if part in names), None)
+            if kind is None:
+                return False
+            require(kind not in found, f'two {kind} modifiers')
+            found[kind] = part
+        if not {'geometry', 'width', 'mode'} <= found.keys():
+            return False
+        load, geometry, cache, mode = m[1] == 'ld', found['geometry'], found.get('cache'), found['mode']
+        count, width = int(found.get('count', 'v1')[1:]), int(found['width'][1:])
+        # A cache operator never changes a byte on a GB10 (gpuq 2847 and 2855): .ca, .cg, .cs and .cv of a load, .wb, .cg, .cs and .wt of a store
+        require(not cache or cache in (('ca', 'cg', 'cs', 'cv') if load else ('wb', 'cg', 'cs', 'wt')), f'.{cache} is no cache operator of su{m[1]}')
         require(count * width <= 128, 'more than 16 bytes at once')
         require(len(args) == 2, 'wrong operand count')
         items, place = args if load else args[::-1]
