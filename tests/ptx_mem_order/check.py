@@ -87,7 +87,7 @@ def verify_per_form_map():
     need(pmap['golden']['sha256'] == GOLD['sha256'], 'per_form_map sha256 mismatch')
     need(pmap['golden']['bytes'] == GOLDEN_BYTES, 'per_form_map bytes mismatch')
     names = {row['form'] for row in pmap['accepted_forms']}
-    need(names == {n for n in ptx.MEM_ORDER if '.cluster.' not in n}, 'per_form_map does not match inline_ptx.MEM_ORDER')  # .cluster: tests/ptx_mem_order_cluster
+    need(names == {n for n in ptx.MEM_ORDER if '.cluster.' not in n and not n.endswith('8')}, 'per_form_map does not match inline_ptx.MEM_ORDER')  # .cluster: tests/ptx_mem_order_cluster; 8-bit: tests/ptx_mem_order_8bit
     return {row['slot_index']: row['form'] for row in pmap['accepted_forms'] if row['form'].startswith('ld.')}
 
 

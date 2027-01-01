@@ -1485,10 +1485,13 @@ ATOM_SCALAR = atom_scalar_forms()
 
 
 def mem_order_forms():
-    """All 528 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.8 memory-ordered ld/st forms of global, shared and shared::cta memory. .cluster
-    orders as .gpu does here: one device, and a cluster is in it. The 44 forms of shared::cluster are not here."""
+    """All 672 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.8 memory-ordered scalar ld/st forms of global, shared and shared::cta memory. .cluster
+    orders as .gpu does here: one device, and a cluster is in it. The forms of shared::cluster, vectors and b128 are not here.
+    An 8-bit form (kind B unsigned or bit-size, S signed) takes a data register of 8, 16, 32 or 64 bits: a load extends the byte into it, a store
+    writes its low byte."""
     table = {}
     types = [
+        ('b8', 'B', '::uint8_t'), ('u8', 'B', '::uint8_t'), ('s8', 'S', '::uint8_t'),
         ('b16', 'h', '::uint16_t'), ('u16', 'h', '::uint16_t'), ('s16', 'h', '::uint16_t'),
         ('b32', 'r', '::uint32_t'), ('u32', 'r', '::uint32_t'), ('s32', 'r', '::uint32_t'), ('f32', 'f', '::uint32_t'),
         ('b64', 'l', '::uint64_t'), ('u64', 'l', '::uint64_t'), ('s64', 'l', '::uint64_t'), ('f64', 'd', '::uint64_t'),
@@ -3386,7 +3389,17 @@ class Program:
             require(ak in (('r', 'l') if shared else ('l',)), 'invalid address register kind')
             addr_expr = self.read(inner, ak)
             ns = '::emu::ptx::memorder::'
-            if is_load:
+            if vk in ('B', 'S'):   # a byte, in a data register of any integer width
+                data = args[0] if is_load else args[1]
+                reg = self.regs.get(data)
+                require(reg and reg.kind in 'bhrl', f'expected an 8-, 16-, 32- or 64-bit data register, got {data}')
+                ty = TYPES[reg.kind]
+                if is_load:
+                    byte = f'{ns}load<::uint8_t, ::uint8_t, {str(shared).lower()}, {order}>({addr_expr})'
+                    self.write(data, reg.kind, f'static_cast<{ty}>(static_cast<::int8_t>({byte}))' if vk == 'S' else f'static_cast<{ty}>({byte})')
+                else:
+                    self.code.append(f'{ns}store<::uint8_t, ::uint8_t, {str(shared).lower()}, {order}>({addr_expr}, static_cast<::uint8_t>({self.read(data, reg.kind)}));')
+            elif is_load:
                 self.write(args[0], vk, f'{ns}load<{TYPES[vk]}, {raw}, {str(shared).lower()}, {order}>({addr_expr})')
             else:
                 self.code.append(f'{ns}store<{TYPES[vk]}, {raw}, {str(shared).lower()}, {order}>({addr_expr}, {self.read(args[1], vk)});')
