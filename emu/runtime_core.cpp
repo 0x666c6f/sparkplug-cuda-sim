@@ -7950,8 +7950,7 @@ static cudaError_t graph_exec_update_impl_locked(RuntimeState& s, GraphExecRecor
   const auto& old_nodes = g_old_it->second.nodes;
   const auto& new_nodes = g_new_it->second.nodes;
   if (old_nodes.size() != new_nodes.size()) {
-    set_res(CU_GRAPH_EXEC_UPDATE_ERROR_TOPOLOGY_CHANGED,
-            new_nodes.empty() ? nullptr : new_nodes.back(), nullptr);
+    set_res(CU_GRAPH_EXEC_UPDATE_ERROR_TOPOLOGY_CHANGED, nullptr, nullptr);
     return cudaErrorGraphExecUpdateFailure;
   }
   std::map<CUgraphNode, size_t> old_idx, new_idx;
@@ -9841,8 +9840,28 @@ cudaError_t CUDARTAPI cudaGraphNodeGetEnabled(cudaGraphExec_t hGraphExec, cudaGr
   return cudaSuccess;
 }
 
-cudaError_t CUDARTAPI cudaGraphExecUpdate(cudaGraphExec_t hGraphExec, cudaGraph_t hGraph,
-                                          cudaGraphExecUpdateResultInfo* resultInfo) {
+static CUgraphNode legacy_update_error_node_locked(const RuntimeState& s,
+                                                    const GraphExecRecord& exec,
+                                                    CUgraph graph, CUgraphNode error_node) {
+  const auto& old_nodes = s.graphs.at(exec.snapshot_graph).nodes;
+  const auto& new_nodes = s.graphs.at(graph).nodes;
+  const auto error = std::find(new_nodes.begin(), new_nodes.end(), error_node);
+  if (error == new_nodes.end() || old_nodes.size() != new_nodes.size()) return error_node;
+  const auto& old_deps = s.graph_nodes.at(old_nodes[error - new_nodes.begin()]).deps;
+  const auto& new_deps = s.graph_nodes.at(error_node).deps;
+  if (old_deps.size() == new_deps.size() + 1) {
+    // CUDA 10 reports the removed predecessor rather than the destination.
+    for (CUgraphNode old_dep : old_deps) {
+      const auto old_index = std::find(old_nodes.begin(), old_nodes.end(), old_dep);
+      const CUgraphNode new_dep = new_nodes[old_index - old_nodes.begin()];
+      if (std::find(new_deps.begin(), new_deps.end(), new_dep) == new_deps.end()) return new_dep;
+    }
+  }
+  return error_node;
+}
+
+static cudaError_t graph_exec_update(cudaGraphExec_t hGraphExec, cudaGraph_t hGraph,
+                                     cudaGraphExecUpdateResultInfo* resultInfo, bool legacy) {
   if (g_tls.in_callback) return rt_ret(cudaErrorNotPermitted);
   if (!hGraphExec || !hGraph || !resultInfo) return rt_ret(cudaErrorInvalidValue);
   PendingDestroys pending;
@@ -9864,8 +9883,20 @@ cudaError_t CUDARTAPI cudaGraphExecUpdate(cudaGraphExec_t hGraphExec, cudaGraph_
   resultInfo->result = static_cast<enum cudaGraphExecUpdateResult>(static_cast<int>(ur));
   resultInfo->errorNode = en;
   resultInfo->errorFromNode = efn;
+  if (legacy && ur == CU_GRAPH_EXEC_UPDATE_ERROR_TOPOLOGY_CHANGED) {
+    if (en) {
+      resultInfo->errorNode = legacy_update_error_node_locked(s, it->second, hGraph, en);
+    } else {
+      resultInfo->result = cudaGraphExecUpdateErrorNotSupported;
+    }
+  }
   if (r == cudaSuccess) graph_swap_user_objects_locked(s, it->second.snapshot_graph, hGraph, pending.calls);
   return rt_ret(r);
+}
+
+cudaError_t CUDARTAPI cudaGraphExecUpdate(cudaGraphExec_t hGraphExec, cudaGraph_t hGraph,
+                                          cudaGraphExecUpdateResultInfo* resultInfo) {
+  return graph_exec_update(hGraphExec, hGraph, resultInfo, false);
 }
 
 cudaError_t CUDARTAPI cudaGraphUpload(cudaGraphExec_t graphExec, cudaStream_t stream) {
@@ -11091,6 +11122,18 @@ CUresult CUDAAPI cuGraphNodeGetEnabled(CUgraphExec hGraphExec, CUgraphNode hNode
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
   return rt_to_cu(cudaGraphNodeGetEnabled(hGraphExec, hNode, isEnabled));
+}
+
+static CUresult CUDAAPI driver_graph_exec_update_v10020(CUgraphExec exec, CUgraph graph,
+                                                          CUgraphNode* error_node,
+                                                          CUgraphExecUpdateResult* update_result) {
+  const CUresult ic = cu_check_init_only();
+  if (ic != CUDA_SUCCESS) return ic;
+  cudaGraphExecUpdateResultInfo info{};
+  const auto status = graph_exec_update(exec, graph, &info, true);
+  if (error_node) *error_node = info.errorNode;
+  if (update_result) *update_result = static_cast<CUgraphExecUpdateResult>(info.result);
+  return rt_to_cu(status);
 }
 
 CUresult CUDAAPI cuGraphExecUpdate_v2(CUgraphExec hGraphExec, CUgraph hGraph, CUgraphExecUpdateResultInfo* resultInfo) {
@@ -16697,7 +16740,6 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
     {"cuGraphNodeSetEnabled", 11060, reinterpret_cast<void*>(&cuGraphNodeSetEnabled)},
     {"cuGraphNodeGetEnabled", 11060, reinterpret_cast<void*>(&cuGraphNodeGetEnabled)},
     {"cuGraphExecUpdate", 10020, reinterpret_cast<void*>(&cuGraphExecUpdate_v2)},
-    {"cuGraphExecUpdate_v2", 12000, reinterpret_cast<void*>(&cuGraphExecUpdate_v2)},
     {"cuGraphUpload", 11010, reinterpret_cast<void*>(&cuGraphUpload)},
     {"cuGraphLaunch", 10000, reinterpret_cast<void*>(&cuGraphLaunch)},
     {"cuGraphExecDestroy", 10000, reinterpret_cast<void*>(&cuGraphExecDestroy)},
@@ -16943,6 +16985,9 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
         return CUDA_SUCCESS;
       }
       *pfn = kTable[i].fn;
+      if (cudaVersion < 12000 && *pfn == reinterpret_cast<void*>(&cuGraphExecUpdate_v2)) {
+        *pfn = reinterpret_cast<void*>(&driver_graph_exec_update_v10020);
+      }
       if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
       return CUDA_SUCCESS;
     }
