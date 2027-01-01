@@ -22,5 +22,6 @@ tests/driver_vmm_offset
 tests/driver_vmm_pointer
 tests/driver_vmm_transfer
 tests/driver_vmm_unmap
+tests/graph_kernel_capture
 tests/runtime_api
 tests/runtime_event_rerecord

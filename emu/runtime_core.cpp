@@ -16,6 +16,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -593,6 +594,13 @@ struct UserObjectRecord {
   unsigned int flags = 0;
 };
 
+// The argument values a kernel node owns: a copy of each, and the array of pointers to them that
+// cudaGraphKernelNodeGetParams gives as kernelParams. Nodes share one copy until new parameters replace it.
+struct KernelArgCopy {
+  std::vector<max_align_t> storage;
+  std::vector<void*> pointers;
+};
+
 struct GraphNodeRecord {
   CUgraph graph = nullptr;
   CUgraphNode handle = nullptr;
@@ -632,7 +640,78 @@ struct GraphNodeRecord {
   struct cudaKernelNodeParams kernel_rt = {};
   CUDA_KERNEL_NODE_PARAMS kernel_drv = {};
   std::map<int, CUkernelNodeAttrValue> kernel_attrs;
+  std::shared_ptr<const KernelArgCopy> kernel_args;  // set when the kernel's parameters are known
+  emu::rt::KernelInvoke kernel_invoke = nullptr;       // how a graph launch runs the node
 };
+
+// What the typed launch bindings registered (emu::rt::register_kernel): the size of each parameter of a kernel and how
+// to run it, as a regular and as a cooperative launch. Kept apart from RuntimeState, which a test reset clears.
+struct KernelSignature {
+  std::vector<size_t> sizes;
+  emu::rt::KernelInvoke basic = nullptr;
+  emu::rt::KernelInvoke cooperative = nullptr;
+};
+
+static std::mutex& kernel_signature_mutex() {
+  static std::mutex m;
+  return m;
+}
+
+static std::map<const void*, KernelSignature>& kernel_signatures() {
+  static std::map<const void*, KernelSignature> m;
+  return m;
+}
+
+// Copies the values args points to, as a GB10 does when it records a kernel node: a later change of the caller's
+// variables changes no node. cudaErrorNotSupported for a kernel without a registered signature, cudaErrorInvalidValue
+// for a missing argument (what the typed launch returns).
+static cudaError_t copy_kernel_args(const void* func, void* const* args, bool cooperative,
+                                    std::shared_ptr<const KernelArgCopy>* out, emu::rt::KernelInvoke* invoke) {
+  std::vector<size_t> sizes;
+  {
+    std::lock_guard<std::mutex> lock(kernel_signature_mutex());
+    auto it = kernel_signatures().find(func);
+    if (it == kernel_signatures().end()) return cudaErrorNotSupported;
+    *invoke = cooperative ? it->second.cooperative : it->second.basic;
+    sizes = it->second.sizes;
+  }
+  if (!*invoke) return cudaErrorNotSupported;
+  if (!sizes.empty() && !args) return cudaErrorInvalidValue;
+  constexpr size_t unit = sizeof(max_align_t);
+  size_t units = 0;
+  for (size_t i = 0; i < sizes.size(); ++i) {
+    if (!args[i]) return cudaErrorInvalidValue;
+    units += (sizes[i] + unit - 1) / unit;
+  }
+  auto copy = std::make_shared<KernelArgCopy>();
+  copy->storage.resize(units);
+  copy->pointers.resize(sizes.size());
+  unsigned char* at = reinterpret_cast<unsigned char*>(copy->storage.data());
+  for (size_t i = 0; i < sizes.size(); ++i) {
+    memcpy(at, args[i], sizes[i]);
+    copy->pointers[i] = at;
+    at += (sizes[i] + unit - 1) / unit * unit;
+  }
+  *out = std::move(copy);
+  return cudaSuccess;
+}
+
+// Gives a runtime kernel node copies of the arguments of p when its kernel is registered, and points p.kernelParams at
+// them. An unregistered kernel keeps the caller's pointers and no way to run, so its graph launch refuses it.
+static cudaError_t set_kernel_node_params(GraphNodeRecord& nr, const struct cudaKernelNodeParams& p) {
+  std::shared_ptr<const KernelArgCopy> copy;
+  emu::rt::KernelInvoke invoke = nullptr;
+  auto cit = nr.kernel_attrs.find(static_cast<int>(CU_LAUNCH_ATTRIBUTE_COOPERATIVE));
+  const bool cooperative = cit != nr.kernel_attrs.end() && cit->second.cooperative != 0;
+  const cudaError_t r = copy_kernel_args(p.func, p.kernelParams, cooperative, &copy, &invoke);
+  if (r == cudaErrorInvalidValue) return r;
+  nr.kernel_is_rt = true;
+  nr.kernel_rt = p;
+  nr.kernel_args = std::move(copy);
+  nr.kernel_invoke = invoke;
+  if (nr.kernel_args) nr.kernel_rt.kernelParams = const_cast<void**>(nr.kernel_args->pointers.data());
+  return cudaSuccess;
+}
 
 struct GraphRecord {
   unsigned int graph_id = 0;
@@ -7262,6 +7341,12 @@ static cudaError_t graph_clone_locked(RuntimeState& s, CUgraph orig, CUgraph* ou
     dst->ext_sems = src.ext_sems;
     dst->ext_sem_signal_params = src.ext_sem_signal_params;
     dst->ext_sem_wait_params = src.ext_sem_wait_params;
+    dst->kernel_is_rt = src.kernel_is_rt;
+    dst->kernel_rt = src.kernel_rt;
+    dst->kernel_drv = src.kernel_drv;
+    dst->kernel_attrs = src.kernel_attrs;
+    dst->kernel_args = src.kernel_args;  // the copies are shared and never written; new parameters replace them
+    dst->kernel_invoke = src.kernel_invoke;
     if (src.type == CU_GRAPH_NODE_TYPE_GRAPH && src.child_graph) {
       CUgraph child_clone = nullptr;
       const cudaError_t cr = graph_clone_locked(s, src.child_graph, &child_clone, nullptr, allow_mem_nodes);
@@ -7780,6 +7865,22 @@ static cudaError_t graph_execute_graph_locked(RuntimeState& s, std::unique_lock<
     switch (nr.type) {
       case CU_GRAPH_NODE_TYPE_EMPTY:
         break;
+      case CU_GRAPH_NODE_TYPE_KERNEL: {
+        // A node from a registered kernel runs with the argument values it copied; the others fail closed.
+        if (!nr.kernel_is_rt || !nr.kernel_invoke || !nr.kernel_args) {
+          fprintf(stderr, "cuda_emu: a graph kernel node whose kernel has no registered parameter types (emu::bind_basic_launch) "
+                          "or that came from the driver API cannot run\n");
+          return cudaErrorNotSupported;
+        }
+        const std::shared_ptr<const KernelArgCopy> args = nr.kernel_args;
+        const emu::rt::KernelInvoke invoke = nr.kernel_invoke;
+        const struct cudaKernelNodeParams p = nr.kernel_rt;
+        lk.unlock();
+        const cudaError_t r = invoke(p.func, p.gridDim, p.blockDim, p.sharedMemBytes, const_cast<void**>(args->pointers.data()));
+        lk.lock();
+        if (r != cudaSuccess) return r;
+        break;
+      }
       case CU_GRAPH_NODE_TYPE_MEMCPY: {
         if (nr.memcpy_is_rt) {
           struct cudaMemcpy3DParms p = nr.memcpy_rt;
@@ -15919,12 +16020,17 @@ cudaError_t CUDARTAPI cudaGraphAddKernelNode(cudaGraphNode_t* pGraphNode, cudaGr
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   (void)s.ensure_rt_ctx_locked();
+  GraphNodeRecord params;
+  const cudaError_t pr = set_kernel_node_params(params, *pNodeParams);
+  if (pr != cudaSuccess) return rt_ret(pr);
   GraphNodeRecord* nr = nullptr;
   const cudaError_t r = graph_create_node_locked(s, graph, pDependencies, nullptr, numDependencies,
                                                  CU_GRAPH_NODE_TYPE_KERNEL, &nr);
   if (r != cudaSuccess) return rt_ret(r);
   nr->kernel_is_rt = true;
-  nr->kernel_rt = *pNodeParams;
+  nr->kernel_rt = params.kernel_rt;
+  nr->kernel_args = params.kernel_args;
+  nr->kernel_invoke = params.kernel_invoke;
   *pGraphNode = nr->handle;
   return cudaSuccess;
 }
@@ -15954,9 +16060,7 @@ cudaError_t CUDARTAPI cudaGraphKernelNodeSetParams(cudaGraphNode_t node,
   (void)s.ensure_rt_ctx_locked();
   auto it = s.graph_nodes.find(node);
   if (it == s.graph_nodes.end() || it->second.type != CU_GRAPH_NODE_TYPE_KERNEL) return rt_ret(cudaErrorInvalidValue);
-  it->second.kernel_is_rt = true;
-  it->second.kernel_rt = *pNodeParams;
-  return cudaSuccess;
+  return rt_ret(set_kernel_node_params(it->second, *pNodeParams));
 }
 
 cudaError_t CUDARTAPI cudaGraphExecKernelNodeSetParams(cudaGraphExec_t hGraphExec, cudaGraphNode_t node,
@@ -15972,9 +16076,7 @@ cudaError_t CUDARTAPI cudaGraphExecKernelNodeSetParams(cudaGraphExec_t hGraphExe
   if (!en) return rt_ret(cudaErrorInvalidValue);
   auto nit = s.graph_nodes.find(en);
   if (nit == s.graph_nodes.end() || nit->second.type != CU_GRAPH_NODE_TYPE_KERNEL) return rt_ret(cudaErrorInvalidValue);
-  nit->second.kernel_is_rt = true;
-  nit->second.kernel_rt = *pNodeParams;
-  return cudaSuccess;
+  return rt_ret(set_kernel_node_params(nit->second, *pNodeParams));
 }
 
 cudaError_t CUDARTAPI cudaGraphKernelNodeCopyAttributes(cudaGraphNode_t hDst, cudaGraphNode_t hSrc) {
@@ -16968,3 +17070,85 @@ cudaError_t CUDARTAPI cudaGetDriverEntryPoint(const char* symbol, void** funcPtr
 }
 
 }  // extern "C"
+
+/* ---- Kernel nodes from stream capture (emu::rt::capture_kernel, tests/graph_kernel_capture) ---- */
+
+namespace emu {
+namespace rt {
+
+void register_kernel(const void* func, unsigned count, const size_t* sizes, KernelInvoke invoke, bool cooperative) {
+  if (!func || !invoke || (count && !sizes)) return;
+  std::lock_guard<std::mutex> lock(kernel_signature_mutex());
+  KernelSignature& sig = kernel_signatures()[func];
+  sig.sizes.assign(sizes, sizes + count);
+  (cooperative ? sig.cooperative : sig.basic) = invoke;
+}
+
+cudaError_t capture_kernel(cudaStream_t stream, const void* func, dim3 grid, dim3 block, size_t shared, void** args,
+                           bool cooperative, bool* captured) {
+  *captured = false;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  (void)s.ensure_rt_ctx_locked();
+  const CUstream cs = reinterpret_cast<CUstream>(stream);
+  const cudaError_t implicit = check_capture_implicit_locked(s, cs);
+  if (implicit != cudaSuccess) {
+    *captured = true;
+    return implicit;
+  }
+  cudaError_t cerr = cudaSuccess;
+  StreamRecord* cap = active_capture_stream_locked(s, cs, &cerr);
+  if (!cap) {
+    *captured = cerr != cudaSuccess;
+    return cerr;
+  }
+  *captured = true;
+  GraphNodeRecord params;
+  if (cooperative) {
+    CUkernelNodeAttrValue v;
+    memset(&v, 0, sizeof(v));
+    v.cooperative = 1;
+    params.kernel_attrs[static_cast<int>(CU_LAUNCH_ATTRIBUTE_COOPERATIVE)] = v;
+  }
+  struct cudaKernelNodeParams p = {};
+  p.func = const_cast<void*>(func);
+  p.gridDim = grid;
+  p.blockDim = block;
+  p.sharedMemBytes = static_cast<unsigned int>(shared);
+  p.kernelParams = args;
+  p.extra = nullptr;
+  cudaError_t r = set_kernel_node_params(params, p);
+  if (r == cudaSuccess && !params.kernel_invoke) {
+    fprintf(stderr, "cuda_emu: a kernel launch into a stream capture needs the kernel's parameter types "
+                    "(emu::bind_basic_launch); the capture ends\n");
+    r = cudaErrorNotSupported;
+  }
+  if (r != cudaSuccess) {
+    if (r == cudaErrorNotSupported) invalidate_capture_id_locked(s, cap->capture_id);
+    return r;
+  }
+  GraphNodeRecord* nr = nullptr;
+  r = graph_create_node_locked(s, cap->capture_graph, cap->capture_deps.empty() ? nullptr : cap->capture_deps.data(),
+                               cap->capture_edge_data.empty() ? nullptr : cap->capture_edge_data.data(),
+                               cap->capture_deps.size(), CU_GRAPH_NODE_TYPE_KERNEL, &nr);
+  if (r != cudaSuccess) return r;
+  nr->kernel_is_rt = true;
+  nr->kernel_rt = params.kernel_rt;
+  nr->kernel_args = params.kernel_args;
+  nr->kernel_invoke = params.kernel_invoke;
+  nr->kernel_attrs = params.kernel_attrs;
+  capture_attach_node_locked(*cap, nr->handle);
+  return cudaSuccess;
+}
+
+void capture_refused_launch(cudaStream_t stream) {
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  cudaError_t cerr = cudaSuccess;
+  if (StreamRecord* cap = active_capture_stream_locked(s, reinterpret_cast<CUstream>(stream), &cerr)) {
+    invalidate_capture_id_locked(s, cap->capture_id);
+  }
+}
+
+}  // namespace rt
+}  // namespace emu
