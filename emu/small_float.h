@@ -18,6 +18,10 @@ struct alignas(16) double2 { double x, y; };
 struct alignas(16) double4 { double x, y, z, w; };
 struct alignas(16) double4_16a { double x, y, z, w; };
 struct alignas(32) double4_32a { double x, y, z, w; };
+static inline double2 make_double2(double x, double y) { return {x, y}; }
+static inline double4 make_double4(double x, double y, double z, double w) { return {x, y, z, w}; }
+static inline double4_16a make_double4_16a(double x, double y, double z, double w) { return {x, y, z, w}; }
+static inline double4_32a make_double4_32a(double x, double y, double z, double w) { return {x, y, z, w}; }
 #endif
 
 namespace emu::small_float {

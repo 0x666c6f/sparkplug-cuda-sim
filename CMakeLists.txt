@@ -2152,6 +2152,11 @@ if(BUILD_TESTING)
   add_test(NAME vector_types_switches COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/vector_types/check.py" --switches "${CMAKE_CXX_COMPILER}")
   set_tests_properties(vector_types vector_types_switches PROPERTIES TIMEOUT 120)
 
+  add_test(NAME small_float_vector_factory COMMAND python3 -IB
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/small_float_vector_factory/check.py"
+    "${CMAKE_CXX_COMPILER}" "${CMAKE_COMMAND}" "${CMAKE_BINARY_DIR}" "$<CONFIG>")
+  set_tests_properties(small_float_vector_factory PROPERTIES TIMEOUT 180)
+
   add_executable(kernel_names tests/kernel_names/check.cpp)
   target_link_libraries(kernel_names PRIVATE cuda_emulator::cuda_emulator)
   target_compile_definitions(kernel_names PRIVATE CUDA_EMU_MAKE_FLOAT4 CUDA_EMU_NOINLINE)
