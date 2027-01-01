@@ -1,0 +1,35 @@
+largest stack 523712
+stack 523711: error 0 last 0, get error 0 value 523711
+stack 523712: error 0 last 0, get error 0 value 523712
+stack 523713: error 1 last 1, get error 0 value 523712
+largest persisting L2 18874368
+persisting L2 18874367: error 0 last 0, get error 0 value 18874368
+persisting L2 18874368: error 0 last 0, get error 0 value 18874368
+persisting L2 18874369: error 1 last 1, get error 0 value 18874368
+limit 1 18446744073709551615: error 0 last 0, get error 0 value 0
+limit 1 18446744073709551614: error 0 last 0, get error 0 value 0
+limit 1 18446744073709551600: error 0 last 0, get error 0 value 0
+limit 1 18446744073709551599: error 0 last 0, get error 0 value 0
+limit 1 18446744073709551360: error 0 last 0, get error 0 value 2147483648
+limit 1 18446744073709551359: error 0 last 0, get error 0 value 2147483648
+limit 1 9223372036854775807: error 0 last 0, get error 0 value 2147483648
+limit 1 9223372036854775808: error 0 last 0, get error 0 value 2147483648
+limit 1 1099511627776: error 0 last 0, get error 0 value 2147483648
+limit 2 18446744073709551615: error 0 last 0, get error 0 value 0
+limit 2 18446744073709551614: error 0 last 0, get error 0 value 0
+limit 2 18446744073709551600: error 0 last 0, get error 0 value 0
+limit 2 18446744073709551599: error 0 last 0, get error 0 value 0
+limit 2 18446744073709551360: error 0 last 0, get error 0 value 0
+limit 2 18446744073709551359: error 0 last 0, get error 0 value 0
+limit 2 9223372036854775807: error 0 last 0, get error 0 value 17681179680
+limit 2 9223372036854775808: error 0 last 0, get error 0 value 17681179680
+limit 2 1099511627776: error 0 last 0, get error 0 value 17681179680
+limit 0 18446744073709551615: error 1 last 1, get error 0 value 523712
+limit 0 18446744073709551614: error 1 last 1, get error 0 value 523712
+limit 0 18446744073709551600: error 1 last 1, get error 0 value 523712
+limit 0 18446744073709551599: error 1 last 1, get error 0 value 523712
+limit 0 18446744073709551360: error 1 last 1, get error 0 value 523712
+limit 0 18446744073709551359: error 1 last 1, get error 0 value 523712
+limit 0 9223372036854775807: error 1 last 1, get error 0 value 523712
+limit 0 9223372036854775808: error 1 last 1, get error 0 value 523712
+limit 0 1099511627776: error 1 last 1, get error 0 value 523712

@@ -1848,18 +1848,23 @@ static cudaError_t set_limit_locked(ContextRecord& ctx, int limit, size_t val) {
   const auto round_up = [](size_t v, size_t unit) { return (v + unit - 1) / unit * unit; };
   switch (limit) {
     case CU_LIMIT_STACK_SIZE: {
-      /* The rounded size is what a query gives, but only if the call changes it. */
+      /* The rounded size is what a query gives, but only if the call changes it. A GB10 takes at most 523,712 bytes (GPU gate 2410). */
+      if (val > 523712u) return cudaErrorInvalidValue;
       const size_t rounded = round_up(val, 16u);
       if (rounded != ctx.configured_stack) val = ctx.configured_stack = rounded;
       break;
     }
-    case CU_LIMIT_PRINTF_FIFO_SIZE: val = std::max<size_t>(round_up(val, 256u), 393216u); break;
-    case CU_LIMIT_MALLOC_HEAP_SIZE: val = std::max<size_t>(round_up(val, 65536u), 4194304u); break;
+    /* The least size first, then the rounding, which wraps to 0 near SIZE_MAX as on a GB10 (gate 2410); the FIFO has 2 GiB at most. */
+    case CU_LIMIT_PRINTF_FIFO_SIZE: val = std::min<size_t>(round_up(std::max<size_t>(val, 393216u), 256u), size_t(1) << 31); break;
+    case CU_LIMIT_MALLOC_HEAP_SIZE: val = round_up(std::max<size_t>(val, 4194304u), 65536u); break;
     case CU_LIMIT_DEV_RUNTIME_PENDING_LAUNCH_COUNT: val = std::min<size_t>(std::max<size_t>(val, 32u), 599186u); break;
     case CU_LIMIT_MAX_L2_FETCH_GRANULARITY:
       if (val > 128u) return cudaErrorInvalidValue;
       break;
-    case CU_LIMIT_PERSISTING_L2_CACHE_SIZE: val = round_up(val, 1572864u); break;
+    case CU_LIMIT_PERSISTING_L2_CACHE_SIZE:
+      if (val > 18874368u) return cudaErrorInvalidValue;  // the most a GB10 takes (gate 2410)
+      val = round_up(val, 1572864u);
+      break;
     default: return cudaErrorNotPermitted;  // for queries only
   }
   ctx.limits[limit] = val;

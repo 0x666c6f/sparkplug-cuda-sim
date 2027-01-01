@@ -1,0 +1,181 @@
+set device -1: error 101, last 101
+then get device: error 0 device 0
+set device 1: error 101, last 101
+then get device: error 0 device 0
+set device 2: error 101, last 101
+then get device: error 0 device 0
+set device 2147483647: error 101, last 101
+then get device: error 0 device 0
+set device -2147483648: error 101, last 101
+then get device: error 0 device 0
+set device 0: error 0, last 0
+then get device: error 0 device 0
+get device null: error 1, last 1
+initial limit 0: error 0 value 1024
+initial limit 1: error 0 value 2359296
+initial limit 2: error 0 value 8388608
+initial limit 3: error 215 value 0
+initial limit 4: error 0 value 2048
+initial limit 5: error 0 value 64
+initial limit 6: error 0 value 4718592
+initial limit 7: error 0 value 101376
+initial limit 8: error 0 value 0
+initial limit 9: error 215 value 0
+initial limit 10: error 1 value 0
+initial limit 11: error 1 value 0
+initial limit 12: error 1 value 0
+initial cache: error 0 value 0
+set limit 0 0: error 0 last 0, get error 0 value 0
+set limit 0 1: error 0 last 0, get error 0 value 16
+set limit 0 17: error 0 last 0, get error 0 value 32
+set limit 0 1000: error 0 last 0, get error 0 value 1008
+set limit 0 4096: error 0 last 0, get error 0 value 4096
+set limit 0 65536: error 0 last 0, get error 0 value 65536
+set limit 0 1048576: error 1 last 1, get error 0 value 65536
+set limit 0 2147483648: error 1 last 1, get error 0 value 65536
+set limit 0 18446744073709551615: error 1 last 1, get error 0 value 65536
+set limit 1 0: error 0 last 0, get error 0 value 393216
+set limit 1 1: error 0 last 0, get error 0 value 393216
+set limit 1 17: error 0 last 0, get error 0 value 393216
+set limit 1 1000: error 0 last 0, get error 0 value 393216
+set limit 1 4096: error 0 last 0, get error 0 value 393216
+set limit 1 65536: error 0 last 0, get error 0 value 393216
+set limit 1 1048576: error 0 last 0, get error 0 value 1048576
+set limit 1 2147483648: error 0 last 0, get error 0 value 2147483648
+set limit 1 18446744073709551615: error 0 last 0, get error 0 value 0
+set limit 2 0: error 0 last 0, get error 0 value 4194304
+set limit 2 1: error 0 last 0, get error 0 value 4194304
+set limit 2 17: error 0 last 0, get error 0 value 4194304
+set limit 2 1000: error 0 last 0, get error 0 value 4194304
+set limit 2 4096: error 0 last 0, get error 0 value 4194304
+set limit 2 65536: error 0 last 0, get error 0 value 4194304
+set limit 2 1048576: error 0 last 0, get error 0 value 4194304
+set limit 2 2147483648: error 0 last 0, get error 0 value 2147483648
+set limit 2 18446744073709551615: error 0 last 0, get error 0 value 0
+set limit 3 0: error 215 last 215, get error 215 value 0
+set limit 3 1: error 215 last 215, get error 215 value 0
+set limit 3 17: error 215 last 215, get error 215 value 0
+set limit 3 1000: error 215 last 215, get error 215 value 0
+set limit 3 4096: error 215 last 215, get error 215 value 0
+set limit 3 65536: error 215 last 215, get error 215 value 0
+set limit 3 1048576: error 215 last 215, get error 215 value 0
+set limit 3 2147483648: error 215 last 215, get error 215 value 0
+set limit 3 18446744073709551615: error 215 last 215, get error 215 value 0
+set limit 4 0: error 0 last 0, get error 0 value 32
+set limit 4 1: error 0 last 0, get error 0 value 32
+set limit 4 17: error 0 last 0, get error 0 value 32
+set limit 4 1000: error 0 last 0, get error 0 value 1000
+set limit 4 4096: error 0 last 0, get error 0 value 4096
+set limit 4 65536: error 0 last 0, get error 0 value 65536
+set limit 4 1048576: error 0 last 0, get error 0 value 599186
+set limit 4 2147483648: error 0 last 0, get error 0 value 599186
+set limit 4 18446744073709551615: error 0 last 0, get error 0 value 599186
+set limit 5 0: error 0 last 0, get error 0 value 0
+set limit 5 1: error 0 last 0, get error 0 value 1
+set limit 5 17: error 0 last 0, get error 0 value 17
+set limit 5 1000: error 1 last 1, get error 0 value 17
+set limit 5 4096: error 1 last 1, get error 0 value 17
+set limit 5 65536: error 1 last 1, get error 0 value 17
+set limit 5 1048576: error 1 last 1, get error 0 value 17
+set limit 5 2147483648: error 1 last 1, get error 0 value 17
+set limit 5 18446744073709551615: error 1 last 1, get error 0 value 17
+set limit 6 0: error 0 last 0, get error 0 value 0
+set limit 6 1: error 0 last 0, get error 0 value 1572864
+set limit 6 17: error 0 last 0, get error 0 value 1572864
+set limit 6 1000: error 0 last 0, get error 0 value 1572864
+set limit 6 4096: error 0 last 0, get error 0 value 1572864
+set limit 6 65536: error 0 last 0, get error 0 value 1572864
+set limit 6 1048576: error 0 last 0, get error 0 value 1572864
+set limit 6 2147483648: error 1 last 1, get error 0 value 1572864
+set limit 6 18446744073709551615: error 1 last 1, get error 0 value 1572864
+set limit 7 0: error 800 last 800, get error 0 value 101376
+set limit 7 1: error 800 last 800, get error 0 value 101376
+set limit 7 17: error 800 last 800, get error 0 value 101376
+set limit 7 1000: error 800 last 800, get error 0 value 101376
+set limit 7 4096: error 800 last 800, get error 0 value 101376
+set limit 7 65536: error 800 last 800, get error 0 value 101376
+set limit 7 1048576: error 800 last 800, get error 0 value 101376
+set limit 7 2147483648: error 800 last 800, get error 0 value 101376
+set limit 7 18446744073709551615: error 800 last 800, get error 0 value 101376
+set limit 8 0: error 800 last 800, get error 0 value 0
+set limit 8 1: error 800 last 800, get error 0 value 0
+set limit 8 17: error 800 last 800, get error 0 value 0
+set limit 8 1000: error 800 last 800, get error 0 value 0
+set limit 8 4096: error 800 last 800, get error 0 value 0
+set limit 8 65536: error 800 last 800, get error 0 value 0
+set limit 8 1048576: error 800 last 800, get error 0 value 0
+set limit 8 2147483648: error 800 last 800, get error 0 value 0
+set limit 8 18446744073709551615: error 800 last 800, get error 0 value 0
+set limit 9 0: error 215 last 215, get error 215 value 0
+set limit 9 1: error 215 last 215, get error 215 value 0
+set limit 9 17: error 215 last 215, get error 215 value 0
+set limit 9 1000: error 215 last 215, get error 215 value 0
+set limit 9 4096: error 215 last 215, get error 215 value 0
+set limit 9 65536: error 215 last 215, get error 215 value 0
+set limit 9 1048576: error 215 last 215, get error 215 value 0
+set limit 9 2147483648: error 215 last 215, get error 215 value 0
+set limit 9 18446744073709551615: error 215 last 215, get error 215 value 0
+set limit 10 0: error 1 last 1, get error 1 value 0
+set limit 10 1: error 1 last 1, get error 1 value 0
+set limit 10 17: error 1 last 1, get error 1 value 0
+set limit 10 1000: error 1 last 1, get error 1 value 0
+set limit 10 4096: error 1 last 1, get error 1 value 0
+set limit 10 65536: error 1 last 1, get error 1 value 0
+set limit 10 1048576: error 1 last 1, get error 1 value 0
+set limit 10 2147483648: error 1 last 1, get error 1 value 0
+set limit 10 18446744073709551615: error 1 last 1, get error 1 value 0
+set limit 11 0: error 1 last 1, get error 1 value 0
+set limit 11 1: error 1 last 1, get error 1 value 0
+set limit 11 17: error 1 last 1, get error 1 value 0
+set limit 11 1000: error 1 last 1, get error 1 value 0
+set limit 11 4096: error 1 last 1, get error 1 value 0
+set limit 11 65536: error 1 last 1, get error 1 value 0
+set limit 11 1048576: error 1 last 1, get error 1 value 0
+set limit 11 2147483648: error 1 last 1, get error 1 value 0
+set limit 11 18446744073709551615: error 1 last 1, get error 1 value 0
+set limit 12 0: error 1 last 1, get error 1 value 0
+set limit 12 1: error 1 last 1, get error 1 value 0
+set limit 12 17: error 1 last 1, get error 1 value 0
+set limit 12 1000: error 1 last 1, get error 1 value 0
+set limit 12 4096: error 1 last 1, get error 1 value 0
+set limit 12 65536: error 1 last 1, get error 1 value 0
+set limit 12 1048576: error 1 last 1, get error 1 value 0
+set limit 12 2147483648: error 1 last 1, get error 1 value 0
+set limit 12 18446744073709551615: error 1 last 1, get error 1 value 0
+get limit null: error 1, last 1
+set cache 0: error 0, last 0
+then cache: error 0 value 0
+set cache 1: error 0, last 0
+then cache: error 0 value 1
+set cache 2: error 0, last 0
+then cache: error 0 value 2
+set cache 3: error 0, last 0
+then cache: error 0 value 3
+set cache 4: error 1, last 1
+then cache: error 0 value 3
+set cache -1: error 1, last 1
+then cache: error 0 value 3
+get cache null: error 1, last 1
+reset: error 0, last 101
+after reset get device: error 0 device 0
+after reset limit 0: error 0 value 1024
+after reset limit 1: error 0 value 2359296
+after reset limit 2: error 0 value 8388608
+after reset limit 3: error 215 value 0
+after reset limit 4: error 0 value 2048
+after reset limit 5: error 0 value 64
+after reset limit 6: error 0 value 4718592
+after reset limit 7: error 0 value 101376
+after reset limit 8: error 0 value 0
+after reset limit 9: error 215 value 0
+after reset limit 10: error 1 value 0
+after reset limit 11: error 1 value 0
+after reset limit 12: error 1 value 0
+after reset cache: error 0 value 0
+priority range null least: error 0, last 0
+priority greatest -5
+priority range null greatest: error 0, last 0
+priority least 0
+priority range both null: error 0, last 0
+device count: error 0, last 0
+count 1
