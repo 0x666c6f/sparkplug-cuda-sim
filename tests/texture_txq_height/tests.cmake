@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_txq_height texture_txq_height_installed)
+add_executable(texture_txq_height_replay tests/texture_txq_height/replay.cpp)
+target_link_libraries(texture_txq_height_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_txq_height COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_txq_height/check.py" "$<TARGET_FILE:texture_txq_height_replay>")
+add_test(NAME texture_txq_height_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_txq_height/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_txq_height PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_txq_height_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

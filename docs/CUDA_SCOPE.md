@@ -187,6 +187,11 @@ Texture references do not compile: CUDA 12 removed them. These stop with their n
 except those of `tex3DGrad` and `tex1DLayeredGrad`, resource views of compressed blocks or of layers beyond the array, `tex2Dgather` of anything but a 2D array or the first level of a 2D mipmapped one, and a function whose dimensions are not the array's, which CUDA leaves
 undefined. Arrays and objects may be made and freed by the host only. The race check does not see texture reads.
 
+For PTX, `emu/texture.h` also has the reads of `tld4` over layers of planes, cubemaps and layers of cubemaps: the four texels of a filter, and at
+a corner of a seamless cubemap the blend of the other three for the one that no face has (85, 85 and 86 of 256). And `txq.width`, `txq.height`, `txq.depth`
+and their `.level` forms (`emu::query_texture`). A GB10 refuses to launch a kernel with any other attribute of `txq`, with `cudaErrorSymbolNotFound`.
+See [tld4](../tests/texture_tld4_cube/README.md) and [txq](../tests/texture_txq_width/README.md).
+
 ## Opt-in FP16 and BF16 classes
 
 Define `CUDA_EMU_ENABLE_HALF_CLASSES` for the whole build, and `half`, `half2`, `__nv_bfloat16` and `__nv_bfloat162`

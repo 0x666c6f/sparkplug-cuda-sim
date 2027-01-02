@@ -229,6 +229,7 @@ constexpr int kDigits = 8, kDigitsOfMany = 10;
 /* Four texels that are blended together; the sums of two and more groups are added after that. */
 struct Group {
   Sample at[4];
+  int missing = -1; // at a corner of a seamless cubemap: the texel that no face has
 };
 
 /* The colors of four channels, or the first of one or two. */
@@ -520,6 +521,7 @@ Group seamless_plane(const Level& l, Place x, Place y, int face, int32_t layer, 
     const FaceTexel at = over_edge(face, a, b, n);
     g.at[i] = {&l, at.x, at.y, layer * 6 + at.face, w[i], there};
   }
+  g.missing = missing;
   if (missing >= 0) {
     const uint32_t beside = (w[missing] + 1) / 3;
     for (int i = 0; i < 4; i++)
@@ -930,9 +932,12 @@ Texel read_texture(cudaTextureObject_t object, const TextureRead& r) {
   }
   const bool linear = t.desc.filterMode == cudaFilterModeLinear;
   const bool cube = t.flags & cudaArrayCubemap, layered = t.flags & cudaArrayLayered, one_line = t.line;
-  const bool fits = r.shape == Shape::Cube || r.shape == Shape::LayeredCube ? cube && layered == (r.shape == Shape::LayeredCube) : cube ? false : r.shape == Shape::D3 ? t.volume : r.shape == Shape::Layered1 ? layered && one_line : r.shape == Shape::Layered2 ? layered && !one_line : !layered && !t.volume;
+  // tld4 of layers and cubemaps reads the four texels of the filter of a read of that shape
+  const Shape as = r.shape == Shape::LayeredGather ? Shape::Layered2 : r.shape == Shape::CubeGather ? Shape::Cube : r.shape == Shape::LayeredCubeGather ? Shape::LayeredCube : r.shape;
+  const bool fits = as == Shape::Cube || as == Shape::LayeredCube ? cube && layered == (as == Shape::LayeredCube) : cube ? false : as == Shape::D3 ? t.volume : as == Shape::Layered1 ? layered && one_line : as == Shape::Layered2 ? layered && !one_line : !layered && !t.volume;
   if (!fits) stop("a texture read with another number of dimensions than its array");
   if (r.whole) {
+    if (as != r.shape) stop("an offset or whole coordinates in tld4 of layers or of a cubemap are not there");
     if (cube || r.shape == Shape::Gather) stop("whole coordinates for a cubemap or tex2Dgather are not there");
     if (r.shape == Shape::D1) return out; // these are for linear memory alone
     if (r.detail != Detail::Gradient) return whole_texel(t, r);
@@ -940,6 +945,32 @@ Texel read_texture(cudaTextureObject_t object, const TextureRead& r) {
     for (int i = 0; i < 3; i++) bare.at[i] = bits<float>(uint32_t(r.texel[i]));
     bare.whole = false;
     return read_texture(object, bare);
+  }
+  if (as != r.shape) {
+    if (moved || r.whole) stop("an offset or whole coordinates in tld4 of layers or of a cubemap are not there");
+    if (r.component < 0 || r.component > 3) stop("a tld4 component other than r, g, b and a");
+    TextureRead read = r;
+    read.shape = as;
+    std::vector<Group> groups;
+    groups_of(t, 0, read, 256, true, &groups); // the first level, of the view if there is one
+    const int order[4] = {2, 3, 1, 0};       // (0, 1), (1, 1), (1, 0) and (0, 0) of the four
+    const uint32_t c = uint32_t(r.component);
+    const Group& g = groups[0];
+    for (int i = 0; i < 4 && c < channels; i++) {
+      if (order[i] == g.missing) { // the blend of the other three: 85/256 of each beside it and 86/256 of the one across
+        Group rest;
+        for (int k = 0; k < 4; k++) {
+          rest.at[k] = g.at[k];
+          rest.at[k].weight = k == g.missing ? 0 : k == 3 - g.missing ? 86 : 85, rest.at[k].there = k != g.missing;
+        }
+        out.word[i] = blend(t, {rest}, c);
+        continue;
+      }
+      Sample one = g.at[order[i]];
+      one.weight = 256, one.there = true;
+      out.word[i] = whole_number(t) ? point_value(t, raw_channel(t, one, c), c) : blend(t, {{{one, {}, {}, {}}}}, c);
+    }
+    return out;
   }
   if (r.shape == Shape::Gather) {
     if (one_line) stop("tex2Dgather of anything but a 2D array is not there");
@@ -990,6 +1021,26 @@ Texel read_texture(cudaTextureObject_t object, const TextureRead& r) {
     else out.word[c] = blend(t, groups, c);
   }
   return out;
+}
+
+uint32_t query_texture(cudaTextureObject_t object, TextureQuery what, int32_t level) {
+  const std::shared_ptr<const Texture> found = find(object);
+  if (!found) stop("a txq of a texture object that does not live");
+  const Texture& t = *found;
+  if (level < 0 || size_t(level) >= t.levels.size()) return 0;
+  const Level& l = t.levels[size_t(level)];
+  const bool memory = t.resource.resType == cudaResourceTypeLinear, pitched = t.resource.resType == cudaResourceTypePitch2D;
+  const bool layered = t.flags & cudaArrayLayered, cube = t.flags & cudaArrayCubemap;
+  switch (what) {
+    case TextureQuery::Width: return l.width;
+    case TextureQuery::Height:
+      if (memory) return 0;
+      return t.line && layered ? l.depth : l.height;
+    default:
+      if (memory || pitched || t.line) return 0;
+      if (cube) return layered ? l.depth / 6 : 0;
+      return layered || t.volume ? l.depth : 0;
+  }
 }
 
 } // namespace emu

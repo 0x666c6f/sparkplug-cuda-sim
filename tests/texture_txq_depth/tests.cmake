@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_txq_depth texture_txq_depth_installed)
+add_executable(texture_txq_depth_replay tests/texture_txq_depth/replay.cpp)
+target_link_libraries(texture_txq_depth_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_txq_depth COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_txq_depth/check.py" "$<TARGET_FILE:texture_txq_depth_replay>")
+add_test(NAME texture_txq_depth_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_txq_depth/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_txq_depth PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_txq_depth_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

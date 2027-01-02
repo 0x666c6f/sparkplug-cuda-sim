@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_tld4_cube_layers texture_tld4_cube_layers_installed)
+add_executable(texture_tld4_cube_layers_replay tests/texture_tld4_cube_layers/replay.cpp)
+target_link_libraries(texture_tld4_cube_layers_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_tld4_cube_layers COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_tld4_cube_layers/check.py" "$<TARGET_FILE:texture_tld4_cube_layers_replay>")
+add_test(NAME texture_tld4_cube_layers_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_tld4_cube_layers/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_tld4_cube_layers PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_tld4_cube_layers_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)
