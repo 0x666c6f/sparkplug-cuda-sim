@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(surface_cubemap_clamp_face_low_write_installed LANGUAGES CXX)
+
+find_package(cuda_emulator CONFIG REQUIRED)
+
+add_executable(surface_cubemap_clamp_face_low_write_consumer consumer.cpp)
+target_link_libraries(surface_cubemap_clamp_face_low_write_consumer PRIVATE cuda_emulator::cuda_emulator)
+target_compile_features(surface_cubemap_clamp_face_low_write_consumer PRIVATE cxx_std_17)
