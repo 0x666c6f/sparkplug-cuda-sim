@@ -30,7 +30,8 @@ int main(int argc, char** argv) {
     tex2D<float>(o, 1, 1);
   }
   if (what == "shape") tex3D<float>(object(array({4, 4, 0}, 0, f)), 1, 1, 1);
-  if (what == "layers") tex2D<float>(object(array({4, 4, 3}, cudaArrayLayered, f)), 1, 1);
+  // tex2D of layers of planes reads layer 0, as on a GB10 (tests/texture_read_shapes/layers.txt); tex1DLayered of them gives 0 there, and stops here
+  if (what == "layers") tex1DLayered<float>(object(array({4, 4, 3}, cudaArrayLayered, f)), 1, 0);
   if (what == "cube") tex2DLayered<float>(object(array({4, 4, 6}, cudaArrayCubemap, f)), 1, 1, 0);
   if (what == "view_wide") { // the array counts, not the first level of the view
     cudaResourceDesc r = {};

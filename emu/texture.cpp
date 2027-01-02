@@ -921,6 +921,13 @@ Texel read_texture(cudaTextureObject_t object, const TextureRead& r) {
     fetch.shape = Shape::Fetch, fetch.layer = r.texel[0], fetch.whole = false;
     return read_texture(object, fetch);
   }
+  const bool rows = !memory && (t.flags & cudaArrayLayered) && t.line && !(t.flags & cudaArrayCubemap); // layers of a line
+  if (r.shape == Shape::Fetch && rows) { // a GB10 fetches from layers of a line as from memory (tests/texture_read_shapes)
+    const Level& l = t.levels[0];
+    if (uint32_t(r.layer) >= l.width) return out; // the first layer alone
+    for (uint32_t c = 0; c < channels; c++) out.word[c] = point_value(t, raw_channel(t, {&l, uint32_t(r.layer), 0, 0, 256, true}, c), c);
+    return out;
+  }
   if (memory != (r.shape == Shape::Fetch)) return out;
   if (memory) {
     const Level& l = t.levels[0];
@@ -930,8 +937,20 @@ Texel read_texture(cudaTextureObject_t object, const TextureRead& r) {
   }
   const bool linear = t.desc.filterMode == cudaFilterModeLinear;
   const bool cube = t.flags & cudaArrayCubemap, layered = t.flags & cudaArrayLayered, one_line = t.line;
-  const bool fits = r.shape == Shape::Cube || r.shape == Shape::LayeredCube ? cube && layered == (r.shape == Shape::LayeredCube) : cube ? false : r.shape == Shape::D3 ? t.volume : r.shape == Shape::Layered1 ? layered && one_line : r.shape == Shape::Layered2 ? layered && !one_line : !layered && !t.volume;
-  if (!fits) stop("a texture read with another number of dimensions than its array");
+  const bool fits = r.shape == Shape::Cube || r.shape == Shape::LayeredCube ? cube && layered == (r.shape == Shape::LayeredCube) : cube ? false : r.shape == Shape::D3 ? t.volume : r.shape == Shape::Layered1 ? layered && one_line : r.shape == Shape::Layered2 ? layered && !one_line : r.shape == Shape::Gather ? !t.volume && !(layered && one_line) : !layered && !t.volume;
+  if (!fits) {
+    /* As a GB10 reads (tests/texture_read_shapes and texture_read_shapes_linear): reads of lines and planes take the layers of planes, and those of layers take a line or a plane, at
+     * layer 0 or with the layer left out; cubemap reads take a cubemap and its layers in the same way. A GB10 gives zeros for every other read of another number of dimensions; here
+     * it still stops, as tests/ptx_texture asks (EMU-TEXTURE-READ-SHAPES-ZEROS-01). */
+    TextureRead as = r;
+    const bool flat = !cube && !t.volume && !(layered && one_line);
+    if (flat && (r.shape == Shape::D1 || r.shape == Shape::D2) && layered) as.shape = Shape::Layered2, as.layer = 0;
+    else if (flat && r.shape == Shape::Layered2 && !layered) as.shape = Shape::D2, as.layer = 0;
+    else if (cube && r.shape == Shape::Cube) as.shape = Shape::LayeredCube, as.layer = 0;
+    else if (cube && r.shape == Shape::LayeredCube) as.shape = Shape::Cube, as.layer = 0;
+    else stop("a texture read with another number of dimensions than its array");
+    return read_texture(object, as);
+  }
   if (r.whole) {
     if (cube || r.shape == Shape::Gather) stop("whole coordinates for a cubemap or tex2Dgather are not there");
     if (r.shape == Shape::D1) return out; // these are for linear memory alone
@@ -942,7 +961,6 @@ Texel read_texture(cudaTextureObject_t object, const TextureRead& r) {
     return read_texture(object, bare);
   }
   if (r.shape == Shape::Gather) {
-    if (one_line) stop("tex2Dgather of anything but a 2D array is not there");
     if (moved && t.levels.size() > 1) stop("a texture offset in tex2Dgather of several mipmap levels is not there");
     const Level& l = t.levels[0]; // of the view if there is one: neither the bias nor the limits count
     const Axis x = place(r.at[0], l.width, mode_of(t, 0), normalized(t), true, l.digits, r.offset[0]);
@@ -1242,13 +1260,20 @@ cudaError_t cudaCreateTextureObject(cudaTextureObject_t* object, const cudaResou
   if (resource->resType == cudaResourceTypeLinear) {
     const auto& l = resource->res.linear;
     if (!l.devPtr) return fail(cudaErrorInvalidValue);
-    t->levels.push_back({static_cast<const unsigned char*>(l.devPtr), uint32_t(l.sizeInBytes / texel), 1, 1, l.sizeInBytes, l.sizeInBytes});
+    /* As a GB10 has them (tests/texture_linear_size): floor(size / texel) texels, at most 2^30; less than one texel is one, but no bytes of texels of one byte read as far as asked. */
+    const uint64_t texels = l.sizeInBytes / texel;
+    if (texels > (uint64_t(1) << 30)) return fail(cudaErrorInvalidValue);
+    const uint32_t width = texels ? uint32_t(texels) : texel == 1 && !l.sizeInBytes ? uint32_t(1) << 30 : 1;
+    t->levels.push_back({static_cast<const unsigned char*>(l.devPtr), width, 1, 1, l.sizeInBytes, l.sizeInBytes});
   } else if (resource->resType == cudaResourceTypePitch2D) {
     const auto& l = resource->res.pitch2D;
-    if (!l.devPtr || !l.width || !l.height || l.pitchInBytes < l.width * texel || l.pitchInBytes % 32) return fail(cudaErrorInvalidValue);
+    /* As a GB10 has them (tests/texture_pitch_size): a pitch below the width of a row is taken, and texels run on into the next rows; a height of 0 is one row, and a width of
+     * 0 reads as far as asked (the widest width there is here). A pitch of 0 is taken too, and every row is the first one (tests/texture_pitch_edges). */
+    if (!l.devPtr || l.pitchInBytes % 32) return fail(cudaErrorInvalidValue);
     if (l.width > 131072 || l.height > 65000 || l.pitchInBytes > 2097120) return fail(cudaErrorInvalidValue);
     t->plain = true;
-    t->levels.push_back({static_cast<const unsigned char*>(l.devPtr), uint32_t(l.width), uint32_t(l.height), 1, l.pitchInBytes, l.pitchInBytes * l.height});
+    const uint32_t width = l.width ? uint32_t(l.width) : 131072, height = l.height ? uint32_t(l.height) : 1;
+    t->levels.push_back({static_cast<const unsigned char*>(l.devPtr), width, height, 1, l.pitchInBytes, l.pitchInBytes * height});
   }
   const bool number = f.f == cudaChannelFormatKindFloat || m.packed;
   const bool words = !number && m.bits == 32;

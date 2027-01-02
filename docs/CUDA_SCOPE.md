@@ -146,6 +146,13 @@ GB10 has them for every `kind`. See [what was measured](../tests/texture/README.
 `texCubemapLayeredGrad<short>` reads with `dPdx.y` in place of `dPdy.z`, as a GB10 does with CUDA 13.5: nvcc builds the `tex.grad.acube` instruction of that
 type, and of no other type or read, with that register. The emulator does the same. See [texture_texcubemaplayeredgrad_types](../tests/texture_texcubemaplayeredgrad_types/README.md).
 
+Linear and pitched memory and the shapes of reads are as a GB10 has them ([texture_linear_size](../tests/texture_linear_size/README.md), [texture_pitch_size](../tests/texture_pitch_size/README.md),
+[texture_read_shapes](../tests/texture_read_shapes/README.md)): linear memory has floor(size / texel) texels, at most 2^30; pitched memory takes a pitch below the width of a row, a height of 0 as one row, and a
+width of 0 (or, for texels of one byte, a linear size of 0) reads as far as asked. A read of another number of dimensions reads the resource where a GB10 does (reads of planes and their
+layers, cubemaps and their layers, tex1Dfetch of the first layer of layers of a line); where a GB10 gives zeros it still stops (EMU-TEXTURE-READ-SHAPES-ZEROS-01), except linear memory and tex1Dfetch, which give zeros. Not there: a device pointer of linear or pitched memory that is not
+512-aligned is not refused yet (a GB10 refuses it; the emulator's own allocations are only 256-aligned, see EMU-RT-DEVICE-ALLOC-512-ALIGN-01), and sparse arrays (`cudaArraySparse`), which a
+GB10 has, are refused.
+
 Results are the bits of a GB10, also where that is not what the CUDA guide's formula gives:
 
 - **Weights** have 8 bits. A coordinate that is not normalized is taken as floor(256x - 127.5). A normalized one is first cut to 21 bits,

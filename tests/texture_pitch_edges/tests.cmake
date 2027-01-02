@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_pitch_edges texture_pitch_edges_installed)
+add_executable(texture_pitch_edges_replay tests/texture_pitch_edges/replay.cpp)
+target_link_libraries(texture_pitch_edges_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_pitch_edges COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_pitch_edges/check.py" "$<TARGET_FILE:texture_pitch_edges_replay>")
+add_test(NAME texture_pitch_edges_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_pitch_edges/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_pitch_edges PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_pitch_edges_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

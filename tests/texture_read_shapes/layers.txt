@@ -1,0 +1,10 @@
+array 0
+copy 0
+object 0
+launch 0 sync 0
+tex2D(1,1) 40a00000 5
+tex2D(2.5,3.5) 41600000 14
+tex1DLayered(1,0) 00000000 0
+tex1DLayered(2.5,1) 00000000 0
+tex3D(1,1,1) 00000000 0
+tex2DLayered(1,1,1) 42d20000 105
