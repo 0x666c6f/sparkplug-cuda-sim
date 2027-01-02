@@ -1,0 +1,22 @@
+# 3D Clamp-mode high-X writes
+
+Standalone installed-consumer fixture (`surface_3d_clamp_x_high_write_installed`) for `surf3Dwrite` with `cudaBoundaryModeClamp` past the last column on a
+non-mipmapped `cudaSurfaceType3D` surface of 4 x 3 x 3 `uint32_t` words. `probe.cuh` holds the unchanged CUDA kernels;
+`capture.cu` runs them on a GB10 and `consumer/consumer.cpp` runs the same kernels on the installed emulator.
+The emulator must match `gb10_results.txt` (gpuq gate job 2377, `nvcc -std=c++17 -arch=sm_121a capture.cu`,
+CUDA 13.5) bit for bit.
+
+## What Is Verified
+
+1. **Probes:** the legal edge cell (X = 12 B, Y = 1, Z = 1) and the out-of-range coordinates (X = 16 B, Y = 1, Z = 1), (X = 20 B, Y = 1, Z = 1), (X = 2147483644 B, Y = 1, Z = 1). Each write lands in the edge cell.
+2. **CUDA contract:** `check.py` first checks the GB10 capture against CUDA's documented `cudaBoundaryModeClamp` behaviour,
+   then compares every emulator field with it.
+3. **Controls:** The Zero substitution matches GB10 and is rejected by the Clamp expectation. A one-bit change in each compared result must fail the comparison. `corrupt_guard` flips one prefix guard byte and must exit with code 4.
+
+## Replay
+
+```sh
+ctest --test-dir <build-dir> -R '^surface_3d_clamp_x_high_write_installed$' --output-on-failure
+```
+
+To recapture, run `capture <case>` for each case in `gb10_results.txt` on a GB10 through `gpuq run --class gate`.
