@@ -4,6 +4,10 @@
 #include <stddef.h>
 #include "surface_types.h"
 
+// Declared only, so that this header reads no runtime API under CUDA_EMU_CORE_TYPES_ONLY (tests/core_types);
+// texture_types.h has it whole.
+struct cudaChannelFormatDesc;
+
 namespace emu {
 
 // Non-owning binding. Keep the packed bytes and the binding alive until all launches finish.
@@ -11,6 +15,9 @@ namespace emu {
 class Surface {
  public:
   Surface(int kind, void* data, size_t capacity, int element_bytes, int width, int height = 1, int depth = 1);
+  // With the channel format of a CUDA array for surface loads and stores. It takes the formats a GB10 takes and
+  // stops for the others; the element is as wide as the format.
+  Surface(const cudaChannelFormatDesc& format, int kind, void* data, size_t capacity, int width, int height = 1, int depth = 1);
   ~Surface();
   Surface(const Surface&) = delete;
   Surface& operator=(const Surface&) = delete;
@@ -19,6 +26,12 @@ class Surface {
  private:
   cudaSurfaceObject_t id_;
 };
+
+namespace surface {
+// The channel format of a binding, as cudaGetChannelDesc gives it for the array on a GB10. Stops for a binding made
+// with an element size alone.
+cudaChannelFormatDesc format(cudaSurfaceObject_t object);
+}  // namespace surface
 
 namespace surface {
 void transfer(cudaSurfaceObject_t object, int kind, int x, int y, int z, cudaSurfaceBoundaryMode mode,

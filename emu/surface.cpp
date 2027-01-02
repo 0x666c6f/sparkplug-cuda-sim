@@ -5,12 +5,15 @@
 #include <unordered_map>
 
 #include "cuda_emu.h"
+#include "texture_types.h"
 
 namespace emu {
 namespace {
 struct View {
   unsigned char* data;
   int kind, element, width, height, depth;
+  bool has_format;  // false for a binding made with an element size alone
+  cudaChannelFormatDesc format;
 };
 
 struct Bindings {
@@ -104,5 +107,41 @@ void surface::transfer(cudaSurfaceObject_t object, int kind, int x, int y, int z
   auto* address = v.data + ((size_t(z) * v.height + y) * v.width + x) * bytes;
   if (write) memcpy(address, value, bytes);
   else memcpy(value, address, bytes);
+}
+namespace {
+// What cudaMallocArray with cudaArraySurfaceLoadStore takes on a GB10 (tests/surface_channel_format): 1, 2 or 4
+// channels of one width, filled from x, of 8, 16 or 32 bits; signed or unsigned, and float from 16 bits on.
+int format_bytes(const cudaChannelFormatDesc& f) {
+  const int bits[4] = {f.x, f.y, f.z, f.w};
+  int channels = 0;
+  while (channels < 4 && bits[channels] != 0) ++channels;
+  for (int i = channels; i < 4; ++i)
+    if (bits[i] != 0) stop("invalid channel format for a surface");
+  for (int i = 1; i < channels; ++i)
+    if (bits[i] != f.x) stop("invalid channel format for a surface");
+  const bool width_ok = f.x == 8 || f.x == 16 || f.x == 32;
+  const bool kind_ok = f.f == cudaChannelFormatKindSigned || f.f == cudaChannelFormatKindUnsigned ||
+                       (f.f == cudaChannelFormatKindFloat && f.x >= 16);
+  if ((channels != 1 && channels != 2 && channels != 4) || !width_ok || !kind_ok) stop("invalid channel format for a surface");
+  return channels * f.x / 8;
+}
+}  // namespace
+
+Surface::Surface(const cudaChannelFormatDesc& format, int kind, void* data, size_t capacity, int w, int h, int d)
+    : Surface(kind, data, capacity, format_bytes(format), w, h, d) {
+  auto& table = bindings();
+  std::lock_guard<std::mutex> lock(table.mutex);
+  View& v = table.views.at(id_);
+  v.has_format = true;
+  v.format = format;
+}
+
+cudaChannelFormatDesc surface::format(cudaSurfaceObject_t object) {
+  auto& table = bindings();
+  std::lock_guard<std::mutex> lock(table.mutex);
+  auto it = table.views.find(object);
+  if (it == table.views.end()) stop("invalid or expired surface object");
+  if (!it->second.has_format) stop("surface binding has no channel format");
+  return it->second.format;
 }
 }  // namespace emu
