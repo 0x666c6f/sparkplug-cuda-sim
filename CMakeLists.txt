@@ -1699,6 +1699,11 @@ if(BUILD_TESTING)
       "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>")
     set_tests_properties(tile_cxx_${part} PROPERTIES TIMEOUT 420)
   endforeach()
+  foreach(part replay faults) # cuComplex.h
+    add_test(NAME cu_complex_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cu_complex/check.py" ${part}
+      "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>")
+    set_tests_properties(cu_complex_${part} PROPERTIES TIMEOUT 420)
+  endforeach()
   foreach(part wmma memory faults names stops races) # wmma.load, wmma.store and wmma.mma, and small instructions of memory
     set(libraries "$<TARGET_FILE:cuda_emulator_sim>")
     if(part STREQUAL "races")
