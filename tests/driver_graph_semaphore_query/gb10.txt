@@ -1,0 +1,12 @@
+signal-other 0 0 1 1 0 1
+wait-other 0 0 1 1 0 1
+no-context 0 0 1 1 0 1
+wrong-type 1 73 1 0 1 1
+null-node 1 73 1 0 1 1
+null-output 1 73 1 0 1 1
+after-errors 0 0 1 1 0 1
+no-context 0 0 1 1 0 1
+wrong-type 1 73 1 0 1 1
+null-node 1 73 1 0 1 1
+null-output 1 73 1 0 1 1
+after-errors 0 0 1 1 0 1

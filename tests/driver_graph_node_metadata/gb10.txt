@@ -1,0 +1,11 @@
+clone-distinct 1
+type-other-context 0 1 0 1
+find-other-context 0 1 0 0 1
+type-no-context 0 1 0 1
+find-no-context 0 1 0 0 1
+wrong-source 1 0 0 1 1
+wrong-graph 1 0 0 1 1
+null-source 1 0 1 0 1
+null-graph 1 0 1 0 1
+null-node 1 0 1 1
+null-outputs 1 1 1

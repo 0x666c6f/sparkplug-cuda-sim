@@ -1,0 +1,41 @@
+selection initial 0 1 0
+access default 0 3
+access device 0 3
+set-access own-none 101
+access after-none 0 3
+set-access own-read 801
+access after-read 0 3
+set-access own-readwrite 0
+access after-readwrite 0 3
+access bad-id 1 7
+access host-location 0 0
+access host-id-ignored 0 0
+access bad-numa 0 0
+access none-type 1 7
+access numa-location 0 0
+set-access bad-id 101
+set-access host-location 801
+set-access numa-location 801
+set-access bad-id-read 801
+set-access host-readwrite 801
+set-access none-type 801
+set-access empty 1
+select device 0
+selection selected 0 0 1
+selection after-destroy 0 1 0
+access managed-device 0 0
+access managed-host 0 0
+access managed-numa 0 0
+set-access managed-late-bad-id 101
+access managed-after-bad-id 0 0
+set-access managed-duplicate 0
+access managed-after-duplicate 0 0
+set-access managed-read 801
+set-access managed-device 0
+access managed-after-set 0 3
+set-access managed-revoke 0
+access managed-after-revoke 0 0
+select managed 1
+selection after-managed-select 0 1 0
+access managed-preferred-device 0 0
+current 0

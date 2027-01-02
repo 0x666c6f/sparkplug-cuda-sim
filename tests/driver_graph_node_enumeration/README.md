@@ -1,0 +1,1 @@
+Driver node/root enumeration verifies capacity, null padding, exact counts, context preservation, and untouched outputs on error. Root order and the choice of a valid short-buffer entry are unspecified; compare member identity and buffer boundaries.

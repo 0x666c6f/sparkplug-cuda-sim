@@ -1,0 +1,1 @@
+Driver external-semaphore graph node getters preserve current context and error outputs. Empty nodes return zero semaphores and non-null arrays. The probe never dereferences either zero-length array, imports a semaphore, or launches a graph.

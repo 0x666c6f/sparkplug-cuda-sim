@@ -1,0 +1,1 @@
+Driver DOT export checks context invariance, a topology edge in each successful write, unchanged existing output on null-graph rejection, and the operating-system error for a missing directory. Opaque DOT identifiers and formatting are not compared.

@@ -1,0 +1,18 @@
+valid-source 1
+add-late-op 1 1 0 2
+set-late-op 1 1
+add-late-misaligned 1 1 0 2
+set-late-misaligned 1 1
+add-late-write-flags 1 1 0 2
+set-late-write-flags 1 1
+add-late-wait-flags 1 1 0 2
+set-late-wait-flags 1 1
+add-null-context 1 1 0 2
+set-null-context 1 1
+add-zero-count 0 0 0 3
+set-zero-count 0 0
+add-node-flags 1 1 0 2
+set-node-flags 1 1
+add-null-array 1 1 0 2
+set-null-array 1 1
+valid-set 0 21 22 1

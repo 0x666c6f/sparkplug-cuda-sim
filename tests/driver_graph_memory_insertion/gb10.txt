@@ -1,0 +1,11 @@
+alloc-other 0 1 0 0 0 0
+free-other 0 1 0 0
+alloc-wrong-dep 1 1 1 0 1 0
+alloc-zero-size 1 1 1 0 1 0
+alloc-after-errors 0 1 0 0 0 0
+free-wrong-dep 1 1 1 0
+free-interior 1 1 1 0
+free-null-address 1 1 1 0
+free-after-errors 0 1 0 0
+free-duplicate 1 1 1 0
+graph 5 1 1

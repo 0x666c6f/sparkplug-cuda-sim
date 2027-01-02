@@ -1,0 +1,13 @@
+retain-other 0 1
+move-no-context 0 1
+retain-zero 1 1
+retain-flags 1 1
+release-zero 1 1
+partial-release 0 1
+before-final 0
+final-release 0 1
+ordinary-destroyed 1
+oversized-release 1 1
+boundary-before-valid 0
+boundary-valid-release 0 1
+boundary-destroyed 1

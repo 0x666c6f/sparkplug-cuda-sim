@@ -1,0 +1,10 @@
+other-context 0 1 0 1 1
+wrong-kind 1 1 0 1 1
+null-event 1 1 0 1 1
+null-node 1 1 0 1 1
+no-context 0 1 1 0 1
+other-context 0 1 0 1 1
+wrong-kind 1 1 0 1 1
+null-event 1 1 0 1 1
+null-node 1 1 0 1 1
+no-context 0 1 1 0 1

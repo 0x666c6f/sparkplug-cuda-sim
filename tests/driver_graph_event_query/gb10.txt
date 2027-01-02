@@ -1,0 +1,12 @@
+record-other 0 1 0 0 1
+wait-other 0 1 0 0 1
+source-destroyed 0 1 0 0 1
+wrong-type 1 0 1 0 1
+null-node 1 0 1 0 1
+null-output 1 0 1 0 1
+after-errors 0 1 0 0 1
+source-destroyed 0 1 0 0 1
+wrong-type 1 0 1 0 1
+null-node 1 0 1 0 1
+null-output 1 0 1 0 1
+after-errors 0 1 0 0 1

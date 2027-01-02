@@ -1,0 +1,7 @@
+other-context 0 0 0 1
+duplicate 1 1 0 1
+cross-graph 1 1 0 1
+null-graph 1 1 0 1
+null-output 1 1 0 1
+after-errors 0 0 0 1
+graph 3 2

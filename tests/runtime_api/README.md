@@ -159,3 +159,24 @@ Tests for `emu/include/driver_types.h`, `emu/include/cuda_runtime_api.h`,
 - `gb10_parity_ctx_lifetime.cpp` + `gb10_golden_ctx_lifetime.txt` + `check_parity_ctx_lifetime.py`: GB10 parity fixture for context lifetime, primary context flags/reset, and green-context creation (`gpuq` gates 687/690/694).
 - `gb10_parity_mem_vmm_pool_2d3d.cpp` + `gb10_golden_mem_vmm_pool_2d3d.txt` + `check_parity_mem_vmm_pool_2d3d.py`: GB10 parity fixture for Driver VMM address reservation/map/access/granularities, 2D/3D/pitch copies, and Runtime MemPool lifecycle (`gpuq` gate 756).
 - `gb10_parity_errors_other.cpp` + `gb10_golden_errors_other.txt` + `check_parity_errors_other.py`: GB10 parity fixture for remaining 24 device P2P/atomic/UUID, multicast/checkpoint/coredump, dev-resource, notification, and log APIs (`gpuq` gate 902).
+
+## Installed Driver core contract replays
+
+These fixtures run unchanged host probes against a relocated emulator install
+and compare the results with retained GB10 captures. They check return codes,
+output boundaries, and state visible to callers.
+
+- `driver_graph_*_installed` fixtures cover graph and executable lifetimes,
+  node enumeration and metadata, host and event nodes, child graphs,
+  external-semaphore metadata, DOT output, graph allocations, user references,
+  and batch-memory node validation and executable updates. The fixtures name
+  the particular operations they run, including cases with no current context.
+- `driver_user_object_validation_installed` checks caller-owned references and
+  exactly-once destruction.
+- `driver_pci_identity_installed` and `driver_device_name_installed` check
+  parsing, truncation, padding, and error-output behavior for device identity.
+- `driver_atomic_capabilities_installed` covers the tested single-device
+  validation paths and GB10 host capability masks.
+- `driver_mempool_access_installed` covers Driver-created pinned and managed
+  pools, access-list rejection and ordering, and current-pool selection.
+  Reservation accounting and newer pool metadata selectors are separate.

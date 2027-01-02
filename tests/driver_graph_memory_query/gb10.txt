@@ -1,0 +1,12 @@
+alloc-other 0 1 1 4096 1 1 0 0 0
+free-other 0 1 1 0
+alloc-no-context 0 1 1 4096 1 1 0 0 0
+free-no-context 0 1 1 0
+alloc-wrong-type 1 1 1
+free-wrong-type 1 1 0 1
+alloc-null-node 1 1 1
+free-null-node 1 1 0 1
+alloc-null-output 1 1 1
+free-null-output 1 1 0 1
+alloc-after-errors 0 1 1 4096 1 1 0 0 0
+free-after-errors 0 1 1 0

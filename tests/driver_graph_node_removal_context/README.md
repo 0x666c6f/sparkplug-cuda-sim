@@ -1,0 +1,1 @@
+Driver node deletion preserves the current context. Removing the middle node of a dependency chain severs both directions and leaves the two surviving nodes as roots. The probe never reuses a removed node.

@@ -1,0 +1,1 @@
+Driver graph clone preserves the caller's context and null-argument output sentinel. The fixture checks that the returned graph is independent and maps the original empty node to a distinct node of the same kind.

@@ -1,0 +1,8 @@
+original 0 11 0 12 0 0 0 0 0
+valid-copy 0 21 0 0 0 22 0 0 0
+count 1 21 0 0 0 22 0 0 0
+context 1 21 0 0 0 22 0 0 0
+late-type 1 21 0 0 0 22 0 0 0
+late-write-flags 1 21 0 0 0 22 0 0 0
+null-array 1 21 0 0 0 22 0 0 0
+source 2 11 12 1

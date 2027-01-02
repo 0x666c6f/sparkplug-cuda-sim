@@ -1,0 +1,1 @@
+The Driver child-graph query returns the same embedded graph after source destruction and after rejected queries. It preserves current context and the writable output on error. The fixture never accesses a destroyed handle.

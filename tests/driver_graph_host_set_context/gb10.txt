@@ -1,0 +1,6 @@
+other-context 0 1 0 0 1 1
+wrong-kind 1 1 0 0 1 1
+null-function 1 1 0 0 1 1
+null-params 1 1 0 0 1 1
+null-node 1 1 0 0 1 1
+no-context 0 1 1 1 0 0

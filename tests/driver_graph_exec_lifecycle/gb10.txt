@@ -1,0 +1,9 @@
+owner 0 1 0 1
+source-destroyed 0 1 0 1
+other-current 0 1 0 1
+no-current 0 1 0 1
+null-exec 1 0 1 1
+null-output 1 1
+null-destroy 1
+after-errors 0 1 0 1
+destroy 1

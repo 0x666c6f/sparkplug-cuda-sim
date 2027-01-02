@@ -1,0 +1,7 @@
+create-other 0 0 0 1
+destroy-other 0 1
+create-none 0 0 0 1
+reserved-flags 1 1 0 1
+null-output 1 1 0 1
+null-graph 1 1
+destroy-none 0 1

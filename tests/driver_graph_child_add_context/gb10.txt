@@ -1,0 +1,7 @@
+other-context 0 0 0 1
+wrong-dependency 1 1 0 1
+null-parent 1 1 0 1
+null-child 1 1 0 1
+null-output 1 1 0 1
+after-errors 0 0 0 1
+graph 3 1 1 1

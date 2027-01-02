@@ -1,0 +1,19 @@
+no-destructor 1 1 1 0
+zero-initial 1 1 1 0
+missing-flags 1 1 1 0
+create-no-context 0 1 0 0
+retain-other 0 1
+retain-no-context 0 1
+retain-zero 1 1
+retain-oversize 1 1
+release-zero 1 1
+release-oversize 1 1
+partial-release 0 1
+before-final 0
+release-final 0 1
+ordinary-destroyed 1
+wide-initial 0 1 0 0
+release-int-max 0 1
+boundary-before-final 0
+boundary-final 0 1
+boundary-destroyed 1

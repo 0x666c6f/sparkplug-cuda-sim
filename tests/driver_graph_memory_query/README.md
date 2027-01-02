@@ -1,0 +1,1 @@
+Driver graph memory queries verify context preservation, allocation metadata and reserved-address identity before any launch. An empty access descriptor view is non-null and is never dereferenced. Rejected queries preserve every output byte.

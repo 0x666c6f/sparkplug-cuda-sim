@@ -1,0 +1,27 @@
+host cold 3 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+peer cold 3 abcdef98 abcdef98 abcdef98
+host all 0 0 0 0 0 0 0 0 0 0 0 0 0 0 abcdef98 abcdef98
+host repeated 0 0 0 0 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host empty 1 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host empty-null 1 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host null-out 1 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host null-ops 1 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host bad-device 101 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host bad-device-empty 1 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host bad-device-null-ops 1 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host bad-device-invalid-op 101 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host late-invalid 1 0 0 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+host early-invalid 1 0 0 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+peer same 101 abcdef98 abcdef98 abcdef98
+peer same-empty 1 abcdef98 abcdef98 abcdef98
+peer wrong-src 101 abcdef98 abcdef98 abcdef98
+peer wrong-dst 101 abcdef98 abcdef98 abcdef98
+peer wrong-dst-empty 1 abcdef98 abcdef98 abcdef98
+peer same-null-ops 1 abcdef98 abcdef98 abcdef98
+peer same-null-out 1 abcdef98 abcdef98 abcdef98
+peer wrong-dst-invalid-op 101 abcdef98 abcdef98 abcdef98
+attr all 0 1
+attr partial 0 0
+current 0
+host with-context 0 0 0 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98 abcdef98
+context-kept 1

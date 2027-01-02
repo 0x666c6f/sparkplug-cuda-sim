@@ -1897,19 +1897,47 @@ static int lookup_gb10_attr(int attr, int* out) {
   return -1;
 }
 
-static bool pci_id_matches(const char* s) {
-  if (!s) return false;
-  /* Accept canonical "000F:01:00.0" case-insensitively and short form "0F:01:00.0" or "01:00.0". */
-  auto eq_ci = [](const char* a, const char* b) {
-    while (*a && *b) {
-      char ca = (*a >= 'a' && *a <= 'z') ? char(*a - 32) : *a;
-      char cb = (*b >= 'a' && *b <= 'z') ? char(*b - 32) : *b;
-      if (ca != cb) return false;
-      ++a; ++b;
+static cudaError_t lookup_pci_device(const char* id) {
+  const char* const end = id + strlen(id);
+  const char* field = id;
+  unsigned int parts[3] = {};
+  unsigned int count = 0;
+  bool has_function = false;
+  unsigned int function = 0;
+  while (count < 3) {
+    auto parsed = std::from_chars(field, end, parts[count], 16);
+    if (parsed.ec == std::errc::invalid_argument) return cudaErrorInvalidValue;
+    if (parsed.ec == std::errc::result_out_of_range) parts[count] = ~0u;
+    ++count;
+    if (parsed.ptr == end) break;
+    if (*parsed.ptr == '.') {
+      has_function = true;
+      parsed = std::from_chars(parsed.ptr + 1, end, function, 16);
+      if (parsed.ec == std::errc::invalid_argument || parsed.ptr != end) return cudaErrorInvalidValue;
+      if (parsed.ec == std::errc::result_out_of_range) function = ~0u;
+      break;
     }
-    return *a == 0 && *b == 0;
-  };
-  return eq_ci(s, kDevicePciBusId) || eq_ci(s, "0000:01:00.0") || eq_ci(s, "01:00.0");
+    if (*parsed.ptr != ':' || count == 3) return cudaErrorInvalidValue;
+    field = parsed.ptr + 1;
+  }
+  if (count < 2 || (count == 2 && !has_function)) return cudaErrorInvalidValue;
+
+  // Omitted domain and function are zero. Match the single emulated GB10's PCI address.
+  const unsigned int domain = count == 3 ? parts[0] : 0u;
+  const unsigned int bus = parts[count - 2];
+  const unsigned int device = parts[count - 1];
+  return domain == 0xFu && bus == 1u && device == 0u && function == 0u
+             ? cudaSuccess : cudaErrorInvalidDevice;
+}
+
+static cudaError_t copy_pci_bus_id(char* out, int length, int device) {
+  if (!out || length <= 0) return cudaErrorInvalidValue;
+  if (device < 0 || device >= kDeviceCount) return cudaErrorInvalidDevice;
+  const size_t size = strlen(kDevicePciBusId);
+  const size_t copied = std::min(static_cast<size_t>(length - 1), size);
+  memcpy(out, kDevicePciBusId, copied);
+  out[copied] = '\0';
+  return copied == size ? cudaSuccess : cudaErrorInvalidValue;
 }
 
 static CUresult rt_to_cu(cudaError_t e) { return static_cast<CUresult>(static_cast<int>(e)); }
@@ -2273,17 +2301,13 @@ cudaError_t CUDARTAPI cudaDeviceCanAccessPeer(int* canAccessPeer, int device, in
 }
 
 cudaError_t CUDARTAPI cudaDeviceGetPCIBusId(char* pciBusId, int len, int device) {
-  if (!pciBusId || len <= 0) return rt_ret(cudaErrorInvalidValue);
-  if (device < 0 || device >= kDeviceCount) return rt_ret(cudaErrorInvalidDevice);
-  const size_t need = strlen(kDevicePciBusId) + 1u;
-  if (static_cast<size_t>(len) < need) return rt_ret(cudaErrorInvalidValue);
-  memcpy(pciBusId, kDevicePciBusId, need);
-  return cudaSuccess;
+  return rt_ret(copy_pci_bus_id(pciBusId, len, device));
 }
 
 cudaError_t CUDARTAPI cudaDeviceGetByPCIBusId(int* device, const char* pciBusId) {
   if (!device || !pciBusId) return rt_ret(cudaErrorInvalidValue);
-  if (!pci_id_matches(pciBusId)) return rt_ret(cudaErrorInvalidDevice);
+  const cudaError_t result = lookup_pci_device(pciBusId);
+  if (result != cudaSuccess) return rt_ret(result);
   *device = 0;
   return cudaSuccess;
 }
@@ -3331,10 +3355,11 @@ CUresult CUDAAPI cuDeviceGetName(char* name, int len, CUdevice dev) {
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   if (!name || len <= 0) return CUDA_ERROR_INVALID_VALUE;
   if (dev < 0 || dev >= kDeviceCount) return CUDA_ERROR_INVALID_DEVICE;
-  const size_t n = strlen(kDeviceName);
-  const size_t copy_n = (static_cast<size_t>(len) - 1u < n) ? (static_cast<size_t>(len) - 1u) : n;
+  // The GB10 driver writes at most 64 bytes, padding the written field with NULs.
+  const size_t output_size = std::min(static_cast<size_t>(len), size_t{64});
+  const size_t copy_n = std::min(strlen(kDeviceName), output_size - 1u);
   memcpy(name, kDeviceName, copy_n);
-  name[copy_n] = '\0';
+  memset(name + copy_n, 0, output_size - copy_n);
   return CUDA_SUCCESS;
 }
 
@@ -3375,12 +3400,7 @@ CUresult CUDAAPI cuDeviceGetPCIBusId(char* pciBusId, int len, CUdevice dev) {
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
-  if (!pciBusId || len <= 0) return CUDA_ERROR_INVALID_VALUE;
-  if (dev < 0 || dev >= kDeviceCount) return CUDA_ERROR_INVALID_DEVICE;
-  const size_t need = strlen(kDevicePciBusId) + 1u;
-  if (static_cast<size_t>(len) < need) return CUDA_ERROR_INVALID_VALUE;
-  memcpy(pciBusId, kDevicePciBusId, need);
-  return CUDA_SUCCESS;
+  return rt_to_cu(copy_pci_bus_id(pciBusId, len, dev));
 }
 
 CUresult CUDAAPI cuDeviceGetByPCIBusId(CUdevice* dev, const char* pciBusId) {
@@ -3389,7 +3409,8 @@ CUresult CUDAAPI cuDeviceGetByPCIBusId(CUdevice* dev, const char* pciBusId) {
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   if (!dev || !pciBusId) return CUDA_ERROR_INVALID_VALUE;
-  if (!pci_id_matches(pciBusId)) return CUDA_ERROR_INVALID_DEVICE;
+  const cudaError_t result = lookup_pci_device(pciBusId);
+  if (result != cudaSuccess) return rt_to_cu(result);
   *dev = 0;
   return CUDA_SUCCESS;
 }
@@ -5821,7 +5842,8 @@ CUresult CUDAAPI cuDeviceSetMemPool(CUdevice dev, CUmemoryPool pool) {
   if (dev < 0 || dev >= kDeviceCount) return CUDA_ERROR_INVALID_DEVICE;
   (void)s.ensure_default_pool_locked();
   auto pit = pool ? s.mempools.find(pool) : s.mempools.end();
-  if (pit == s.mempools.end() || pit->second.is_imported) return CUDA_ERROR_INVALID_VALUE;
+  if (pit == s.mempools.end() || pit->second.is_imported ||
+      pit->second.alloc_type != CU_MEM_ALLOCATION_TYPE_PINNED) return CUDA_ERROR_INVALID_VALUE;
   s.current_mempool = pool;
   return CUDA_SUCCESS;
 }
@@ -5876,7 +5898,8 @@ CUresult CUDAAPI cuMemPoolCreate(CUmemoryPool* pool, const CUmemPoolProps* poolP
   rec.handle_types = poolProps->handleTypes;
   rec.location = poolProps->location;
   rec.max_size = poolProps->maxSize;
-  rec.dev0_access = CU_MEM_ACCESS_FLAGS_PROT_READWRITE;
+  rec.dev0_access = rec.alloc_type == CU_MEM_ALLOCATION_TYPE_MANAGED
+                        ? CU_MEM_ACCESS_FLAGS_PROT_NONE : CU_MEM_ACCESS_FLAGS_PROT_READWRITE;
   if (rec.handle_types == CU_MEM_HANDLE_TYPE_POSIX_FILE_DESCRIPTOR) {
     const int sfd = memfd_create("cuda_emu_mempool", MFD_CLOEXEC);
     if (sfd < 0) return CUDA_ERROR_OPERATING_SYSTEM;
@@ -5960,11 +5983,21 @@ CUresult CUDAAPI cuMemPoolGetAccess(CUmemAccess_flags* flags, CUmemoryPool memPo
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   if (!flags || !memPool || !location) return CUDA_ERROR_INVALID_VALUE;
-  if (!valid_device_location_cu(location)) return CUDA_ERROR_INVALID_DEVICE;
-  auto it = s.mempools.find(memPool);
+  const auto it = s.mempools.find(memPool);
   if (it == s.mempools.end()) return CUDA_ERROR_INVALID_VALUE;
-  *flags = it->second.dev0_access;
-  return CUDA_SUCCESS;
+  switch (location->type) {
+    case CU_MEM_LOCATION_TYPE_DEVICE:
+      if (!valid_device_location_cu(location)) return CUDA_ERROR_INVALID_VALUE;
+      *flags = it->second.dev0_access;
+      return CUDA_SUCCESS;
+    case CU_MEM_LOCATION_TYPE_HOST:
+    case CU_MEM_LOCATION_TYPE_HOST_NUMA:
+      // The supported Driver pool kinds expose no host access on native GB10.
+      *flags = CU_MEM_ACCESS_FLAGS_PROT_NONE;
+      return CUDA_SUCCESS;
+    default:
+      return CUDA_ERROR_INVALID_VALUE;
+  }
 }
 
 CUresult CUDAAPI cuMemPoolSetAccess(CUmemoryPool pool, const CUmemAccessDesc* map, size_t count) {
@@ -5972,18 +6005,23 @@ CUresult CUDAAPI cuMemPoolSetAccess(CUmemoryPool pool, const CUmemAccessDesc* ma
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
-  if (!pool || (count > 0 && !map)) return CUDA_ERROR_INVALID_VALUE;
-  auto it = s.mempools.find(pool);
+  if (!pool || !map || count == 0) return CUDA_ERROR_INVALID_VALUE;
+  const auto it = s.mempools.find(pool);
   if (it == s.mempools.end()) return CUDA_ERROR_INVALID_VALUE;
+  auto& record = it->second;
+  CUmemAccess_flags device_access = record.dev0_access;
   for (size_t i = 0; i < count; ++i) {
-    if (!valid_device_location_cu(&map[i].location)) return CUDA_ERROR_INVALID_DEVICE;
-    if (map[i].flags != CU_MEM_ACCESS_FLAGS_PROT_NONE &&
-        map[i].flags != CU_MEM_ACCESS_FLAGS_PROT_READ &&
-        map[i].flags != CU_MEM_ACCESS_FLAGS_PROT_READWRITE) {
-      return CUDA_ERROR_INVALID_VALUE;
-    }
-    it->second.dev0_access = map[i].flags;
+    const auto& desc = map[i];
+    if (desc.location.type != CU_MEM_LOCATION_TYPE_DEVICE ||
+        desc.flags == CU_MEM_ACCESS_FLAGS_PROT_READ) return CUDA_ERROR_NOT_SUPPORTED;
+    if (!valid_device_location_cu(&desc.location)) return CUDA_ERROR_INVALID_DEVICE;
+    if (desc.flags != CU_MEM_ACCESS_FLAGS_PROT_NONE &&
+        desc.flags != CU_MEM_ACCESS_FLAGS_PROT_READWRITE) return CUDA_ERROR_INVALID_VALUE;
+    if (record.alloc_type == CU_MEM_ALLOCATION_TYPE_PINNED &&
+        desc.flags == CU_MEM_ACCESS_FLAGS_PROT_NONE) return CUDA_ERROR_INVALID_DEVICE;
+    device_access = desc.flags;
   }
+  record.dev0_access = device_access;
   return CUDA_SUCCESS;
 }
 
@@ -8901,6 +8939,28 @@ cudaError_t CUDARTAPI cudaGraphRemoveDependencies(cudaGraph_t graph, const cudaG
   return cudaSuccess;
 }
 
+static cudaError_t graph_destroy_node_locked(RuntimeState& s, CUgraphNode node,
+                                            std::vector<std::pair<CUhostFn, void*>>& pending_destroy) {
+  auto nit = s.graph_nodes.find(node);
+  if (nit == s.graph_nodes.end()) return cudaErrorInvalidValue;
+  const CUgraph g = nit->second.graph;
+  // A graph with memory nodes does not lose nodes or dependencies.
+  if (graph_contains_mem_node_locked(s, g)) return cudaErrorNotSupported;
+  const std::vector<CUgraphNode> deps = nit->second.deps;
+  const std::vector<CUgraphNode> dependents = nit->second.dependents;
+  for (CUgraphNode d : deps) (void)graph_remove_edge_locked(s, g, d, node);
+  for (CUgraphNode dep : dependents) (void)graph_remove_edge_locked(s, g, node, dep);
+  auto git = s.graphs.find(g);
+  if (git != s.graphs.end()) {
+    auto& nv = git->second.nodes;
+    nv.erase(std::remove(nv.begin(), nv.end(), node), nv.end());
+  }
+  const CUgraph cg = nit->second.child_graph;
+  s.graph_nodes.erase(nit);
+  if (cg) graph_destroy_locked(s, cg, pending_destroy);
+  return cudaSuccess;
+}
+
 cudaError_t CUDARTAPI cudaGraphDestroyNode(cudaGraphNode_t node) {
   if (g_tls.in_callback) return rt_ret(cudaErrorNotPermitted);
   if (!node) return rt_ret(cudaErrorInvalidValue);
@@ -8909,23 +8969,8 @@ cudaError_t CUDARTAPI cudaGraphDestroyNode(cudaGraphNode_t node) {
     RuntimeState& s = state();
     std::lock_guard<std::mutex> lock(s.mu);
     (void)s.ensure_rt_ctx_locked();
-    auto nit = s.graph_nodes.find(node);
-    if (nit == s.graph_nodes.end()) return rt_ret(cudaErrorInvalidValue);
-    const CUgraph g = nit->second.graph;
-    // A graph with memory nodes does not lose nodes or dependencies.
-    if (graph_contains_mem_node_locked(s, g)) return rt_ret(cudaErrorNotSupported);
-    const std::vector<CUgraphNode> deps = nit->second.deps;
-    const std::vector<CUgraphNode> dependents = nit->second.dependents;
-    for (CUgraphNode d : deps) (void)graph_remove_edge_locked(s, g, d, node);
-    for (CUgraphNode dep : dependents) (void)graph_remove_edge_locked(s, g, node, dep);
-    auto git = s.graphs.find(g);
-    if (git != s.graphs.end()) {
-      auto& nv = git->second.nodes;
-      nv.erase(std::remove(nv.begin(), nv.end(), node), nv.end());
-    }
-    const CUgraph cg = nit->second.child_graph;
-    s.graph_nodes.erase(nit);
-    if (cg) graph_destroy_locked(s, cg, pending_destroy);
+    const auto status = graph_destroy_node_locked(s, node, pending_destroy);
+    if (status != cudaSuccess) return rt_ret(status);
   }
   run_pending_destroys(pending_destroy);
   return cudaSuccess;
@@ -9174,6 +9219,26 @@ cudaError_t CUDARTAPI cudaGraphHostNodeSetParams(cudaGraphNode_t node, const str
   return cudaSuccess;
 }
 
+static cudaError_t graph_add_child_node_locked(RuntimeState& s, CUgraphNode* out, CUgraph graph,
+                                                const CUgraphNode* dependencies, size_t count,
+                                                CUgraph child) {
+  CUgraph cloned = nullptr;
+  const cudaError_t cr = graph_clone_locked(s, child, &cloned);
+  if (cr != cudaSuccess) return cr;
+  s.graphs.at(cloned).is_child_owned = true;
+  GraphNodeRecord* nr = nullptr;
+  const cudaError_t r = graph_create_node_locked(s, graph, dependencies, nullptr, count,
+                                                 CU_GRAPH_NODE_TYPE_GRAPH, &nr);
+  if (r != cudaSuccess) {
+    std::vector<std::pair<CUhostFn, void*>> tmp;
+    graph_destroy_locked(s, cloned, tmp);
+    return r;
+  }
+  nr->child_graph = cloned;
+  *out = nr->handle;
+  return cudaSuccess;
+}
+
 cudaError_t CUDARTAPI cudaGraphAddChildGraphNode(cudaGraphNode_t* pGraphNode, cudaGraph_t graph,
                                                  const cudaGraphNode_t* pDependencies, size_t numDependencies,
                                                  cudaGraph_t childGraph) {
@@ -9182,21 +9247,7 @@ cudaError_t CUDARTAPI cudaGraphAddChildGraphNode(cudaGraphNode_t* pGraphNode, cu
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   (void)s.ensure_rt_ctx_locked();
-  CUgraph cloned = nullptr;
-  const cudaError_t cr = graph_clone_locked(s, childGraph, &cloned);
-  if (cr != cudaSuccess) return rt_ret(cr);
-  s.graphs.at(cloned).is_child_owned = true;
-  GraphNodeRecord* nr = nullptr;
-  const cudaError_t r = graph_create_node_locked(s, graph, pDependencies, nullptr, numDependencies,
-                                                 CU_GRAPH_NODE_TYPE_GRAPH, &nr);
-  if (r != cudaSuccess) {
-    std::vector<std::pair<CUhostFn, void*>> tmp;
-    graph_destroy_locked(s, cloned, tmp);
-    return rt_ret(r);
-  }
-  nr->child_graph = cloned;
-  *pGraphNode = nr->handle;
-  return cudaSuccess;
+  return rt_ret(graph_add_child_node_locked(s, pGraphNode, graph, pDependencies, numDependencies, childGraph));
 }
 
 cudaError_t CUDARTAPI cudaGraphChildGraphNodeGetGraph(cudaGraphNode_t node, cudaGraph_t* pGraph) {
@@ -9297,6 +9348,30 @@ cudaError_t CUDARTAPI cudaGraphEventWaitNodeSetEvent(cudaGraphNode_t node, cudaE
   return cudaSuccess;
 }
 
+static cudaError_t graph_add_mem_alloc_node_locked(RuntimeState& s, CUgraphNode* out, CUgraph graph,
+                                                     const CUgraphNode* dependencies, size_t count,
+                                                     size_t bytesize, void** dptr) {
+  void* p = nullptr;
+  const cudaError_t ar = graph_memory_reserve_locked(s, bytesize, &p);
+  if (ar != cudaSuccess) return ar;
+  GraphNodeRecord* nr = nullptr;
+  const cudaError_t r = graph_create_node_locked(s, graph, dependencies, nullptr, count,
+                                                 CU_GRAPH_NODE_TYPE_MEM_ALLOC, &nr);
+  if (r != cudaSuccess) {
+    graph_memory_collect_locked(s);
+    return r;
+  }
+  memset(&nr->alloc_params, 0, sizeof(nr->alloc_params));
+  nr->alloc_params.poolProps.allocType = CU_MEM_ALLOCATION_TYPE_PINNED;
+  nr->alloc_params.poolProps.location.type = CU_MEM_LOCATION_TYPE_DEVICE;
+  nr->alloc_params.poolProps.location.id = 0;
+  nr->alloc_params.bytesize = bytesize;
+  nr->alloc_params.dptr = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(p));
+  *dptr = p;
+  *out = nr->handle;
+  return cudaSuccess;
+}
+
 cudaError_t CUDARTAPI cudaGraphAddMemAllocNode(cudaGraphNode_t* pGraphNode, cudaGraph_t graph,
                                                const cudaGraphNode_t* pDependencies, size_t numDependencies,
                                                struct cudaMemAllocNodeParams* nodeParams) {
@@ -9310,25 +9385,8 @@ cudaError_t CUDARTAPI cudaGraphAddMemAllocNode(cudaGraphNode_t* pGraphNode, cuda
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   (void)s.ensure_rt_ctx_locked();
-  void* p = nullptr;
-  const cudaError_t ar = graph_memory_reserve_locked(s, nodeParams->bytesize, &p);
-  if (ar != cudaSuccess) return rt_ret(ar);
-  GraphNodeRecord* nr = nullptr;
-  const cudaError_t r = graph_create_node_locked(s, graph, pDependencies, nullptr, numDependencies,
-                                                 CU_GRAPH_NODE_TYPE_MEM_ALLOC, &nr);
-  if (r != cudaSuccess) {
-    graph_memory_collect_locked(s);
-    return rt_ret(r);
-  }
-  memset(&nr->alloc_params, 0, sizeof(nr->alloc_params));
-  nr->alloc_params.poolProps.allocType = CU_MEM_ALLOCATION_TYPE_PINNED;
-  nr->alloc_params.poolProps.location.type = CU_MEM_LOCATION_TYPE_DEVICE;
-  nr->alloc_params.poolProps.location.id = 0;
-  nr->alloc_params.bytesize = nodeParams->bytesize;
-  nr->alloc_params.dptr = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(p));
-  nodeParams->dptr = p;
-  *pGraphNode = nr->handle;
-  return cudaSuccess;
+  return rt_ret(graph_add_mem_alloc_node_locked(s, pGraphNode, graph, pDependencies, numDependencies,
+                                                  nodeParams->bytesize, &nodeParams->dptr));
 }
 
 cudaError_t CUDARTAPI cudaGraphMemAllocNodeGetParams(cudaGraphNode_t node, struct cudaMemAllocNodeParams* params_out) {
@@ -9348,6 +9406,18 @@ cudaError_t CUDARTAPI cudaGraphMemAllocNodeGetParams(cudaGraphNode_t node, struc
   return cudaSuccess;
 }
 
+static cudaError_t graph_add_mem_free_node_locked(RuntimeState& s, CUgraphNode* out, CUgraph graph,
+                                                    const CUgraphNode* dependencies, size_t count, void* dptr) {
+  if (!graph_can_free_locked(s, graph, dptr)) return cudaErrorInvalidValue;
+  GraphNodeRecord* nr = nullptr;
+  const cudaError_t r = graph_create_node_locked(s, graph, dependencies, nullptr, count,
+                                                 CU_GRAPH_NODE_TYPE_MEM_FREE, &nr);
+  if (r != cudaSuccess) return r;
+  nr->free_dptr = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(dptr));
+  *out = nr->handle;
+  return cudaSuccess;
+}
+
 cudaError_t CUDARTAPI cudaGraphAddMemFreeNode(cudaGraphNode_t* pGraphNode, cudaGraph_t graph,
                                               const cudaGraphNode_t* pDependencies, size_t numDependencies, void* dptr) {
   if (g_tls.in_callback) return rt_ret(cudaErrorNotPermitted);
@@ -9355,14 +9425,7 @@ cudaError_t CUDARTAPI cudaGraphAddMemFreeNode(cudaGraphNode_t* pGraphNode, cudaG
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   (void)s.ensure_rt_ctx_locked();
-  if (!graph_can_free_locked(s, graph, dptr)) return rt_ret(cudaErrorInvalidValue);
-  GraphNodeRecord* nr = nullptr;
-  const cudaError_t r = graph_create_node_locked(s, graph, pDependencies, nullptr, numDependencies,
-                                                 CU_GRAPH_NODE_TYPE_MEM_FREE, &nr);
-  if (r != cudaSuccess) return rt_ret(r);
-  nr->free_dptr = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(dptr));
-  *pGraphNode = nr->handle;
-  return cudaSuccess;
+  return rt_ret(graph_add_mem_free_node_locked(s, pGraphNode, graph, pDependencies, numDependencies, dptr));
 }
 
 cudaError_t CUDARTAPI cudaGraphMemFreeNodeGetParams(cudaGraphNode_t node, void* dptr_out) {
@@ -9900,6 +9963,16 @@ cudaError_t CUDARTAPI cudaGraphLaunch(cudaGraphExec_t graphExec, cudaStream_t st
   return rt_ret(graph_execute_graph_locked(s, lk, snap));
 }
 
+static bool graph_exec_destroy_locked(RuntimeState& s, CUgraphExec exec,
+                                      std::vector<std::pair<CUhostFn, void*>>& pending_destroy) {
+  auto it = s.graph_execs.find(exec);
+  if (it == s.graph_execs.end()) return false;
+  const CUgraph snap = it->second.snapshot_graph;
+  s.graph_execs.erase(it);
+  if (snap) graph_destroy_locked(s, snap, pending_destroy);
+  return true;
+}
+
 cudaError_t CUDARTAPI cudaGraphExecDestroy(cudaGraphExec_t graphExec) {
   if (g_tls.in_callback) return rt_ret(cudaErrorNotPermitted);
   if (!graphExec) return rt_ret(cudaErrorInvalidValue);
@@ -9908,11 +9981,7 @@ cudaError_t CUDARTAPI cudaGraphExecDestroy(cudaGraphExec_t graphExec) {
     RuntimeState& s = state();
     std::lock_guard<std::mutex> lock(s.mu);
     (void)s.ensure_rt_ctx_locked();
-    auto it = s.graph_execs.find(graphExec);
-    if (it == s.graph_execs.end()) return rt_ret(cudaErrorInvalidValue);
-    const CUgraph snap = it->second.snapshot_graph;
-    s.graph_execs.erase(it);
-    if (snap) graph_destroy_locked(s, snap, pending_destroy);
+    if (!graph_exec_destroy_locked(s, graphExec, pending_destroy)) return rt_ret(cudaErrorInvalidValue);
   }
   run_pending_destroys(pending_destroy);
   return cudaSuccess;
@@ -10092,15 +10161,14 @@ CUresult CUDAAPI cuDeviceGetHostAtomicCapabilities(unsigned int* capabilities, c
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
+  if (count == 0 || !capabilities || !operations) return CUDA_ERROR_INVALID_VALUE;
   if (dev < 0 || dev >= kDeviceCount) return CUDA_ERROR_INVALID_DEVICE;
-  if (count > 0 && (!capabilities || !operations)) return CUDA_ERROR_INVALID_VALUE;
-  for (unsigned int i = 0; i < count; ++i) {
-    if (operations[i] < CU_ATOMIC_OPERATION_INTEGER_ADD || operations[i] >= CU_ATOMIC_OPERATION_MAX) {
-      return CUDA_ERROR_INVALID_VALUE;
-    }
-    capabilities[i] = 0u;
-  }
-  return CUDA_SUCCESS;
+  const bool invalid_operation = std::any_of(operations, operations + count, [](CUatomicOperation op) {
+    return op < CU_ATOMIC_OPERATION_INTEGER_ADD || op >= CU_ATOMIC_OPERATION_MAX;
+  });
+  // GB10 clears the whole requested result even when an operation is rejected.
+  std::fill_n(capabilities, count, 0u);
+  return invalid_operation ? CUDA_ERROR_INVALID_VALUE : CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuDeviceGetP2PAtomicCapabilities(unsigned int* capabilities, const CUatomicOperation* operations,
@@ -10109,11 +10177,11 @@ CUresult CUDAAPI cuDeviceGetP2PAtomicCapabilities(unsigned int* capabilities, co
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
+  if (count == 0 || !capabilities || !operations) return CUDA_ERROR_INVALID_VALUE;
   if (srcDevice < 0 || srcDevice >= kDeviceCount || dstDevice < 0 || dstDevice >= kDeviceCount ||
       srcDevice == dstDevice) {
     return CUDA_ERROR_INVALID_DEVICE;
   }
-  if (count > 0 && (!capabilities || !operations)) return CUDA_ERROR_INVALID_VALUE;
   for (unsigned int i = 0; i < count; ++i) capabilities[i] = 0u;
   return CUDA_SUCCESS;
 }
@@ -10393,25 +10461,51 @@ static CUresult cu_check_init_only() {
 CUresult CUDAAPI cuGraphCreate(CUgraph* phGraph, unsigned int flags) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphCreate(phGraph, flags));
+  if (!phGraph || flags != 0) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  *phGraph = graph_alloc_handle_locked(s);
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphDestroy(CUgraph hGraph) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphDestroy(hGraph));
+  if (!hGraph) return CUDA_ERROR_INVALID_VALUE;
+  std::vector<std::pair<CUhostFn, void*>> pending_destroy;
+  {
+    RuntimeState& s = state();
+    std::lock_guard<std::mutex> lock(s.mu);
+    if (s.graphs.find(hGraph) == s.graphs.end()) return CUDA_ERROR_INVALID_VALUE;
+    graph_destroy_locked(s, hGraph, pending_destroy);
+  }
+  run_pending_destroys(pending_destroy);
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphClone(CUgraph* phGraphClone, CUgraph originalGraph) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphClone(phGraphClone, originalGraph));
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  return rt_to_cu(graph_clone_locked(s, originalGraph, phGraphClone));
 }
 
 CUresult CUDAAPI cuGraphNodeFindInClone(CUgraphNode* phNode, CUgraphNode hOriginalNode, CUgraph hClonedGraph) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphNodeFindInClone(phNode, hOriginalNode, hClonedGraph));
+  if (!phNode || !hOriginalNode || !hClonedGraph) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto graph = s.graphs.find(hClonedGraph);
+  if (graph == s.graphs.end()) return CUDA_ERROR_INVALID_VALUE;
+  const auto match = graph->second.clone_map.find(hOriginalNode);
+  if (match == graph->second.clone_map.end()) {
+    *phNode = nullptr;
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  *phNode = match->second;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphGetId(CUgraph hGraph, unsigned int* graphId) {
@@ -10429,23 +10523,46 @@ CUresult CUDAAPI cuGraphExecGetId(CUgraphExec hGraphExec, unsigned int* graphId)
 CUresult CUDAAPI cuGraphExecGetFlags(CUgraphExec hGraphExec, cuuint64_t* flags) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!flags) return CUDA_ERROR_INVALID_VALUE;
-  unsigned long long f = 0;
-  const cudaError_t r = cudaGraphExecGetFlags(hGraphExec, &f);
-  if (r == cudaSuccess) *flags = static_cast<cuuint64_t>(f);
-  return rt_to_cu(r);
+  if (!hGraphExec || !flags) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto it = s.graph_execs.find(hGraphExec);
+  if (it == s.graph_execs.end()) return CUDA_ERROR_INVALID_VALUE;
+  *flags = it->second.flags;
+  return CUDA_SUCCESS;
+}
+
+static CUresult cu_graph_get_nodes(CUgraph graph, CUgraphNode* nodes, size_t* count,
+                                    bool roots_only) {
+  const CUresult ic = cu_check_init_only();
+  if (ic != CUDA_SUCCESS) return ic;
+  if (!graph || !count || (nodes && *count == 0)) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto found = s.graphs.find(graph);
+  if (found == s.graphs.end()) return CUDA_ERROR_INVALID_VALUE;
+
+  const size_t capacity = nodes ? *count : 0;
+  size_t written = 0;
+  for (const CUgraphNode node : found->second.nodes) {
+    if (roots_only && !s.graph_nodes.at(node).deps.empty()) continue;
+    if (nodes) {
+      if (written == capacity) break;
+      nodes[written] = node;
+    }
+    ++written;
+  }
+  if (nodes) std::fill(nodes + written, nodes + capacity, nullptr);
+  *count = written;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphGetNodes(CUgraph hGraph, CUgraphNode* nodes, size_t* numNodes) {
-  const CUresult ic = cu_check_init_only();
-  if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphGetNodes(hGraph, nodes, numNodes));
+  return cu_graph_get_nodes(hGraph, nodes, numNodes, false);
 }
 
 CUresult CUDAAPI cuGraphGetRootNodes(CUgraph hGraph, CUgraphNode* rootNodes, size_t* numRootNodes) {
-  const CUresult ic = cu_check_init_only();
-  if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphGetRootNodes(hGraph, rootNodes, numRootNodes));
+  return cu_graph_get_nodes(hGraph, rootNodes, numRootNodes, true);
 }
 
 CUresult CUDAAPI cuGraphGetEdges_v2(CUgraph hGraph, CUgraphNode* from, CUgraphNode* to, CUgraphEdgeData* edgeData,
@@ -10458,11 +10575,13 @@ CUresult CUDAAPI cuGraphGetEdges_v2(CUgraph hGraph, CUgraphNode* from, CUgraphNo
 CUresult CUDAAPI cuGraphNodeGetType(CUgraphNode hNode, CUgraphNodeType* type) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!type) return CUDA_ERROR_INVALID_VALUE;
-  enum cudaGraphNodeType rt_t = cudaGraphNodeTypeCount;
-  const cudaError_t r = cudaGraphNodeGetType(hNode, &rt_t);
-  if (r == cudaSuccess) *type = static_cast<CUgraphNodeType>(static_cast<int>(rt_t));
-  return rt_to_cu(r);
+  if (!hNode || !type) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto node = s.graph_nodes.find(hNode);
+  if (node == s.graph_nodes.end()) return CUDA_ERROR_INVALID_VALUE;
+  *type = node->second.type;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphNodeGetContainingGraph(CUgraphNode hNode, CUgraph* phGraph) {
@@ -10518,14 +10637,31 @@ CUresult CUDAAPI cuGraphRemoveDependencies_v2(CUgraph hGraph, const CUgraphNode*
 CUresult CUDAAPI cuGraphDestroyNode(CUgraphNode hNode) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphDestroyNode(hNode));
+  if (!hNode) return CUDA_ERROR_INVALID_VALUE;
+  std::vector<std::pair<CUhostFn, void*>> pending_destroy;
+  {
+    RuntimeState& s = state();
+    std::lock_guard<std::mutex> lock(s.mu);
+    const auto status = graph_destroy_node_locked(s, hNode, pending_destroy);
+    if (status != cudaSuccess) return rt_to_cu(status);
+  }
+  run_pending_destroys(pending_destroy);
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphAddEmptyNode(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
                                      size_t numDependencies) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphAddEmptyNode(phGraphNode, hGraph, dependencies, numDependencies));
+  if (!phGraphNode) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  GraphNodeRecord* node = nullptr;
+  const auto status = graph_create_node_locked(s, hGraph, dependencies, nullptr, numDependencies,
+                                               CU_GRAPH_NODE_TYPE_EMPTY, &node);
+  if (status != cudaSuccess) return rt_to_cu(status);
+  *phGraphNode = node->handle;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphAddMemcpyNode(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
@@ -10624,78 +10760,174 @@ CUresult CUDAAPI cuGraphAddHostNode(CUgraphNode* phGraphNode, CUgraph hGraph, co
                                     size_t numDependencies, const CUDA_HOST_NODE_PARAMS* nodeParams) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!nodeParams) return CUDA_ERROR_INVALID_VALUE;
-  struct cudaHostNodeParams hp = {nodeParams->fn, nodeParams->userData};
-  return rt_to_cu(cudaGraphAddHostNode(phGraphNode, hGraph, dependencies, numDependencies, &hp));
+  if (!phGraphNode || !nodeParams || !nodeParams->fn) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  GraphNodeRecord* node = nullptr;
+  const auto status = graph_create_node_locked(s, hGraph, dependencies, nullptr, numDependencies,
+                                               CU_GRAPH_NODE_TYPE_HOST, &node);
+  if (status != cudaSuccess) return rt_to_cu(status);
+  node->host_params = *nodeParams;
+  *phGraphNode = node->handle;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphHostNodeGetParams(CUgraphNode hNode, CUDA_HOST_NODE_PARAMS* nodeParams) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!nodeParams) return CUDA_ERROR_INVALID_VALUE;
-  struct cudaHostNodeParams hp;
-  const cudaError_t r = cudaGraphHostNodeGetParams(hNode, &hp);
-  if (r == cudaSuccess) { nodeParams->fn = hp.fn; nodeParams->userData = hp.userData; }
-  return rt_to_cu(r);
+  if (!hNode || !nodeParams) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto node = s.graph_nodes.find(hNode);
+  if (node == s.graph_nodes.end() || node->second.type != CU_GRAPH_NODE_TYPE_HOST) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  *nodeParams = node->second.host_params;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphHostNodeSetParams(CUgraphNode hNode, const CUDA_HOST_NODE_PARAMS* nodeParams) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!nodeParams) return CUDA_ERROR_INVALID_VALUE;
-  struct cudaHostNodeParams hp = {nodeParams->fn, nodeParams->userData};
-  return rt_to_cu(cudaGraphHostNodeSetParams(hNode, &hp));
+  if (!hNode || !nodeParams || !nodeParams->fn) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto node = s.graph_nodes.find(hNode);
+  if (node == s.graph_nodes.end() || node->second.type != CU_GRAPH_NODE_TYPE_HOST) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  node->second.host_params = *nodeParams;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphAddChildGraphNode(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
                                           size_t numDependencies, CUgraph childGraph) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphAddChildGraphNode(phGraphNode, hGraph, dependencies, numDependencies, childGraph));
+  if (!phGraphNode || !childGraph || childGraph == hGraph) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  return rt_to_cu(graph_add_child_node_locked(s, phGraphNode, hGraph, dependencies, numDependencies, childGraph));
 }
 
 CUresult CUDAAPI cuGraphChildGraphNodeGetGraph(CUgraphNode hNode, CUgraph* phGraph) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphChildGraphNodeGetGraph(hNode, phGraph));
+  if (!hNode || !phGraph) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto node = s.graph_nodes.find(hNode);
+  if (node == s.graph_nodes.end() || node->second.type != CU_GRAPH_NODE_TYPE_GRAPH) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  *phGraph = node->second.child_graph;
+  return CUDA_SUCCESS;
+}
+
+static CUresult cu_graph_add_event_node(CUgraphNode* out, CUgraph graph, const CUgraphNode* dependencies,
+                                        size_t count, CUevent event, CUgraphNodeType type) {
+  const CUresult ic = cu_check_init_only();
+  if (ic != CUDA_SUCCESS) return ic;
+  if (!out || !event) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  if (s.events.find(event) == s.events.end()) return CUDA_ERROR_INVALID_HANDLE;
+  GraphNodeRecord* node = nullptr;
+  const auto status = graph_create_node_locked(s, graph, dependencies, nullptr, count, type, &node);
+  if (status != cudaSuccess) return rt_to_cu(status);
+  node->event = event;
+  *out = node->handle;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphAddEventRecordNode(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
                                            size_t numDependencies, CUevent event) {
+  return cu_graph_add_event_node(phGraphNode, hGraph, dependencies, numDependencies, event,
+                                 CU_GRAPH_NODE_TYPE_EVENT_RECORD);
+}
+
+static CUresult cu_graph_event_node_get(CUgraphNode node, CUevent* event_out, CUgraphNodeType type) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphAddEventRecordNode(phGraphNode, hGraph, dependencies, numDependencies, event));
+  if (!node || !event_out) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto found = s.graph_nodes.find(node);
+  if (found == s.graph_nodes.end() || found->second.type != type) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  *event_out = found->second.event;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphEventRecordNodeGetEvent(CUgraphNode hNode, CUevent* event_out) {
+  return cu_graph_event_node_get(hNode, event_out, CU_GRAPH_NODE_TYPE_EVENT_RECORD);
+}
+
+static CUresult cu_graph_event_node_set(CUgraphNode node, CUevent event, CUgraphNodeType type) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphEventRecordNodeGetEvent(hNode, event_out));
+  if (!node || !event) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  if (s.events.find(event) == s.events.end()) return CUDA_ERROR_INVALID_HANDLE;
+  const auto found = s.graph_nodes.find(node);
+  if (found == s.graph_nodes.end() || found->second.type != type) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  found->second.event = event;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphEventRecordNodeSetEvent(CUgraphNode hNode, CUevent event) {
-  const CUresult ic = cu_check_init_only();
-  if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphEventRecordNodeSetEvent(hNode, event));
+  return cu_graph_event_node_set(hNode, event, CU_GRAPH_NODE_TYPE_EVENT_RECORD);
 }
 
 CUresult CUDAAPI cuGraphAddEventWaitNode(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
                                          size_t numDependencies, CUevent event) {
-  const CUresult ic = cu_check_init_only();
-  if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphAddEventWaitNode(phGraphNode, hGraph, dependencies, numDependencies, event));
+  return cu_graph_add_event_node(phGraphNode, hGraph, dependencies, numDependencies, event,
+                                 CU_GRAPH_NODE_TYPE_WAIT_EVENT);
 }
 
 CUresult CUDAAPI cuGraphEventWaitNodeGetEvent(CUgraphNode hNode, CUevent* event_out) {
-  const CUresult ic = cu_check_init_only();
-  if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphEventWaitNodeGetEvent(hNode, event_out));
+  return cu_graph_event_node_get(hNode, event_out, CU_GRAPH_NODE_TYPE_WAIT_EVENT);
 }
 
 CUresult CUDAAPI cuGraphEventWaitNodeSetEvent(CUgraphNode hNode, CUevent event) {
-  const CUresult ic = cu_check_init_only();
-  if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphEventWaitNodeSetEvent(hNode, event));
+  return cu_graph_event_node_set(hNode, event, CU_GRAPH_NODE_TYPE_WAIT_EVENT);
+}
+
+static bool graph_batch_node_op_valid(const CUstreamBatchMemOpParams& op) {
+  constexpr unsigned wait_flags = static_cast<unsigned>(CU_STREAM_WAIT_VALUE_NOR) |
+                                  static_cast<unsigned>(CU_STREAM_WAIT_VALUE_FLUSH);
+  constexpr unsigned write_flags = static_cast<unsigned>(CU_STREAM_WRITE_VALUE_NO_MEMORY_BARRIER);
+  switch (op.operation) {
+    case CU_STREAM_MEM_OP_WAIT_VALUE_32:
+    case CU_STREAM_MEM_OP_WAIT_VALUE_64: {
+      const auto alignment_mask = op.operation == CU_STREAM_MEM_OP_WAIT_VALUE_32 ? 3u : 7u;
+      return op.waitValue.address && (op.waitValue.address & alignment_mask) == 0 &&
+             (op.waitValue.flags & ~wait_flags) == 0;
+    }
+    case CU_STREAM_MEM_OP_WRITE_VALUE_32:
+    case CU_STREAM_MEM_OP_WRITE_VALUE_64: {
+      const auto alignment_mask = op.operation == CU_STREAM_MEM_OP_WRITE_VALUE_32 ? 3u : 7u;
+      return op.writeValue.address && (op.writeValue.address & alignment_mask) == 0 &&
+             (op.writeValue.flags & ~write_flags) == 0;
+    }
+    case CU_STREAM_MEM_OP_FLUSH_REMOTE_WRITES:
+    case CU_STREAM_MEM_OP_BARRIER:
+    case CU_STREAM_MEM_OP_ATOMIC_REDUCTION:
+      return true;
+  }
+  return false;
+}
+
+static bool graph_batch_node_params_valid(const CUDA_BATCH_MEM_OP_NODE_PARAMS* params) {
+  if (!params || !params->ctx || params->flags != 0 || (params->count && !params->paramArray)) return false;
+  for (unsigned i = 0; i < params->count; ++i) {
+    if (!graph_batch_node_op_valid(params->paramArray[i])) return false;
+  }
+  return true;
 }
 
 CUresult CUDAAPI cuGraphAddBatchMemOpNode(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
@@ -10704,10 +10936,7 @@ CUresult CUDAAPI cuGraphAddBatchMemOpNode(CUgraphNode* phGraphNode, CUgraph hGra
   std::lock_guard<std::mutex> lock(s.mu);
   if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
-  if (!phGraphNode || !nodeParams || nodeParams->flags != 0 ||
-      (nodeParams->count > 0 && !nodeParams->paramArray)) {
-    return CUDA_ERROR_INVALID_VALUE;
-  }
+  if (!phGraphNode || !graph_batch_node_params_valid(nodeParams)) return CUDA_ERROR_INVALID_VALUE;
   if (nodeParams->ctx && s.contexts.find(nodeParams->ctx) == s.contexts.end()) return CUDA_ERROR_INVALID_CONTEXT;
   GraphNodeRecord* nr = nullptr;
   const cudaError_t r = graph_create_node_locked(s, hGraph, dependencies, nullptr, numDependencies,
@@ -10740,15 +10969,16 @@ CUresult CUDAAPI cuGraphBatchMemOpNodeSetParams(CUgraphNode hNode, const CUDA_BA
   std::lock_guard<std::mutex> lock(s.mu);
   if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
-  if (!hNode || !nodeParams || nodeParams->flags != 0 ||
-      (nodeParams->count > 0 && !nodeParams->paramArray)) {
-    return CUDA_ERROR_INVALID_VALUE;
-  }
+  if (!hNode || !graph_batch_node_params_valid(nodeParams)) return CUDA_ERROR_INVALID_VALUE;
   auto nit = s.graph_nodes.find(hNode);
   if (nit == s.graph_nodes.end() || nit->second.type != CU_GRAPH_NODE_TYPE_BATCH_MEM_OP) return CUDA_ERROR_INVALID_VALUE;
   nit->second.memop_ctx = nodeParams->ctx;
   nit->second.memop_flags = nodeParams->flags;
-  nit->second.memops.assign(nodeParams->paramArray, nodeParams->paramArray + nodeParams->count);
+  if (nodeParams->count) {
+    nit->second.memops.assign(nodeParams->paramArray, nodeParams->paramArray + nodeParams->count);
+  } else {
+    nit->second.memops.clear();
+  }
   return CUDA_SUCCESS;
 }
 
@@ -10756,51 +10986,60 @@ CUresult CUDAAPI cuGraphAddMemAllocNode(CUgraphNode* phGraphNode, CUgraph hGraph
                                         size_t numDependencies, CUDA_MEM_ALLOC_NODE_PARAMS* nodeParams) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!nodeParams) return CUDA_ERROR_INVALID_VALUE;
-  struct cudaMemAllocNodeParams ap;
-  memset(&ap, 0, sizeof(ap));
-  ap.poolProps.allocType = static_cast<enum cudaMemAllocationType>(static_cast<int>(nodeParams->poolProps.allocType));
-  ap.poolProps.location.type = static_cast<enum cudaMemLocationType>(static_cast<int>(nodeParams->poolProps.location.type));
-  ap.poolProps.location.id = nodeParams->poolProps.location.id;
-  ap.bytesize = nodeParams->bytesize;
-  const cudaError_t r = cudaGraphAddMemAllocNode(phGraphNode, hGraph, dependencies, numDependencies, &ap);
-  if (r == cudaSuccess) nodeParams->dptr = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(ap.dptr));
-  return rt_to_cu(r);
+  if (!phGraphNode || !nodeParams || nodeParams->bytesize == 0) return CUDA_ERROR_INVALID_VALUE;
+  if (nodeParams->poolProps.allocType != CU_MEM_ALLOCATION_TYPE_PINNED ||
+      nodeParams->poolProps.location.type != CU_MEM_LOCATION_TYPE_DEVICE ||
+      nodeParams->poolProps.location.id != 0) return CUDA_ERROR_INVALID_VALUE;
+
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  void* ptr = nullptr;
+  const auto status = graph_add_mem_alloc_node_locked(s, phGraphNode, hGraph, dependencies, numDependencies,
+                                                       nodeParams->bytesize, &ptr);
+  if (status == cudaSuccess) nodeParams->dptr = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(ptr));
+  return rt_to_cu(status);
 }
 
 CUresult CUDAAPI cuGraphMemAllocNodeGetParams(CUgraphNode hNode, CUDA_MEM_ALLOC_NODE_PARAMS* params_out) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!params_out) return CUDA_ERROR_INVALID_VALUE;
-  struct cudaMemAllocNodeParams ap;
-  const cudaError_t r = cudaGraphMemAllocNodeGetParams(hNode, &ap);
-  if (r == cudaSuccess) {
-    memset(params_out, 0, sizeof(*params_out));
-    params_out->poolProps.allocType = CU_MEM_ALLOCATION_TYPE_PINNED;
-    params_out->poolProps.location.type = CU_MEM_LOCATION_TYPE_DEVICE;
-    params_out->poolProps.location.id = 0;
-    params_out->bytesize = ap.bytesize;
-    params_out->dptr = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(ap.dptr));
+  if (!hNode || !params_out) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto node = s.graph_nodes.find(hNode);
+  if (node == s.graph_nodes.end() || node->second.type != CU_GRAPH_NODE_TYPE_MEM_ALLOC) {
+    return CUDA_ERROR_INVALID_VALUE;
   }
-  return rt_to_cu(r);
+  *params_out = node->second.alloc_params;
+  // CUDA returns a non-null view even when there are no access descriptors.
+  static constexpr CUmemAccessDesc empty_access_desc{};
+  if (params_out->accessDescCount == 0) params_out->accessDescs = &empty_access_desc;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphAddMemFreeNode(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
                                        size_t numDependencies, CUdeviceptr dptr) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphAddMemFreeNode(phGraphNode, hGraph, dependencies, numDependencies,
-                                          reinterpret_cast<void*>(static_cast<uintptr_t>(dptr))));
+  if (!phGraphNode || !dptr) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  return rt_to_cu(graph_add_mem_free_node_locked(s, phGraphNode, hGraph, dependencies, numDependencies,
+                                                 reinterpret_cast<void*>(static_cast<uintptr_t>(dptr))));
 }
 
 CUresult CUDAAPI cuGraphMemFreeNodeGetParams(CUgraphNode hNode, CUdeviceptr* dptr_out) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  if (!dptr_out) return CUDA_ERROR_INVALID_VALUE;
-  void* p = nullptr;
-  const cudaError_t r = cudaGraphMemFreeNodeGetParams(hNode, &p);
-  if (r == cudaSuccess) *dptr_out = static_cast<CUdeviceptr>(reinterpret_cast<uintptr_t>(p));
-  return rt_to_cu(r);
+  if (!hNode || !dptr_out) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto node = s.graph_nodes.find(hNode);
+  if (node == s.graph_nodes.end() || node->second.type != CU_GRAPH_NODE_TYPE_MEM_FREE) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  *dptr_out = node->second.free_dptr;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphAddNode_v2(CUgraphNode* phGraphNode, CUgraph hGraph, const CUgraphNode* dependencies,
@@ -11031,6 +11270,32 @@ CUresult CUDAAPI cuGraphExecEventWaitNodeSetEvent(CUgraphExec hGraphExec, CUgrap
   return rt_to_cu(cudaGraphExecEventWaitNodeSetEvent(hGraphExec, hNode, event));
 }
 
+static bool graph_exec_batch_mem_op_compatible(const CUstreamBatchMemOpParams& before,
+                                                const CUstreamBatchMemOpParams& after) {
+  if (before.operation != after.operation) return false;
+  switch (before.operation) {
+    case CU_STREAM_MEM_OP_WAIT_VALUE_32:
+    case CU_STREAM_MEM_OP_WAIT_VALUE_64: {
+      constexpr unsigned wait_condition_bits = 3;
+      return ((before.waitValue.flags ^ after.waitValue.flags) & ~wait_condition_bits) == 0;
+    }
+    case CU_STREAM_MEM_OP_WRITE_VALUE_32:
+    case CU_STREAM_MEM_OP_WRITE_VALUE_64:
+      return before.writeValue.flags == after.writeValue.flags;
+    case CU_STREAM_MEM_OP_FLUSH_REMOTE_WRITES:
+      return before.flushRemoteWrites.flags == after.flushRemoteWrites.flags;
+    case CU_STREAM_MEM_OP_BARRIER:
+      return before.memoryBarrier.flags == after.memoryBarrier.flags;
+    case CU_STREAM_MEM_OP_ATOMIC_REDUCTION:
+      return before.atomicReduction.flags == after.atomicReduction.flags &&
+             before.atomicReduction.reductionOp == after.atomicReduction.reductionOp &&
+             before.atomicReduction.dataType == after.atomicReduction.dataType &&
+             before.atomicReduction.address == after.atomicReduction.address &&
+             before.atomicReduction.value == after.atomicReduction.value;
+  }
+  return false;
+}
+
 CUresult CUDAAPI cuGraphExecBatchMemOpNodeSetParams(CUgraphExec hGraphExec, CUgraphNode hNode,
                                                     const CUDA_BATCH_MEM_OP_NODE_PARAMS* nodeParams) {
   RuntimeState& s = state();
@@ -11047,9 +11312,17 @@ CUresult CUDAAPI cuGraphExecBatchMemOpNodeSetParams(CUgraphExec hGraphExec, CUgr
   if (!en) return CUDA_ERROR_INVALID_VALUE;
   auto nit = s.graph_nodes.find(en);
   if (nit == s.graph_nodes.end() || nit->second.type != CU_GRAPH_NODE_TYPE_BATCH_MEM_OP) return CUDA_ERROR_INVALID_VALUE;
-  nit->second.memop_ctx = nodeParams->ctx;
-  nit->second.memop_flags = nodeParams->flags;
-  nit->second.memops.assign(nodeParams->paramArray, nodeParams->paramArray + nodeParams->count);
+  auto& ops = nit->second.memops;
+  if (nodeParams->ctx != nit->second.memop_ctx || nodeParams->count != ops.size()) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  for (size_t i = 0; i < ops.size(); ++i) {
+    if (!graph_exec_batch_mem_op_compatible(ops[i], nodeParams->paramArray[i])) {
+      return CUDA_ERROR_INVALID_VALUE;
+    }
+  }
+  // An invalid later operation must leave every earlier operation unchanged.
+  if (!ops.empty()) std::copy_n(nodeParams->paramArray, ops.size(), ops.begin());
   return CUDA_SUCCESS;
 }
 
@@ -11137,50 +11410,99 @@ CUresult CUDAAPI cuGraphLaunch(CUgraphExec hGraphExec, CUstream hStream) {
 CUresult CUDAAPI cuGraphExecDestroy(CUgraphExec hGraphExec) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
+  std::vector<std::pair<CUhostFn, void*>> pending_destroy;
   {  // beside a recording it is refused and ends it, before the handle is looked at (gpuq job 2577)
     RuntimeState& s = state();
     std::lock_guard<std::mutex> lock(s.mu);
     const cudaError_t refused = check_capture_global_sync_locked(s);
     if (refused != cudaSuccess) return rt_to_cu(refused);
+    if (!graph_exec_destroy_locked(s, hGraphExec, pending_destroy)) return CUDA_ERROR_INVALID_VALUE;
   }
-  return rt_to_cu(cudaGraphExecDestroy(hGraphExec));
+  run_pending_destroys(pending_destroy);
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphDebugDotPrint(CUgraph hGraph, const char* path, unsigned int flags) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphDebugDotPrint(hGraph, path, flags));
+  (void)flags;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  return rt_to_cu(graph_dot_print_locked(s, hGraph, path));
 }
 
 CUresult CUDAAPI cuUserObjectCreate(CUuserObject* object_out, void* ptr, CUhostFn destroy, unsigned int initialRefcount,
                                     unsigned int flags) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaUserObjectCreate(object_out, ptr, destroy, initialRefcount, flags));
+  if (!object_out || !destroy || initialRefcount == 0 || flags != CU_USER_OBJECT_NO_DESTRUCTOR_SYNC) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto object = reinterpret_cast<CUuserObject>(static_cast<uintptr_t>(s.next_uo_handle));
+  s.next_uo_handle += 8u;
+  s.user_objects.emplace(object, UserObjectRecord{ptr, destroy, static_cast<int64_t>(initialRefcount), flags});
+  *object_out = object;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuUserObjectRetain(CUuserObject object, unsigned int count) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaUserObjectRetain(object, count));
+  if (!object || count == 0 || count > INT32_MAX) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto user = s.user_objects.find(object);
+  if (user == s.user_objects.end()) return CUDA_ERROR_INVALID_VALUE;
+  user->second.refcount += count;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuUserObjectRelease(CUuserObject object, unsigned int count) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaUserObjectRelease(object, count));
+  if (!object || count == 0 || count > INT32_MAX) return CUDA_ERROR_INVALID_VALUE;
+  PendingDestroys pending;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  if (s.user_objects.find(object) == s.user_objects.end()) return CUDA_ERROR_INVALID_VALUE;
+  uo_collect_release_locked(s, object, count, pending.calls);
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphRetainUserObject(CUgraph graph, CUuserObject object, unsigned int count, unsigned int flags) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphRetainUserObject(graph, object, count, flags));
+  if (!graph || !object || count == 0 || count > INT32_MAX || (flags != 0 && flags != CU_GRAPH_USER_OBJECT_MOVE)) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto owner = s.graphs.find(graph);
+  const auto user = s.user_objects.find(object);
+  if (owner == s.graphs.end() || user == s.user_objects.end()) return CUDA_ERROR_INVALID_VALUE;
+  if (flags == 0) user->second.refcount += count;
+  owner->second.retained_uos[object] += count;
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphReleaseUserObject(CUgraph graph, CUuserObject object, unsigned int count) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphReleaseUserObject(graph, object, count));
+  if (!graph || !object || count == 0 || count > INT32_MAX) return CUDA_ERROR_INVALID_VALUE;
+  PendingDestroys pending;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto owner = s.graphs.find(graph);
+  if (owner == s.graphs.end() || s.user_objects.find(object) == s.user_objects.end()) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  int64_t& held = owner->second.retained_uos[object];
+  held -= count;
+  if (held == 0) owner->second.retained_uos.erase(object);
+  uo_collect_release_locked(s, object, count, pending.calls);
+  return CUDA_SUCCESS;
 }
 
 }  // extern "C"
@@ -12980,8 +13302,20 @@ CUresult CUDAAPI cuGraphExternalSemaphoresSignalNodeGetParams(CUgraphNode hNode,
                                                               CUDA_EXT_SEM_SIGNAL_NODE_PARAMS* params_out) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphExternalSemaphoresSignalNodeGetParams(
-      hNode, reinterpret_cast<struct cudaExternalSemaphoreSignalNodeParams*>(params_out)));
+  if (!hNode || !params_out) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto found = s.graph_nodes.find(hNode);
+  if (found == s.graph_nodes.end() || found->second.type != CU_GRAPH_NODE_TYPE_EXT_SEMAS_SIGNAL) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  auto& node = found->second;
+  node.ext_sems.reserve(1);
+  node.ext_sem_signal_params.reserve(1);
+  params_out->extSemArray = node.ext_sems.data();
+  params_out->paramsArray = node.ext_sem_signal_params.data();
+  params_out->numExtSems = static_cast<unsigned int>(node.ext_sems.size());
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphExternalSemaphoresSignalNodeSetParams(CUgraphNode hNode,
@@ -13014,8 +13348,20 @@ CUresult CUDAAPI cuGraphExternalSemaphoresWaitNodeGetParams(CUgraphNode hNode,
                                                             CUDA_EXT_SEM_WAIT_NODE_PARAMS* params_out) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
-  return rt_to_cu(cudaGraphExternalSemaphoresWaitNodeGetParams(
-      hNode, reinterpret_cast<struct cudaExternalSemaphoreWaitNodeParams*>(params_out)));
+  if (!hNode || !params_out) return CUDA_ERROR_INVALID_VALUE;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  const auto found = s.graph_nodes.find(hNode);
+  if (found == s.graph_nodes.end() || found->second.type != CU_GRAPH_NODE_TYPE_EXT_SEMAS_WAIT) {
+    return CUDA_ERROR_INVALID_VALUE;
+  }
+  auto& node = found->second;
+  node.ext_sems.reserve(1);
+  node.ext_sem_wait_params.reserve(1);
+  params_out->extSemArray = node.ext_sems.data();
+  params_out->paramsArray = node.ext_sem_wait_params.data();
+  params_out->numExtSems = static_cast<unsigned int>(node.ext_sems.size());
+  return CUDA_SUCCESS;
 }
 
 CUresult CUDAAPI cuGraphExternalSemaphoresWaitNodeSetParams(CUgraphNode hNode,

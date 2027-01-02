@@ -1,0 +1,1 @@
+Driver graph handle create and destroy preserve current context. Invalid reserved flags and null arguments return INVALID_VALUE, preserving an output sentinel when supplied. The probe never queries or destroys an already destroyed graph.
