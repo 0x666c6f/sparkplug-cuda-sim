@@ -1665,6 +1665,30 @@ for _mode in ('rn', 'rz', 'rm', 'rp'):
         _kinds, _fn = SCALAR[f'cvt.{_mode}{_f}.f16.f32']
         SCALAR.setdefault(f'cvt.{_mode}{_f}.sat.f16.f32', (_kinds, _fn.replace('narrow_fp32_short<', 'narrow_fp32_short_sat<')))
 
+# FP16 and BF16 add, sub, mul and fma, scalar and x2, as a GB10 gives them (tests/ptx_half_arith).
+# Directed bf16 fma stays refused: PTX ISA 9.5 gives half-precision fma only .rn, so these spellings are invalid PTX
+# (ptxas accepts them without a diagnostic, unlike the FP16 ones, and its code is not BF16 arithmetic).
+def half_arith_ops():
+    table = {}
+    ns = '::emu::ptx::half_arith::'
+    for op, arity in (('add', 2), ('sub', 2), ('mul', 2), ('fma', 3)):
+        for t, fmt, mods in (('f16', 'F16', ('ftz', 'sat', 'relu')), ('bf16', 'BF16', ('relu',))):
+            for rounding in (('', '.rn') if op != 'fma' else ('.rn',)):
+                for ftz in (('', '.ftz') if 'ftz' in mods else ('',)):
+                    for clamp in ('', '.sat', '.relu'):
+                        if clamp and clamp[1:] not in mods or (clamp == '.relu' and op != 'fma') or (clamp == '.sat' and t == 'bf16'):
+                            continue
+                        args = f'{ns}{fmt}, {ns}{op}, ::emu::rounding::rn, {str(bool(ftz)).lower()}, {str(clamp == ".sat").lower()}, {str(clamp == ".relu").lower()}'
+                        name = f'{op}{rounding}{ftz}{clamp}.{t}'
+                        fn = 'two' if arity == 2 else 'three'
+                        table[name] = ('h' * (arity + 1), f'{ns}{fn}<{args}>')
+                        table[name + 'x2'] = ('r' * (arity + 1), f'{ns}{fn}_x2<{args}>')
+    return table
+
+
+for _name, _form in half_arith_ops().items():
+    SCALAR.setdefault(_name, _form)
+
 
 class Program:
     def __init__(self, asm, *, fmad_off=False):

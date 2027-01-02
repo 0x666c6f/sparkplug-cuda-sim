@@ -827,6 +827,83 @@ inline uint32_t half16x2(uint32_t x) {
 }
 }  // namespace sign
 
+// FP16 and BF16 add, sub, mul and fma from inline PTX, as a GB10 gives them (tests/ptx_half_arith).
+// One exact rounding; every NaN result is 0x7fff. .ftz flushes subnormal inputs, rounds the result with the
+// full significand at its own exponent and then flushes it if it is below the first normal. .sat clamps to
+// [+0, 1] with NaN and every negative word to +0; .relu makes a negative result +0 and keeps NaN as 0x7fff.
+namespace half_arith {
+enum Op { add, sub, mul, fma };
+struct F16 {
+  typedef uint16_t Value;
+  typedef uint16_t Bits;
+  static constexpr int M = 10, E = 5;
+  static constexpr Bits kNan = 0x7fffu;
+};
+struct BF16 {
+  typedef uint16_t Value;
+  typedef uint16_t Bits;
+  static constexpr int M = 7, E = 8;
+  static constexpr Bits kNan = 0x7fffu;
+};
+// FP16's significand with BF16's exponent range: results below the FP16 range keep all their bits for .ftz.
+struct F16Wide {
+  typedef uint32_t Value;
+  typedef uint32_t Bits;
+  static constexpr int M = 10, E = 8;
+  static constexpr Bits kNan = 0x7ffffu;
+};
+template <class F, Op O, rounding::Mode Mode>
+inline typename F::Value apply(typename F::Value a, typename F::Value b, typename F::Value c) {
+  if constexpr (O == add) return rounding::add<F, Mode>(a, b);
+  else if constexpr (O == sub) return rounding::sub<F, Mode>(a, b);
+  else if constexpr (O == mul) return rounding::mul<F, Mode>(a, b);
+  else return rounding::fma<F, Mode>(a, b, c);
+}
+inline uint32_t widen(uint16_t w) {
+  const uint32_t sign = uint32_t(w >> 15) << 18, field = w >> 10 & 31u, frac = w & 1023u;
+  if (field == 0) return sign;  // inputs are flushed already
+  return sign | (field == 31 ? 255u : field + 112u) << 10 | frac;
+}
+inline uint16_t narrow(uint32_t w) {
+  const uint16_t sign = uint16_t((w >> 18) << 15);
+  const uint32_t field = w >> 10 & 255u, frac = w & 1023u;
+  if (field == 255) return frac ? uint16_t(0x7fffu) : uint16_t(sign | 0x7c00u);
+  if (field < 113) return sign;              // below the first normal: flushed
+  if (field > 142) return uint16_t(sign | 0x7c00u);  // .ftz forms round to nearest, so above the range is infinity
+  return uint16_t(sign | (field - 112u) << 10 | frac);
+}
+template <class F, Op O, rounding::Mode Mode, bool Ftz, bool Sat, bool Relu>
+inline uint16_t lane(uint16_t a, uint16_t b, uint16_t c) {
+  uint16_t r;
+  if constexpr (Ftz) {
+    static_assert(sizeof(F) && F::M == 10, "only FP16 has .ftz");
+    auto flush = [](uint16_t x) { return (x & 0x7c00u) == 0 ? uint16_t(x & 0x8000u) : x; };
+    r = narrow(apply<F16Wide, O, Mode>(widen(flush(a)), widen(flush(b)), widen(flush(c))));
+  } else {
+    r = apply<F, O, Mode>(a, b, c);
+  }
+  constexpr uint16_t top = F::M == 10 ? 0x7c00u : 0x7f80u;
+  if ((r & 0x7fffu) > top) r = 0x7fffu;
+  if constexpr (Sat) r = r > 0x7c00u ? uint16_t(0) : r >= 0x3c00u ? uint16_t(0x3c00u) : r;
+  if constexpr (Relu) r = r == 0x7fffu ? r : (r & 0x8000u) ? uint16_t(0) : r;
+  return r;
+}
+template <class F, Op O, rounding::Mode Mode, bool Ftz, bool Sat, bool Relu>
+inline uint16_t two(uint16_t a, uint16_t b) { return lane<F, O, Mode, Ftz, Sat, Relu>(a, b, 0); }
+template <class F, Op O, rounding::Mode Mode, bool Ftz, bool Sat, bool Relu>
+inline uint16_t three(uint16_t a, uint16_t b, uint16_t c) { return lane<F, O, Mode, Ftz, Sat, Relu>(a, b, c); }
+template <class F, Op O, rounding::Mode Mode, bool Ftz, bool Sat, bool Relu>
+inline uint32_t two_x2(uint32_t a, uint32_t b) {
+  return lane<F, O, Mode, Ftz, Sat, Relu>(uint16_t(a), uint16_t(b), 0) |
+         uint32_t(lane<F, O, Mode, Ftz, Sat, Relu>(uint16_t(a >> 16), uint16_t(b >> 16), 0)) << 16;
+}
+template <class F, Op O, rounding::Mode Mode, bool Ftz, bool Sat, bool Relu>
+inline uint32_t three_x2(uint32_t a, uint32_t b, uint32_t c) {
+  return lane<F, O, Mode, Ftz, Sat, Relu>(uint16_t(a), uint16_t(b), uint16_t(c)) |
+         uint32_t(lane<F, O, Mode, Ftz, Sat, Relu>(uint16_t(a >> 16), uint16_t(b >> 16), uint16_t(c >> 16))) << 16;
+}
+}  // namespace half_arith
+
 #pragma pop_macro("rsqrt")
 #pragma pop_macro("fma")
 #pragma pop_macro("tanh")

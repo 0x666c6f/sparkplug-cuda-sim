@@ -1,0 +1,67 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  2369
+ ],
+ "build": "nvcc -std=c++17 -O3 -arch=sm_121a --fmad=false half_arith.cu",
+ "runs": "two fresh processes, byte-identical",
+ "source": {
+  "half_arith.cu": "fb2cedecd5718fe00b440fc5c51293b91f11eb9a5fa96c77f1c4cbee49abc31a"
+ },
+ "sha256": {
+  "half_arith.out": "7e5496dedb372566474c89589d1b6de9c7c58ad53fb3c5116471f0aa262657f9"
+ },
+ "families": {
+  "f16": {
+   "rules": {
+    "nan-payload": 29928,
+    "no-input-flush": 7392,
+    "subnormal-rounding": 3054
+   },
+   "mutants": {
+    "add as sub": 191357,
+    "ftz dropped from mul": 44825
+   }
+  },
+  "f16x2": {
+   "rules": {
+    "nan-payload": 56904,
+    "no-input-flush": 16920,
+    "subnormal-rounding": 5582
+   },
+   "mutants": {
+    "sat dropped from add": 239886,
+    "ftz dropped from mul": 84407
+   }
+  },
+  "bf16": {
+   "rules": {
+    "nan-payload": 15701
+   },
+   "mutants": {
+    "sub as add": 207179,
+    "mul as add": 252953
+   }
+  },
+  "fma_f16": {
+   "rules": {
+    "nan-payload": 41648,
+    "no-input-flush": 6840,
+    "subnormal-rounding": 625
+   },
+   "mutants": {
+    "sat dropped": 234188,
+    "relu dropped": 186318
+   }
+  },
+  "fma_bf16": {
+   "rules": {
+    "nan-payload": 8784
+   },
+   "mutants": {
+    "relu dropped": 139944,
+    "relu dropped from x2": 202125
+   }
+  }
+ }
+}
